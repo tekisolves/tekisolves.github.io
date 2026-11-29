@@ -1,0 +1,22 @@
+name: devto diagnose (temporary)
+on:
+  push:
+    branches: [devto-diagnose]
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    steps:
+      - name: List my DEV articles
+        env:
+          KEY: ${{ secrets.DEVTO_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          req = urllib.request.Request("https://dev.to/api/articles/me/all?per_page=1000",
+                headers={"api-key": os.environ["KEY"], "Accept": "application/vnd.forem.api-v1+json", "User-Agent": "teki-solves-bot"})
+          arts = json.load(urllib.request.urlopen(req))
+          print("count", len(arts))
+          for a in arts:
+              print(json.dumps({k: a.get(k) for k in ("id","title","published","published_at","archived","canonical_url","url")}))
+          if arts: print("keys:", sorted(arts[0].keys()))
+          PY
