@@ -24,6 +24,9 @@ Owner: Khaya (Teki Solves). Keep answers short. Correct grammar, no em-dashes, h
 - Publishing a post means both: live on the site AND cross-posted to dev.to with `canonical_url` pointing to the site (credit stays with the site). Set `devto:` in the front matter to the publish time; `.github/devto/devto.py` does the rest.
 - Khaya tests code when he's around. If he isn't there to test, publish anyway: don't hold the post as a draft. Claude tests the code itself (run it, or check it numerically) and the "made" note says honestly who tested what, e.g. "Tested by Claude (AI) with ..., not yet tested by Khaya."
 - Khaya has said Claude may merge blog publishing PRs itself when he asks to push it now.
+- Runs without Claude: merge a post with a future `date:` and it stays hidden (noindex, out of sitemap and feed). `blog-scheduler.yml` redeploys at 06:20 UTC on that date; dev.to follows at 09:00 UTC (or the `devto:` time, never before the site has it).
+- Stay a week ahead: always keep at least one post scheduled in the next 7 days (weekly cadence). The 12:30 daily check emails Khaya when there isn't one.
+- Last line of defence: the deploy's SEO guard fails any public post with no canonical, og:image, Article data, author, published date, "How this post was made" note or Retro Arsenal link, or under 600 words.
 
 ## Content rules (to stay on the right side of Google)
 - One genuinely useful post at a time. Real, tested code. No mass-produced or auto-published AI posts.

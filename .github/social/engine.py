@@ -531,6 +531,16 @@ def cmd_remind(args):
     for plat in list(BRAND["channels"]) + ["pinterest", "bluesky", "tiktok"]:
         if not any(c[1] == plat for c in ahead):
             needs.append(f"No {plat} post in the next 7 days")
+    # Blog runway: stay a week ahead. Email if no post is scheduled in the next 7 days.
+    blog = []
+    for f in glob.glob(os.path.join(ROOT, "source", "blog", "*.md")):
+        head = open(f).read().split("---")[1] if open(f).read().startswith("---") else ""
+        d = re.search(r"^date:\s*(\S+)", head, re.M)
+        if d and not re.search(r"^draft:\s*(true|yes|1)", head, re.M):
+            blog.append(d.group(1))
+    soon = [d for d in blog if now.date().isoformat() < d <= (now + dt.timedelta(days=7)).date().isoformat()]
+    if not soon:
+        needs.append("Blog: no post scheduled in the next 7 days. Tell Claude \"write next week's blog post\".")
     failing = [b["id"] for b in load_briefs() if check_brief(b, set(), {})[0]]
     if failing:
         needs.append("Briefs failing the brand checks: " + ", ".join(failing))
