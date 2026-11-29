@@ -2,6 +2,12 @@
 
 Newest first. Updated automatically after every deploy.
 
+## 2026-11-29 15:03 UTC: Private admin dashboard (Cloudflare Pages + Access) (PR #29)
+
+- (no details in the commit message)
+- Areas changed: Automation (build, deploy, checks), Documentation, Images, Page templates and SEO tags, SEO bot rules
+- SEO check after deploy: 12 pages checked, 0 critical problems, 1 minor warnings
+
 ## 2026-11-29 13:54 UTC: Publish: aim through the barrel + blog publishing rule (PR #26)
 
 - (no details in the commit message)
