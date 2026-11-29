@@ -69,10 +69,15 @@ def main():
     for f in sorted(os.listdir(BLOG)):
         if not f.endswith(".md"): continue
         meta, body = read(os.path.join(BLOG, f))
-        if not meta.get("devto") or meta.get("draft", "").lower() in ("true", "yes", "1"):
+        if meta.get("draft", "").lower() in ("true", "yes", "1") or not meta.get("date"):
             continue
         canon = f"{SITE}/blog/{meta['slug']}/"
-        when = datetime.datetime.fromisoformat(meta["devto"].replace("Z", "+00:00"))
+        # Publishing means site + dev.to. Default: dev.to at 09:00 UTC on the post's date,
+        # and never before the site has it (the scheduler deploys at about 06:20 UTC).
+        site_live = datetime.datetime.fromisoformat(meta["date"] + "T07:00:00+00:00")
+        when = datetime.datetime.fromisoformat(meta["devto"].replace("Z", "+00:00")) if meta.get("devto") \
+            else datetime.datetime.fromisoformat(meta["date"] + "T09:00:00+00:00")
+        when = max(when, site_live) if meta["date"] > now.date().isoformat() or not meta.get("devto") else when
         existing = by_canon.get(canon)
         if not existing:
             made = meta.get("made")

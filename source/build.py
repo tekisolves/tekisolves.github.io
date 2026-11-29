@@ -687,7 +687,13 @@ def blog_posts():
         return []
     show_drafts = os.environ.get("BLOG_DRAFTS") == "1"
     posts = [read_post(os.path.join(BLOG_DIR, f)) for f in sorted(os.listdir(BLOG_DIR)) if f.endswith(".md")]
-    return sorted([p for p in posts if show_drafts or not p["draft"]], key=lambda p: p["date"], reverse=True)
+    # Scheduled posts: a post dated in the future stays off the site until that day.
+    # .github/workflows/blog-scheduler.yml rebuilds the site each morning so it appears on time.
+    today = datetime.date.today().isoformat()
+    for p in posts:
+        p["scheduled"] = p.get("date", "") > today
+    return sorted([p for p in posts if show_drafts or not (p["draft"] or p["scheduled"])],
+                  key=lambda p: p["date"], reverse=True)
 
 def nice_date(d):
     return datetime.date.fromisoformat(d).strftime("%-d %B %Y")
@@ -712,7 +718,8 @@ def post_page(p):
     toc = "".join(f'<li><a href="#{t["id"]}">{esc(t["name"])}</a></li>' for t in p["toc"] if t["level"] == 2) if p["toc"] else ""
     toc_html = f'<nav class="post-toc" aria-label="On this page"><p class="eyebrow">On this page</p><ol>{toc}</ol></nav>' if toc else ""
     made = f'<p class="note made-note"><strong>How this post was made:</strong> {esc(p["made"])}</p>' if p.get("made") else ""
-    draft = '<p class="draft-flag">DRAFT, not published</p>' if p["draft"] else ""
+    draft = '<p class="draft-flag">DRAFT, not published</p>' if p["draft"] else (
+        f'<p class="draft-flag">SCHEDULED for {p["date"]}</p>' if p.get("scheduled") else "")
     body = f'''
 <article class="post">
 <header class="page-hero post-hero">
@@ -731,7 +738,7 @@ def post_page(p):
   <p style="margin-top:2rem"><a class="link-arrow" href="blog/">← All posts</a></p>
 </div></div>
 </article>'''
-    robots = "noindex" if p["draft"] else "index, follow"
+    robots = "noindex" if (p["draft"] or p.get("scheduled")) else "index, follow"
     return path, shell(path, p.get("seo_title") or f'{p["title"]} | Teki Solves', p["description"], body, current="blog/",
                        robots=robots, og_image=image, head_extra=head, og_type="article")
 
@@ -763,7 +770,7 @@ def blog_index(posts):
 
 def blog_feed(posts):
     items = "".join(f'''<item><title>{esc(p["title"])}</title><link>{SITE_URL}/blog/{p["slug"]}/</link><guid>{SITE_URL}/blog/{p["slug"]}/</guid>
-<pubDate>{datetime.date.fromisoformat(p["date"]).strftime("%a, %d %b %Y 09:00:00 +0000")}</pubDate><description>{esc(p["description"])}</description></item>''' for p in posts if not p["draft"])
+<pubDate>{datetime.date.fromisoformat(p["date"]).strftime("%a, %d %b %Y 09:00:00 +0000")}</pubDate><description>{esc(p["description"])}</description></item>''' for p in posts if not (p["draft"] or p.get("scheduled")))
     return f'''<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Teki Solves blog</title><link>{SITE_URL}/blog/</link>
 <description>Practical game dev tutorials and build notes.</description><language>en</language>{items}</channel></rss>'''
 
@@ -812,7 +819,7 @@ for f in os.listdir(HERE):   # IndexNow key file (public by design), used by the
 
 public = sorted(os.path.relpath(os.path.join(r, f), OUT).replace(os.sep, "/")   # includes copied legal pages and the blog
                 for r, _, fs in os.walk(OUT) for f in fs if f.endswith(".html") and f != "404.html")
-drafts = {f'blog/{p["slug"]}/index.html' for p in posts if p["draft"]}
+drafts = {f'blog/{p["slug"]}/index.html' for p in posts if p["draft"] or p.get("scheduled")}
 public = [n for n in public if n not in drafts]
 if SITE_URL:
     today = datetime.date.today().isoformat()
