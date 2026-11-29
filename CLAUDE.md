@@ -20,8 +20,13 @@ Owner: Khaya (Teki Solves). Keep answers short. Correct grammar, no em-dashes, h
 - `SEO-CHANGELOG.md` is appended automatically on each deploy.
 - Planned: a private admin dashboard for anything that needs Khaya's input (post approvals, SEO checks, reminders).
 
+## Blog publishing process (Khaya's rule, 29 Nov 2026)
+- Publishing a post means both: live on the site AND cross-posted to dev.to with `canonical_url` pointing to the site (credit stays with the site). Set `devto:` in the front matter to the publish time; `.github/devto/devto.py` does the rest.
+- Khaya tests code when he's around. If he isn't there to test, publish anyway: don't hold the post as a draft. Claude tests the code itself (run it, or check it numerically) and the "made" note says honestly who tested what, e.g. "Tested by Claude (AI) with ..., not yet tested by Khaya."
+- Khaya has said Claude may merge blog publishing PRs itself when he asks to push it now.
+
 ## Content rules (to stay on the right side of Google)
 - One genuinely useful post at a time. Real, tested code. No mass-produced or auto-published AI posts.
 - Every post names Khaya as author and has an honest "How this post was made" note.
-- Only claim what Khaya has actually done or tested.
+- Only claim what has actually been done or tested, and say who did it.
 - Link to Retro Arsenal at the end of posts, and say plainly that he made it.
