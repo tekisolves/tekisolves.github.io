@@ -1,0 +1,29 @@
+name: cf diagnose (temporary)
+on:
+  push:
+    branches: [cf-diagnose]
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          t, a = os.environ["T"], os.environ["A"]
+          print("token length", len(t), "has spaces/newlines:", t != t.strip())
+          print("account id length", len(a), "has spaces/newlines:", a != a.strip(), "hex:", all(c in "0123456789abcdef" for c in a.strip()))
+          def get(p):
+              try:
+                  r = urllib.request.urlopen(urllib.request.Request("https://api.cloudflare.com/client/v4" + p, headers={"Authorization": "Bearer " + t.strip()}), timeout=30)
+                  return json.load(r)
+              except urllib.error.HTTPError as e:
+                  return json.loads(e.read() or b"{}")
+          v = get("/user/tokens/verify"); print("user token verify:", v.get("success"), v.get("result", {}).get("status") if v.get("result") else v.get("errors"))
+          v2 = get(f"/accounts/{a.strip()}/tokens/verify"); print("account token verify:", v2.get("success"), v2.get("errors"))
+          acc = get("/accounts"); ids = [x["id"] for x in acc.get("result") or []]
+          print("accounts visible to token:", len(ids), "| secret matches one:", a.strip() in ids, "| errors:", acc.get("errors"))
+          p = get(f"/accounts/{a.strip()}/pages/projects"); print("pages list:", p.get("success"), p.get("errors"))
+          PY
