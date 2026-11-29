@@ -1,6 +1,9 @@
 {
   "_note": "Edit dates here if life happens. A task counts as done when its 'done_when' path exists in the repo. Sessions are the evenings you sit down for 45 minutes.",
-  "session_days": ["Tue", "Thu"],
+  "session_days": [
+    "Tue",
+    "Thu"
+  ],
   "session_minutes": 45,
   "tasks": [
     {
@@ -18,6 +21,14 @@
       "done_when": "source/blog/phaser-4-texture-atlas.md",
       "why": "Indie devs search for this every day. They're your buyers.",
       "first_step": "Open the live demo on your phone (tekisolves.github.io/assets/blog/phaser-4-texture-atlas/demo/). Aim, fire, swap tiers. Then read the draft and change anything that doesn't sound like you."
+    },
+    {
+      "id": "post-1b",
+      "title": "Post 1b: Aim through the barrel in Phaser 4 (test in the live demo, then publish)",
+      "due": "2026-12-01",
+      "done_when": "source/blog/phaser-4-aim-through-the-barrel.md",
+      "why": "Follows straight on from post 1 and matches this week's social posts.",
+      "first_step": "Open the live demo, pick the pistol, rifle and shotgun, and check the shots hit the cursor on both sides of the screen."
     },
     {
       "id": "post-2",
