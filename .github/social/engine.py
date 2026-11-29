@@ -517,10 +517,9 @@ def calendar():
     return sorted(out), mc
 
 
-def cmd_remind(args):
-    now = dt.datetime.now(TZ)
-    if not args.force and now.hour != 12:
-        print(f"Not 12:xx in {BRAND['timezone']} ({now:%H:%M}), skipping."); return 0
+def needs_report(now=None):
+    """What needs Khaya, plus the next 7 days. Used by the daily email and the admin dashboard."""
+    now = now or dt.datetime.now(TZ)
     cal, mc = calendar()
     ahead = [c for c in cal if now <= c[0] <= now + dt.timedelta(days=7)]
     needs = []
@@ -547,6 +546,14 @@ def cmd_remind(args):
     used = sum(1 for p in mc["posts"] if p["date"][:7] == now.strftime("%Y-%m"))
     if used > mc["monthly_limit"] - 3:
         needs.append(f"Metricool: {used} of {mc['monthly_limit']} free posts planned this month")
+    return needs, ahead
+
+
+def cmd_remind(args):
+    now = dt.datetime.now(TZ)
+    if not args.force and now.hour != 12:
+        print(f"Not 12:xx in {BRAND['timezone']} ({now:%H:%M}), skipping."); return 0
+    needs, ahead = needs_report(now)
     if not needs:
         print("Nothing needs you today."); return 0
     lines = ["Hi Khaya,", "", "The social calendar needs you today:", ""] + [f"- {n}" for n in needs]
