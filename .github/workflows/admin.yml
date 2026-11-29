@@ -2,7 +2,8 @@ name: Admin dashboard
 
 # Builds the private admin page and deploys it to Cloudflare Pages (project tekisolves-admin).
 # Cloudflare Access in front of it lets only tekisolutions2@gmail.com in. Setup: .github/admin/README.md
-# Secrets: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID. Without them the page is built but not deployed.
+# Secrets: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, ADMIN_PASSPHRASE (20+ chars).
+# The page is AES-256 encrypted with the passphrase before upload; without it nothing is deployed.
 
 on:
   push:
@@ -33,14 +34,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pyyaml "markdown==3.7"
+      - run: pip install pyyaml "markdown==3.7" cryptography
       - name: Build the site and run the SEO check (results go on the dashboard)
         run: |
           cd source && TEKI_EMAIL=preview@example.com python3 build.py > /dev/null && cd ..
           python3 .github/seo-bot/seo_bot.py check --dist source/dist > /tmp/seo.txt || true
-      - name: Build the dashboard
+      - name: Build the dashboard (encrypted; refuses to build without the passphrase)
         env:
           GH_TOKEN: ${{ github.token }}
+          ADMIN_PASSPHRASE: ${{ secrets.ADMIN_PASSPHRASE }}
         run: python3 .github/admin/build.py --seo /tmp/seo.txt --out admin-dist
       - name: Deploy to Cloudflare Pages
         env:
@@ -50,3 +52,21 @@ jobs:
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "No Cloudflare secrets yet, skipping deploy."; exit 0; fi
           npx --yes wrangler@4 pages project create tekisolves-admin --production-branch=main 2>/dev/null || true
           npx --yes wrangler@4 pages deploy admin-dist --project-name=tekisolves-admin --branch=main --commit-dirty=true
+      - name: Delete older deployments (each has its own public preview link)
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CF_TOKEN" ]; then exit 0; fi
+          python3 - <<'PY'
+          import json, os, urllib.request
+          base = f"https://api.cloudflare.com/client/v4/accounts/{os.environ['CF_ACCOUNT']}/pages/projects/tekisolves-admin/deployments"
+          h = {"Authorization": "Bearer " + os.environ["CF_TOKEN"]}
+          deps = json.load(urllib.request.urlopen(urllib.request.Request(base + "?per_page=25", headers=h)))["result"]
+          for d in deps[1:]:   # newest first; keep only the live one
+              try:
+                  urllib.request.urlopen(urllib.request.Request(f"{base}/{d['id']}?force=true", method="DELETE", headers=h))
+                  print("deleted", d["id"][:8])
+              except Exception as e:
+                  print("could not delete", d["id"][:8], e)
+          PY
