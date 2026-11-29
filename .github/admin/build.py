@@ -154,10 +154,87 @@ def build(seo_path, out_dir):
 <a class="btn" href="{engine.SITE}">Live site</a></div>
 </main></body></html>"""
     os.makedirs(out_dir, exist_ok=True)
+    pw = os.environ.get("ADMIN_PASSPHRASE", "")
+    if pw:
+        if len(pw) < 20:
+            sys.exit("ADMIN_PASSPHRASE is too short: use 20+ characters (a random 6-word phrase is ideal).")
+        page = encrypt_page(page, pw)
+        print("page encrypted")
+    elif os.environ.get("GITHUB_ACTIONS"):
+        sys.exit("ADMIN_PASSPHRASE is not set: refusing to publish the dashboard unencrypted.")
     open(os.path.join(out_dir, "index.html"), "w").write(page)
     # Belt and braces: never let a search engine or a cache keep a copy.
     open(os.path.join(out_dir, "_headers"), "w").write("/*\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: no-store\n  X-Frame-Options: DENY\n  Referrer-Policy: no-referrer\n")
     print("wrote", os.path.join(out_dir, "index.html"), f"({len(actions)} action items)")
+
+
+# ---------- encryption: the page is locked before it leaves GitHub ----------
+ITER = 600_000   # PBKDF2-SHA256 rounds (OWASP 2023 guidance); makes passphrase guessing slow
+
+
+def encrypt_page(page, passphrase):
+    """AES-256-GCM with a key from PBKDF2. Cloudflare only ever stores this scrambled text."""
+    import base64, secrets
+    from cryptography.hazmat.primitives import hashes
+    from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    # Fixed, public salt (unique to this app) so a remembered key keeps working across rebuilds.
+    # The IV is fresh every build, which is what AES-GCM needs.
+    salt, iv = b"tekisolves-admin-v1", secrets.token_bytes(12)
+    key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt, iterations=ITER).derive(passphrase.encode())
+    ct = AESGCM(key).encrypt(iv, page.encode(), None)
+    b = lambda x: base64.b64encode(x).decode()
+    return LOCK_PAGE.replace("__SALT__", b(salt)).replace("__IV__", b(iv)).replace("__CT__", b(ct)).replace("__ITER__", str(ITER))
+
+
+LOCK_PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Teki Solves admin</title><style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#101311;color:#F4F3ED;font:16px/1.5 system-ui,sans-serif}
+form{width:min(360px,90vw);background:#1A201C;border:1px solid rgba(244,243,237,.1);border-radius:16px;padding:26px}
+h1{font-size:20px;margin:0 0 4px}p{color:#A9B1AA;font-size:14px;margin:0 0 18px}
+input[type=password]{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid rgba(244,243,237,.2);background:#101311;color:#F4F3ED;font-size:16px}
+label{display:flex;gap:8px;align-items:center;font-size:14px;color:#C9CFC9;margin:14px 0}
+button{width:100%;padding:12px;border:0;border-radius:999px;background:#B2DD31;color:#101311;font-weight:700;font-size:16px}
+#err{color:#FF7A7A;font-size:14px;min-height:20px;margin-top:10px}</style></head><body>
+<form id="f" autocomplete="on"><h1>Teki Solves admin</h1><p>Locked. Enter your passphrase.</p>
+<input type="text" name="username" value="tekisolves-admin" autocomplete="username" hidden>
+<input id="pw" type="password" name="password" autocomplete="current-password" placeholder="Passphrase" required autofocus>
+<label><input id="rem" type="checkbox"> Remember on this device</label>
+<button>Unlock</button><div id="err"></div></form>
+<script>
+const SALT="__SALT__", IV="__IV__", CT="__CT__", ITER=__ITER__;
+const u8 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+async function keyFrom(pw) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name: "PBKDF2", salt: u8(SALT), iterations: ITER, hash: "SHA-256" },
+    base, { name: "AES-GCM", length: 256 }, true, ["decrypt"]);
+}
+async function open_(key) {
+  const html = new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: u8(IV) }, key, u8(CT)));
+  document.open(); document.write(html); document.close();
+}
+// "Remember" keeps the derived key on this device (never the passphrase). Untick it on shared devices.
+(async () => {
+  const saved = localStorage.getItem("tk-admin-key");
+  if (!saved) return;
+  try {
+    const key = await crypto.subtle.importKey("jwk", JSON.parse(saved), "AES-GCM", true, ["decrypt"]);
+    await open_(key);
+  } catch (e) { localStorage.removeItem("tk-admin-key"); }
+})();
+document.getElementById("f").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const err = document.getElementById("err"); err.textContent = "Unlocking...";
+  try {
+    const key = await keyFrom(document.getElementById("pw").value);
+    await crypto.subtle.decrypt({ name: "AES-GCM", iv: u8(IV) }, key, u8(CT));   // throws if wrong
+    if (document.getElementById("rem").checked)
+      localStorage.setItem("tk-admin-key", JSON.stringify(await crypto.subtle.exportKey("jwk", key)));
+    await open_(key);
+  } catch (x) { err.textContent = "Wrong passphrase."; }
+});
+</script></body></html>"""
 
 
 if __name__ == "__main__":

@@ -4,8 +4,16 @@ One private page with everything that needs Khaya: pull requests to merge, empty
 
 - **Built by** `.github/workflows/admin.yml`: on every push to main, after each deploy or social run, and every 3 hours.
 - **Hosted on** Cloudflare Pages (free), project `tekisolves-admin`. It's deployed straight from Actions and never committed, so it isn't on the public site.
-- **Locked by** Cloudflare Access (free for up to 50 users). Cloudflare checks the login before the page is served. Only `tekisolutions2@gmail.com` is allowed in.
+- **Locked by** AES-256 encryption with your passphrase (see below).
 - The page holds no secrets. It also sends `noindex` and `no-store` headers.
+
+## How it's locked (no card needed)
+The page is encrypted with AES-256-GCM before it leaves GitHub. The key comes from your passphrase via PBKDF2-SHA256 (600,000 rounds). Cloudflare only ever stores scrambled text, so the address alone shows nothing. The page is unlocked in your browser. "Remember on this device" keeps the key (never the passphrase) in that browser only.
+
+- The passphrase lives in the GitHub secret `ADMIN_PASSPHRASE` and in your password manager. Use 20+ random characters.
+- If the secret is missing, the workflow refuses to publish rather than publish in plain text.
+- Every run deletes older deployments, so old preview links stop working.
+- Optional extra layer later: Cloudflare Access (needs a card on file for its Free plan).
 
 ## One-time setup (about 15 minutes, on a laptop)
 
