@@ -4,10 +4,11 @@ seo_title: Phaser 4 Aim at Mouse: Make Bullets Hit the Cursor
 description: Rotating a gun sprite to the mouse aims the grip, not the barrel, so shots miss. Here is the two-line fix for Phaser 4, with a live demo.
 date: 2026-11-29
 updated: 2026-11-29
-draft: true
+devto: 2026-11-29T15:00:00Z
+devto_tags: phaser, gamedev, javascript, tutorial
 image: assets/blog/phaser-4-aim-through-the-barrel/og.png
 image_alt: Card reading aim the barrel, not the grip, with the Phaser 4 aiming code
-made: Written by Khaya, drafted with help from Claude (AI). The aiming code is the same code running in the live Retro Arsenal demo, and the maths was checked with a numeric test over 100,000 random aim positions.
+made: Written by Khaya, drafted with help from Claude (AI). Khaya tested the aiming in the live demo before publishing. The aiming code is the same code running in the live Retro Arsenal demo, and the maths was checked with a numeric test over 100,000 random aim positions.
 ---
 
 You point a gun sprite at the mouse, click, and the bullet sails just past the cursor. Every time. Move closer and it misses by the same amount.
