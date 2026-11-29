@@ -79,6 +79,23 @@ def check_page(name, text, files=None):
     for raw in p.jsonld:
         try: json.loads(raw)
         except Exception: crit.append("structured data (JSON-LD) is not valid JSON")
+    if re.fullmatch(r"blog/[^/]+/index\.html", name) and "noindex" not in p.meta.get("robots", ""):
+        # Blog posts are the pages that earn search traffic: hold them to a higher bar.
+        # Last line of defence if a post is published with no one around to review it.
+        must = {
+            "no canonical link (dev.to copies must credit this page)": p.canonical,
+            "no og:image (social preview)": re.search(r'property="og:image"', text),
+            "no Article structured data": re.search(r'"@type":\s*"(Blog)?Posting"|"@type":\s*"Article"', text),
+            "no author meta": re.search(r'<meta name="author"', text),
+            "no honest 'How this post was made' note": "How this post was made" in text,
+            "no link to Retro Arsenal at the end": "retro-arsenal.html" in text,
+            "no published date": re.search(r'article:published_time', text),
+        }
+        crit += [msg for msg, ok in must.items() if not ok]
+        body = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", text, flags=re.S)
+        words = len(re.findall(r"\w+", re.sub(r"<[^>]+>", " ", body)))
+        if words < 600: crit.append(f"post is thin ({words} words, need 600+)")
+        if "\u2014" in re.sub(r"<[^>]+>", " ", body): warn.append("em dash in post text (house style)")
     if files is not None:
         for href in p.links:
             u = urllib.parse.urlparse(href)

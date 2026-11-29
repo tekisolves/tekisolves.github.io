@@ -1,0 +1,29 @@
+name: Blog scheduler
+
+# Posts dated in the future stay off the site. Each morning this checks for a post
+# dated today and, if there is one, redeploys the site so it goes live without anyone
+# (or any AI) being around. dev.to follows from the hourly "Cross-post to DEV" job.
+
+on:
+  schedule:
+    - cron: "20 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Redeploy if a post goes live today
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          today=$(date -u +%F)
+          due=$(grep -lE "^date: *$today" source/blog/*.md 2>/dev/null | xargs -r grep -L -E "^draft: *(true|yes|1)" || true)
+          if [ -z "$due" ]; then echo "No post goes live today."; exit 0; fi
+          echo "Going live today:"; echo "$due"
+          gh api -X POST "repos/${{ github.repository }}/actions/workflows/deploy.yml/dispatches" -f ref=main
