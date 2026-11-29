@@ -2,6 +2,12 @@
 
 Newest first. Updated automatically after every deploy.
 
+## 2026-11-29 13:44 UTC: Blog draft: aim through the barrel in Phaser 4 (PR #25)
+
+- (no details in the commit message)
+- Areas changed: Documentation, Images
+- SEO check after deploy: 11 pages checked, 0 critical problems, 1 minor warnings
+
 ## 2026-11-28 16:31 UTC: Social: daily 12:30 check + Buffer/Metricool calendar (PR #24)
 
 - (no details in the commit message)
