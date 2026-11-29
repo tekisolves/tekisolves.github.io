@@ -2,6 +2,12 @@
 
 Newest first. Updated automatically after every deploy.
 
+## 2026-11-29 15:41 UTC: Admin dashboard: encrypt the page (no card needed) (PR #30)
+
+- (no details in the commit message)
+- Areas changed: Automation (build, deploy, checks), Documentation
+- SEO check after deploy: 12 pages checked, 0 critical problems, 1 minor warnings
+
 ## 2026-11-29 15:03 UTC: Private admin dashboard (Cloudflare Pages + Access) (PR #29)
 
 - (no details in the commit message)
