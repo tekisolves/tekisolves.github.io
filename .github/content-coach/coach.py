@@ -177,7 +177,7 @@ def build_email(plan, state, today):
     if days == 0:
         body = (pick("due", today) + "\n\n" + task_block(nxt, today) +
                 "\n\nChecklist before you hit publish:\n  [ ] Title says what it does\n"
-                "  [ ] One screenshot or GIF\n  [ ] Link to Retro Arsenal at the end")
+                "  [ ] One screenshot or GIF\n  [ ] Links only to what fits the topic")
         return f"Ship day: {nxt['title']}", body
     if days == 2:
         return f"2 days: {nxt['title']}", pick("soon", today) + "\n\n" + task_block(nxt, today)

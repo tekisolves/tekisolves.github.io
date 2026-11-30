@@ -26,10 +26,10 @@ Owner: Khaya (Teki Solves). Keep answers short. Correct grammar, no em-dashes, h
 - Khaya has said Claude may merge blog publishing PRs itself when he asks to push it now.
 - Runs without Claude: merge a post with a future `date:` and it stays hidden (noindex, out of sitemap and feed). `blog-scheduler.yml` redeploys at 06:20 UTC on that date; dev.to follows at 09:00 UTC (or the `devto:` time, never before the site has it).
 - Stay a week ahead: always keep at least one post scheduled in the next 7 days (weekly cadence). The 12:30 daily check emails Khaya when there isn't one.
-- Last line of defence: the deploy's SEO guard fails any public post with no canonical, og:image, Article data, author, published date, "How this post was made" note or Retro Arsenal link, or under 600 words.
+- Last line of defence: the deploy's SEO guard fails any public post with no canonical, og:image, Article data, author, published date, or "How this post was made" note, or under 600 words.
 
 ## Content rules (to stay on the right side of Google)
 - One genuinely useful post at a time. Real, tested code. No mass-produced or auto-published AI posts.
 - Every post names Khaya as author and has an honest "How this post was made" note.
 - Only claim what has actually been done or tested, and say who did it.
-- Link to Retro Arsenal at the end of posts, and say plainly that he made it.
+- Keep every link relevant to the post's topic. No forced plugs (Khaya, 30 Nov 2026): link a product only when it fits, e.g. Retro Arsenal in game dev posts, and say plainly that he made it.
