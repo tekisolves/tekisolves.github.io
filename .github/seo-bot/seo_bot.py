@@ -88,7 +88,6 @@ def check_page(name, text, files=None):
             "no Article structured data": re.search(r'"@type":\s*"(Blog)?Posting"|"@type":\s*"Article"', text),
             "no author meta": re.search(r'<meta name="author"', text),
             "no honest 'How this post was made' note": "How this post was made" in text,
-            "no link to Retro Arsenal at the end": "retro-arsenal.html" in text,
             "no published date": re.search(r'article:published_time', text),
         }
         crit += [msg for msg, ok in must.items() if not ok]

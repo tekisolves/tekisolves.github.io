@@ -147,5 +147,3 @@ When you explain a fix in an interview, say the *why* in one sentence before you
 I built a **[free React Lab](react-interview-lab/)** with these three and seven more: a button that should add 3 but only adds 1, an effect stuck in an infinite loop, a search that fires on every keystroke, a slow request that overwrites a fast one, and an upvote built with React 19's useOptimistic. Each one is a small broken component you fix in the browser, with hints, XP and a "senior" badge when you use the fix interviewers prefer. It works on a phone.
 
 If you want the full set of questions, answers and a cheat sheet in one place, I also wrote a **[React interview guide](https://tekisolve.gumroad.com/l/react-interview-questions)**. That's a paid product I made, built around the same labs. The Lab itself is free.
-
-And if you build games too: I also made **[Retro Arsenal](retro-arsenal.html)**, a pack of sci-fi weapon sprites in three upgrade tiers, with a playable demo on the site.
