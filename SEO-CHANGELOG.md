@@ -2,6 +2,12 @@
 
 Newest first. Updated automatically after every deploy.
 
+## 2026-11-30 20:01 UTC: Blog: 3 React bugs interviewers love, and the fix they want (PR #35)
+
+- (no details in the commit message)
+- Areas changed: Documentation, Images, SEO bot rules
+- SEO check after deploy: 14 pages checked, 0 critical problems, 1 minor warnings
+
 ## 2026-11-30 17:54 UTC: Link the React Lab across the site (PR #34)
 
 - (no details in the commit message)
