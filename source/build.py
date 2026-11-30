@@ -796,6 +796,7 @@ def react_lab():
     <div class="xpwrap"><small id="labXp">0 XP</small><div class="xpbar"><i id="labXpBar"></i></div><small id="labNext"></small></div>
     <small id="labCleared"></small>
   </div>
+  <nav class="lab-map" id="labMap" aria-label="Challenges"></nav>
 </div></section>
 <section class="band" style="padding-top:1.5rem"><div class="wrap">
   <div class="lab-grid">
@@ -808,6 +809,7 @@ def react_lab():
       <div class="lab-panel" style="grid-area:result">
         <h2>Live result</h2>
         <div class="lab-arena" id="labPreview"></div>
+        <div class="lab-world"><small class="mono" id="labStat"></small><div class="lab-controls" id="labControls" hidden></div></div>
       </div>
       <div class="lab-panel" style="grid-area:code">
         <h2><label for="labCode">Your code</label></h2>
@@ -840,9 +842,9 @@ def react_lab():
     <div id="quizOptions"></div>
     <p id="quizExplain" hidden></p>
     <div class="lab-cta">
-      <p>Want the full breakdown of this question and 29 more, each with what the interviewer is checking, the common wrong answer and the likely follow-up?</p>
-      <a class="btn btn-primary" id="labGuide" href="#" target="_blank" rel="noopener">Get the React interview guide</a>
-      <p class="mono" style="font-size:.75rem;color:var(--muted);margin-top:.8rem">More challenges are on the way.</p>
+      <p>The guide breaks this question down in full, with what the interviewer is checking, the common wrong answer and the follow-ups, plus 20 more questions.</p>
+      <div class="lab-actions"><a class="btn btn-primary" id="labNextLink" href="#" hidden>Next challenge</a>
+      <a class="btn btn-outline" id="labGuide" href="#" target="_blank" rel="noopener">Get the React interview guide</a></div>
     </div>
   </div>
   <noscript><p>This practice lab needs JavaScript to run your code.</p></noscript>

@@ -1,0 +1,32 @@
+name: React Lab tests
+
+# Runs the React Lab tests in a real headless Chrome on every pull request.
+# A red X on the PR means something in the lab broke. GitHub emails you when a run fails.
+# Run it by hand any time: Actions > React Lab tests > Run workflow.
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lab-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tools (Markdown for the blog, Playwright + Chrome for the tests)
+        run: |
+          pip install "markdown==3.7" "playwright==1.63.0"
+          python3 -m playwright install --with-deps chromium
+      - name: Build the site (test email only, no secrets needed)
+        working-directory: source
+        env:
+          TEKI_EMAIL: test@example.com
+        run: python3 build.py
+      - name: Run the React Lab tests
+        run: python3 tests/lab_test.py

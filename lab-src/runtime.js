@@ -80,15 +80,17 @@ export function compile(src) {
 }
 
 // Turn the reader's code into a real component. Imports/exports are allowed and ignored.
-export function makeComponent(code, componentName) {
+export function makeComponent(code, componentName, extras) {
+  extras = extras || {};
   const clean = code
     .replace(/^\s*import[^;\n]*;?\s*$/gm, '')
     .replace(/export\s+default\s+/g, '')
     .replace(/export\s+(function|const|let|class)/g, '$1');
   const js = compile(clean);
-  const hooks = ['useState', 'useEffect', 'useRef', 'useMemo', 'useCallback', 'useReducer', 'useContext', 'useLayoutEffect', 'useId', 'useTransition', 'useDeferredValue', 'useOptimistic', 'useActionState', 'use', 'createContext', 'memo', 'forwardRef', 'Fragment'];
-  const fn = new Function('React', 'h', ...hooks, `"use strict";\n${js}\n;return (typeof ${componentName} !== 'undefined') ? ${componentName} : null;`);
-  const comp = fn(React, React.createElement, ...hooks.map(k => React[k]));
+  const hooks = ['useState', 'useEffect', 'useRef', 'useMemo', 'useCallback', 'useReducer', 'useContext', 'useLayoutEffect', 'useId', 'useTransition', 'useDeferredValue', 'useOptimistic', 'useActionState', 'use', 'createContext', 'memo', 'forwardRef', 'Fragment', 'startTransition'];
+  const extraNames = Object.keys(extras);
+  const fn = new Function('React', 'h', ...hooks, ...extraNames, `"use strict";\n${js}\n;return (typeof ${componentName} !== 'undefined') ? ${componentName} : null;`);
+  const comp = fn(React, React.createElement, ...hooks.map(k => React[k]), ...extraNames.map(k => extras[k]));
   if (typeof comp !== 'function' && !(comp && comp.$$typeof)) throw new Error(`Couldn't find a component called ${componentName}. Keep its name the same.`);
   return comp;
 }
