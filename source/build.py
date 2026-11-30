@@ -99,7 +99,7 @@ def shell(path, title, desc, body, current="", robots="index, follow", og_image=
     og = f'<meta property="og:url" content="{page_url(path)}">' if SITE_URL else ""
     if og_image and SITE_URL:
         og += f'<meta property="og:image" content="{SITE_URL}/{og_image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'
-    nav = [("products.html","Products"),("blog/","Blog"),("about.html","About"),("contact.html","Contact")]
+    nav = [("products.html","Products"),("react-interview-lab/","React Lab"),("blog/","Blog"),("about.html","About"),("contact.html","Contact")]
     cur = ' aria-current="page"'
     desk = "".join(f'<a href="{h}"{cur if h==current else ""}>{t}</a>' for h,t in nav)
     mob = "".join(f'<a href="{h}">{t}</a>' for h,t in nav)
@@ -152,7 +152,7 @@ def shell(path, title, desc, body, current="", robots="index, follow", og_image=
     <div><a class="brand" href="index.html" aria-label="Teki Solves home"><span class="brand-mark"><img src="assets/logo-diamond.png" alt="Teki Solves logo" width="26" height="26"></span><span class="brand-text">TEKI / SOLVES</span></a>
     <p class="mono gold-metal" style="margin-top:1rem;font-size:.72rem;letter-spacing:.14em">KEEP IT SIMPLE, PROBLEM SOLVED.</p></div>
     {social_links()}
-    <div class="footer-links"><a href="products.html">Products</a><a href="blog/">Blog</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy-policy.html">Privacy Policy</a><a href="cookie-policy.html">Cookie Policy</a><a href="{ITCH_PROFILE}" target="_blank" rel="noopener">Teki Solves on itch.io</a><button class="footer-link cookie-settings-trigger" type="button">Cookie Settings</button></div>
+    <div class="footer-links"><a href="products.html">Products</a><a href="react-interview-lab/">React Lab</a><a href="blog/">Blog</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy-policy.html">Privacy Policy</a><a href="cookie-policy.html">Cookie Policy</a><a href="{ITCH_PROFILE}" target="_blank" rel="noopener">Teki Solves on itch.io</a><button class="footer-link cookie-settings-trigger" type="button">Cookie Settings</button></div>
     <div class="footer-meta"><a href="mailto:{EMAIL}" style="text-decoration:none">{EMAIL}</a><span>© 2026 Teki Solves</span></div>
   </div>
 </footer>
@@ -385,7 +385,7 @@ def home():
 def products_page():
     cards = "".join(product_card(x) for x in live_products())
     return shell("products.html", "Game assets and digital products | Teki Solves",
-        "Browse game assets and digital products made to help you build, learn and create, starting with Retro Arsenal: 15 retro sci-fi weapon sprites.", f'''
+        "Game assets and digital products to help you build and learn: Retro Arsenal sci-fi weapon sprites and React interview prep with a free lab.", f'''
 <section class="page-hero">
   <div class="wrap">
     <span class="eyebrow">The Teki Solves catalogue</span>
@@ -399,6 +399,16 @@ def products_page():
     <div class="section-head reveal"><span class="eyebrow">Category</span><h2 id="cat-game">Game assets</h2>
     <p>Ready-to-use visual building blocks for game projects. Check each product page for formats, contents, compatibility and licence details.</p></div>
     <div class="product-grid">{cards}</div>
+  </div>
+</section>
+<section class="band" aria-labelledby="cat-learn">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="eyebrow">Category</span><h2 id="cat-learn">React interview prep</h2>
+    <p class="lede">Ten real React interview bugs you fix in your browser, free, plus the full guide that breaks down 30 questions the way interviewers judge them.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.4rem">
+      <a class="btn btn-primary" href="react-interview-lab/">Play the free React Lab</a>
+      <a class="btn btn-outline" href="https://tekisolve.gumroad.com/l/react-interview-questions" target="_blank" rel="noopener">Get the guide (€32)</a>
+    </div></div>
   </div>
 </section>
 <section class="band">
@@ -854,7 +864,7 @@ def react_lab():
     head = f'<link rel="stylesheet" href="lab/lab.css?v={asset_ver("lab/lab.css")}">'
     return path, shell(path, "React Interview Practice: Fix the Bug Challenges | Teki Solves",
         "Free React interview practice. Fix real React bugs in your browser, watch the result live and pass the checks. No sign-up, works on your phone.",
-        body, head_extra=head)
+        body, current="react-interview-lab/", head_extra=head)
 
 # ---------- write ----------
 if os.path.exists(OUT):
