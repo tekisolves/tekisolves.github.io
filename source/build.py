@@ -783,6 +783,77 @@ def relocate(page, path):
     return re.sub(r'(\s(?:href|src|poster|srcset)=")(?!https?:|//|#|mailto:|tel:|data:|/)([^"]*)"',
                   lambda m: f'{m.group(1)}{up}{m.group(2)}"', page)
 
+
+# ---------- React Lab: free interactive interview challenges ----------
+def react_lab():
+    path = "react-interview-lab/index.html"
+    body = f"""<section class="band lab-hero"><div class="wrap">
+  <span class="eyebrow">Free React interview practice</span>
+  <h1 style="margin-top:1rem">React interview practice: fix the bug.</h1>
+  <p class="lede">Real React questions interviewers ask, turned into small challenges. Edit the code, watch the result change live, and pass the checks. Free, no sign-up, works on your phone.</p>
+  <div class="lab-hud" id="labHud" aria-live="polite">
+    <div><small>RANK</small><div class="rank" id="labRank">Intern</div></div>
+    <div class="xpwrap"><small id="labXp">0 XP</small><div class="xpbar"><i id="labXpBar"></i></div><small id="labNext"></small></div>
+    <small id="labCleared"></small>
+  </div>
+</div></section>
+<section class="band" style="padding-top:1.5rem"><div class="wrap">
+  <div class="lab-grid">
+      <div class="lab-panel lab-mission" style="grid-area:mission">
+        <span class="num" id="labNum">BUG HUNT 01</span>
+        <h2 id="labTitle">Loading</h2>
+        <span class="topic" id="labTopic"></span>
+        <p id="labBrief"></p>
+      </div>
+      <div class="lab-panel" style="grid-area:result">
+        <h2>Live result</h2>
+        <div class="lab-arena" id="labPreview"></div>
+      </div>
+      <div class="lab-panel" style="grid-area:code">
+        <h2><label for="labCode">Your code</label></h2>
+        <textarea class="lab-editor" id="labCode" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="labBrief"></textarea>
+        <div class="lab-keys" aria-label="Code keys">
+          <button type="button" data-key="(">(</button><button type="button" data-key=")">)</button>
+          <button type="button" data-key="{{">{{</button><button type="button" data-key="}}">}}</button>
+          <button type="button" data-key=" => "> =&gt; </button><button type="button" data-key="prev">prev</button>
+          <button type="button" data-key=";">;</button><button type="button" data-key="  ">tab</button>
+        </div>
+        <div class="lab-error" id="labError" role="alert" hidden></div>
+        <div class="lab-actions">
+          <button class="btn btn-primary" id="labRun" type="button">Run checks</button>
+          <button class="btn btn-outline btn-sm" id="labHint" type="button">Hint</button>
+          <button class="btn btn-outline btn-sm" id="labReset" type="button">Reset code</button>
+        </div>
+        <div class="lab-hints" id="labHintText"></div>
+      </div>
+      <div class="lab-panel" style="grid-area:checks">
+        <h2>Checks</h2>
+        <ul class="lab-checks" id="labChecks"><li>Press Run checks when you're ready.</li></ul>
+        <p class="lab-verdict" id="labVerdict" aria-live="polite"></p>
+      </div>
+  </div>
+  <div class="lab-panel lab-win" id="labWin" hidden>
+    <span class="lab-badge" id="winBadge">JUNIOR FIX</span>
+    <h2 id="winTitle" style="font-size:1.4rem;margin-top:.7rem">Bug squashed.</h2>
+    <p id="winNote"></p>
+    <h2 id="quizQ" style="margin-top:1.2rem"></h2>
+    <div id="quizOptions"></div>
+    <p id="quizExplain" hidden></p>
+    <div class="lab-cta">
+      <p>Want the full breakdown of this question and 29 more, each with what the interviewer is checking, the common wrong answer and the likely follow-up?</p>
+      <a class="btn btn-primary" id="labGuide" href="#" target="_blank" rel="noopener">Get the React interview guide</a>
+      <p class="mono" style="font-size:.75rem;color:var(--muted);margin-top:.8rem">More challenges are on the way.</p>
+    </div>
+  </div>
+  <noscript><p>This practice lab needs JavaScript to run your code.</p></noscript>
+</div></section>
+<script src="lab/lab-runtime.js?v={asset_ver('lab/lab-runtime.js')}" defer></script>
+<script src="lab/lab.js?v={asset_ver('lab/lab.js')}" defer></script>"""
+    head = f'<link rel="stylesheet" href="lab/lab.css?v={asset_ver("lab/lab.css")}">'
+    return path, shell(path, "React Interview Practice: Fix the Bug Challenges | Teki Solves",
+        "Free React interview practice. Fix real React bugs in your browser, watch the result live and pass the checks. No sign-up, works on your phone.",
+        body, head_extra=head)
+
 # ---------- write ----------
 if os.path.exists(OUT):
     shutil.rmtree(OUT)
@@ -790,6 +861,7 @@ os.makedirs(OUT)
 for f in ("style.css", "script.js", "site.webmanifest"):
     shutil.copy(os.path.join(HERE, f), OUT)
 shutil.copytree(os.path.join(HERE, "assets"), os.path.join(OUT, "assets"))
+shutil.copytree(os.path.join(HERE, "lab"), os.path.join(OUT, "lab"))   # React Lab scripts and styles
 
 pages = {"index.html": home(), "products.html": products_page(), "about.html": about(), "contact.html": contact(), "404.html": not_found()}
 for src, title in (("privacy-policy.html", "Privacy Policy"), ("cookie-policy.html", "Cookie Policy")):
@@ -807,6 +879,8 @@ for p in posts:
     path, content = post_page(p)
     pages[path] = content
 path, content = blog_index(posts)
+pages[path] = content
+path, content = react_lab()
 pages[path] = content
 for name, content in pages.items():
     os.makedirs(os.path.dirname(os.path.join(OUT, name)), exist_ok=True)
