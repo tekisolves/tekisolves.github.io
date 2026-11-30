@@ -80,7 +80,10 @@
 
   /* ---------- DOM ---------- */
   var $ = function (id) { return document.getElementById(id); };
-  var ch = CHALLENGES[0];
+  // Pick a challenge with ?c=<id> (defaults to the first). Ids are exposed for the automated tests.
+  window.TekiLabChallenges = CHALLENGES.map(function (c) { return c.id; });
+  var wanted = new URLSearchParams(location.search).get('c');
+  var ch = CHALLENGES.filter(function (c) { return c.id === wanted; })[0] || CHALLENGES[0];
   var editor = $('labCode'), preview = $('labPreview'), errorBox = $('labError'), checksList = $('labChecks');
   var previewRoot = null, timer = null;
 

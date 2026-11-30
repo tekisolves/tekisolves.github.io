@@ -1,0 +1,13 @@
+{
+  "_readme": "Test cases for every React Lab challenge. Each challenge in source/lab/lab.js needs an entry here, or the tests fail. 'replace' swaps text in the starter code to make each version.",
+  "triple-tap": {
+    "buggy": {"replace": []},
+    "junior": {"replace": [["    setCharge(charge + 1);\n    setCharge(charge + 1);\n    setCharge(charge + 1);", "    setCharge(charge + 3);"]]},
+    "senior": {"replace": [["    setCharge(charge + 1);\n    setCharge(charge + 1);\n    setCharge(charge + 1);", "    setCharge(prev => prev + 1);\n    setCharge(prev => prev + 1);\n    setCharge(prev => prev + 1);"]]},
+    "wrong": [
+      {"why": "adds 2", "replace": [["    setCharge(charge + 1);\n    setCharge(charge + 1);\n    setCharge(charge + 1);", "    setCharge(c => c + 2);"]]},
+      {"why": "button removed", "replace": [["<button onClick={boost}>Boost +3</button>", ""]]}
+    ],
+    "quiz_answer": 1
+  }
+}
