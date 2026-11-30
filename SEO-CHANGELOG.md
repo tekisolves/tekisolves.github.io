@@ -2,6 +2,12 @@
 
 Newest first. Updated automatically after every deploy.
 
+## 2026-11-30 16:33 UTC: Free React Lab: Bug Hunt 01, The Triple Tap (PR #31)
+
+- (no details in the commit message)
+- Areas changed: Page templates and SEO tags
+- SEO check after deploy: 13 pages checked, 0 critical problems, 1 minor warnings
+
 ## 2026-11-29 15:41 UTC: Admin dashboard: encrypt the page (no card needed) (PR #30)
 
 - (no details in the commit message)
