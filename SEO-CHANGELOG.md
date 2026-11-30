@@ -2,6 +2,12 @@
 
 Newest first. Updated automatically after every deploy.
 
+## 2026-11-30 17:08 UTC: React Lab: all 10 Bug Hunt challenges, fully tested (PR #33)
+
+- (no details in the commit message)
+- Areas changed: Automation (build, deploy, checks), Page templates and SEO tags
+- SEO check after deploy: 13 pages checked, 0 critical problems, 1 minor warnings
+
 ## 2026-11-30 16:33 UTC: Free React Lab: Bug Hunt 01, The Triple Tap (PR #31)
 
 - (no details in the commit message)
