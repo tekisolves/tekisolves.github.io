@@ -11,7 +11,7 @@
 @keyframes labfloat{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-28px)}}
 .lab-grid{display:grid;gap:1.25rem;grid-template-columns:1fr;grid-template-areas:'mission' 'result' 'code' 'checks'}
 /* Phones: the live result sits right under the mission so you see it change. Desktop: code left, result right. */
-@media (min-width:900px){.lab-grid{grid-template-columns:1.15fr .85fr;grid-template-areas:'mission result' 'code result' 'code checks';align-items:start}}
+@media (min-width:900px){.lab-grid{grid-template-columns:1.15fr .85fr;grid-template-areas:'mission result' 'code checks';align-items:start}}
 .lab-panel{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:1.1rem}
 .lab-panel h2{font:700 1rem var(--display);margin:0 0 .6rem}
 .lab-mission .num{font:500 .72rem var(--mono);letter-spacing:.16em;color:var(--sun)}
@@ -24,7 +24,7 @@
 .lab-keys button{min-width:44px;min-height:40px;padding:.3rem .6rem;border-radius:6px;border:1px solid var(--line);background:#0b0e0c;color:var(--fg);font:500 .85rem var(--mono);cursor:pointer}
 .lab-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.4rem}
 .lab-error{margin-top:.6rem;padding:.7rem .8rem;border-radius:8px;background:rgba(255,122,89,.12);border:1px solid rgba(255,122,89,.4);color:#ffb39f;font:500 .8rem/1.5 var(--mono);white-space:pre-wrap}
-.lab-arena{min-height:11rem;display:grid;place-items:center;padding:1rem;border-radius:8px;background:radial-gradient(circle at 50% 30%,rgba(178,221,49,.12),transparent 60%),#0b0e0c;border:1px dashed rgba(178,221,49,.3)}
+.lab-arena{min-height:17rem;display:grid;place-items:center;padding:1rem;border-radius:8px;background:radial-gradient(circle at 50% 30%,rgba(178,221,49,.12),transparent 60%),#0b0e0c;border:1px dashed rgba(178,221,49,.3)}
 .lab-checks{list-style:none;margin:.4rem 0 0;padding:0;font:500 .85rem/1.5 var(--mono)}
 .lab-checks li{padding:.35rem 0 .35rem 1.7rem;position:relative;color:var(--muted)}
 .lab-checks li::before{content:'·';position:absolute;left:.4rem}
@@ -39,10 +39,36 @@
 .lab-option.right{border-color:var(--lime);color:var(--lime)}.lab-option.wrong{border-color:#ff7a59;color:#ff7a59}
 .lab-option:disabled{cursor:default}
 .lab-cta{margin-top:1.1rem;padding-top:1rem;border-top:1px solid var(--line)}
-/* The reader's component in the arena */
-.charger{width:min(100%,280px);text-align:center;font-family:var(--sans)}
-.charger .meter{height:16px;border-radius:99px;background:#1a201c;border:1px solid rgba(178,221,49,.35);overflow:hidden}
-.charger .meter i{display:block;height:100%;background:linear-gradient(90deg,var(--emerald),var(--lime));box-shadow:0 0 14px rgba(178,221,49,.7);transition:width .35s var(--ease)}
-.charger p{margin:.8rem 0;color:var(--fg)}
-.charger b{color:var(--lime);font-family:var(--mono)}
-.charger button{min-height:44px;padding:.6rem 1.2rem;border-radius:6px;border:0;background:var(--lime);color:#101311;font:700 .9rem var(--sans);cursor:pointer}
+/* Mission map */
+.lab-map{display:flex;gap:.5rem;overflow-x:auto;margin-top:1rem;padding-bottom:.4rem;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.lab-node{flex:0 0 auto;scroll-snap-align:start;display:flex;flex-direction:column;gap:.15rem;min-width:7.2rem;padding:.6rem .75rem;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--muted);text-decoration:none;font-size:.78rem}
+.lab-node b{font:500 .7rem var(--mono);letter-spacing:.12em;color:var(--muted)}
+.lab-node.done{border-color:rgba(178,221,49,.45);color:var(--fg)}
+.lab-node.done b::after{content:' \2713';color:var(--lime)}
+.lab-node.star b::after{content:' \2605';color:var(--sun)}
+.lab-node.current{border-color:var(--sun);color:var(--fg);box-shadow:0 0 0 1px var(--sun) inset}
+.lab-node:hover{color:var(--fg)}
+/* Arena extras: live stats and world controls */
+.lab-world{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;margin-top:.7rem}
+.lab-world{min-height:2.75rem}
+.lab-world small{color:var(--muted);font-size:.75rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.lab-controls{display:flex;flex-wrap:wrap;gap:.5rem}
+.lab-closed{color:var(--muted);font:500 .85rem var(--mono)}
+.lab-test-host{position:absolute;left:-9999px;top:0;width:360px}
+/* The reader's component in the arena (shared look for every challenge) */
+.lab-arena .panel,.lab-test-host .panel{width:min(100%,320px);display:flex;flex-direction:column;align-items:center;gap:.7rem;text-align:center;font-family:var(--sans);color:var(--fg)}
+.lab-arena .label{font:500 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lab-arena .big{font:700 2rem/1.1 var(--display);color:var(--lime);text-shadow:0 0 18px rgba(178,221,49,.35);word-break:break-word}
+.lab-arena .big.report{font-size:1.15rem;color:var(--fg);text-shadow:none;min-height:2.6em;display:grid;place-items:center}
+.lab-arena .chip{font:500 .75rem var(--mono);padding:.25rem .6rem;border:1px solid var(--line);border-radius:99px;color:var(--muted)}
+.lab-arena .meter{width:100%;height:16px;border-radius:99px;background:#1a201c;border:1px solid rgba(178,221,49,.35);overflow:hidden}
+.lab-arena .meter i{display:block;height:100%;background:linear-gradient(90deg,var(--emerald),var(--lime));box-shadow:0 0 14px rgba(178,221,49,.7);transition:width .35s var(--ease)}
+.lab-arena .row{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.lab-arena .list{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:.4rem;text-align:left}
+.lab-arena .list li{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.45rem .6rem;border:1px solid var(--line);border-radius:6px;background:#12170f;font-size:.9rem}
+.lab-arena input{min-height:44px;width:100%;box-sizing:border-box;padding:.5rem .7rem;border-radius:6px;border:1px solid var(--line);background:#12170f;color:var(--fg);font:500 1rem var(--sans)}
+.lab-arena .list input{width:9rem;min-height:38px;font-size:.9rem}
+.lab-arena input:focus{outline:2px solid var(--lime);outline-offset:1px}
+.lab-arena button{min-height:44px;padding:.6rem 1.1rem;border-radius:6px;border:0;background:var(--lime);color:#101311;font:700 .9rem var(--sans);cursor:pointer}
+.lab-arena button[aria-pressed="false"]{background:none;border:1px solid var(--line);color:var(--fg)}
+.lab-arena button:active{transform:translateY(1px)}

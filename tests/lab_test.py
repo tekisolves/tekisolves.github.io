@@ -12,12 +12,13 @@ What it checks, in a real headless Chrome:
 Run locally:   cd source && TEKI_EMAIL=test@example.com python3 build.py && cd .. && python3 tests/lab_test.py
 Needs:         pip install playwright && python3 -m playwright install chromium
 """
-import gzip, http.server, json, os, socketserver, sys, threading
+import gzip, http.server, os, socketserver, sys, threading
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "source", "dist")
-CASES = json.load(open(os.path.join(ROOT, "tests", "lab_cases.json")))
+sys.path.insert(0, os.path.join(ROOT, "tests"))
+from lab_cases import CASES
 RUNTIME_GZIP_BUDGET = 150_000          # bytes; keeps the lab quick on low-end phones
 failures = []
 
@@ -58,8 +59,8 @@ def apply(code, replaces):
 
 def run(page, code):
     page.fill("#labCode", code)
-    page.click("#labRun")
-    page.wait_for_function("document.querySelector('#labVerdict').textContent.length > 0 && !document.querySelector('#labRun').disabled")
+    page.evaluate("document.querySelector('#labRun').click()")   # a real tap; avoids the cookie banner covering it
+    page.wait_for_function("(() => { const v = document.querySelector('#labVerdict').textContent; return v.length > 0 && !/Running/.test(v) && !document.querySelector('#labRun').disabled; })()", timeout=15000)
     return "All checks passed" in page.inner_text("#labVerdict")
 
 with sync_playwright() as p:
@@ -88,29 +89,33 @@ with sync_playwright() as p:
     page, errors = open_page(browser, BASE)
     ids = page.evaluate("window.TekiLabChallenges")
     page.close()
+    check(len(ids) == len(CASES), f"{len(ids)} challenges on the page, {len(CASES)} in tests/lab_cases.py")
     for cid in ids:
         print(f"Challenge: {cid}")
         case = CASES.get(cid)
-        check(case is not None, f"{cid} has test cases in tests/lab_cases.json")
+        check(case is not None, f"{cid} has test cases in tests/lab_cases.py")
         if not case:
             continue
         page, errors = open_page(browser, BASE + "?c=" + cid)
         page.evaluate("localStorage.clear()"); page.reload(); page.wait_for_function("window.TekiLab && window.TekiLabChallenges")
         page.click("#labReset")
         starter = page.input_value("#labCode")
-        check(not run(page, apply(starter, case["buggy"]["replace"])), "buggy starter code fails the checks")
-        for w in case.get("wrong", []):
-            check(not run(page, apply(starter, w["replace"])), f"wrong fix fails ({w['why']})")
-        check(run(page, apply(starter, case["junior"]["replace"])), "junior fix passes")
-        check(page.inner_text("#winBadge") == "JUNIOR FIX", "junior fix gets the Junior badge")
-        xp_junior = page.inner_text("#labXp")
-        check(run(page, apply(starter, case["senior"]["replace"])), "senior fix passes")
-        check(page.inner_text("#winBadge") == "SENIOR BADGE", "senior fix gets the Senior badge")
-        check(xp_junior != page.inner_text("#labXp"), "senior fix adds bonus XP")
-        before = page.inner_text("#labXp")
-        page.locator("#quizOptions button").nth(case["quiz_answer"]).click()
-        check(page.inner_text("#labXp") != before and page.is_visible("#quizExplain"), "right quiz answer pays XP and explains")
-        check(not errors, f"no JavaScript errors ({errors[:1]})")
+        check(not run(page, starter), "starter (buggy) code fails the checks")
+        for why, code in case["fails"]:
+            check(not run(page, code), f"wrong fix fails: {why}")
+        xp, earned = page.inner_text("#labXp"), set()
+        for i, (badge, code) in enumerate(case["passes"]):
+            ok = run(page, code)
+            check(ok, f"fix {i + 1} passes")
+            check(page.inner_text("#winBadge") == badge, f"fix {i + 1} earns {badge} (got {page.inner_text('#winBadge')})")
+            if badge not in earned:   # XP is paid once per badge, never twice
+                check(page.inner_text("#labXp") != xp, f"fix {i + 1} pays XP")
+            else:
+                check(page.inner_text("#labXp") == xp, f"fix {i + 1} doesn't pay XP twice")
+            earned.add(badge); xp = page.inner_text("#labXp")
+        page.locator("#quizOptions button").nth(case["quiz"]).click()
+        check(page.inner_text("#labXp") != xp and page.is_visible("#quizExplain"), "right follow-up answer pays XP and explains")
+        check(not errors, f"no JavaScript errors {errors[:1]}")
         page.close()
 
     # ---------- 3. page behaviour ----------
@@ -123,9 +128,11 @@ with sync_playwright() as p:
     page.click("#labReset"); page.wait_for_timeout(700)
     check(not page.is_visible("#labError"), "error clears after reset")
     check(page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"), "no sideways scrolling on a phone")
-    page.evaluate("localStorage.setItem('tk-react-lab-v1', JSON.stringify({xp: 260, done: {'triple-tap': {}}, code: {}, hints: {}}))")
+    check(page.locator("#labMap a").count() == len(ids), "mission map lists every challenge")
+    page.evaluate("localStorage.setItem('tk-react-lab-v1', JSON.stringify({xp: 260, done: {'triple-tap': {senior: true}}, code: {}, hints: {}}))")
     page.reload(); page.wait_for_function("window.TekiLab && window.TekiLabChallenges"); page.wait_for_timeout(300)
     check(page.inner_text("#labXp") == "260 XP" and page.inner_text("#labRank") == "Junior", "progress survives a reload")
+    check("frozen" in page.inner_text("#labTitle").lower(), "opens the first challenge not yet cleared")
     check(not errors, f"no JavaScript errors ({errors[:1]})")
     browser.close()
 
