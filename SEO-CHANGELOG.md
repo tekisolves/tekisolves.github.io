@@ -2,6 +2,12 @@
 
 Newest first. Updated automatically after every deploy.
 
+## 2026-12-04 23:51 UTC: SEO bot: never repeat, block duplicate content, more creative digest (PR #47)
+
+- (no details in the commit message)
+- Areas changed: Documentation, SEO bot rules
+- SEO check after deploy: 17 pages checked, 0 critical problems, 2 minor warnings
+
 ## 2026-12-04 23:36 UTC: Labs: inked vector characters for Byte and Sir Segfault (PR #48)
 
 - (no details in the commit message)
