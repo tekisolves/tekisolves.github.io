@@ -61,10 +61,15 @@ with sync_playwright() as p:
             ok_all = True
             for ln, col in spots:
                 col = min(col, max(0, len(lines[ln]) - 1))
-                pt = into_view(pg, ln, col)
-                pg.mouse.click(pt["x"], pt["y"]) if dev != "phone" else pg.touchscreen.tap(pt["x"], pt["y"])
-                pg.wait_for_timeout(120)
-                got = pg.evaluate("document.querySelector('#labCode').selectionStart")
+                for attempt in range(2):
+                    pt = into_view(pg, ln, col)
+                    y0 = pg.evaluate("scrollY")
+                    pg.mouse.click(pt["x"], pt["y"]) if dev != "phone" else pg.touchscreen.tap(pt["x"], pt["y"])
+                    pg.wait_for_timeout(350)
+                    got = pg.evaluate("document.querySelector('#labCode').selectionStart")
+                    # On a phone the browser scrolls the editor up when the keyboard opens. If the page moved
+                    # under the finger, a person just taps again; anything else is a real alignment bug.
+                    if got == pt["idx"] or pg.evaluate("scrollY") == y0: break
                 if got != pt["idx"]: ok_all = False; print(f"     line {ln+1} col {col}: caret at {got}, expected {pt['idx']}")
             check(ok_all, "clicking a character puts the caret on it")
             # 2. scroll the editor sideways and down, then click again
