@@ -1,6 +1,6 @@
-/* Byte, the Teki Solves lab mascot: an undercover senior dev. A pixel elephant in a fedora and trench coat, with the gold Teki badge.
+/* Byte, the Teki Solves lab mascot: an undercover senior dev, the guardian's "guy in the chair". Hoodie, headset, gold Teki pin.
    Byte watches the lab and reacts in real time: typing streaks, a clean compile, the senior move, a pass,
-   a failed run, a hint, a paste. Drawn on a tiny canvas from the pixel map below (no images, no libraries).
+   a failed run, a hint, a paste. The art and its animation rig live in lab-art.js (vector, no images, no libraries).
    It listens for 'teki:lab' events (from lab-hud.js and lab-fx.js) and reads the page; it never changes the lab. */
 (function () {
   'use strict';
@@ -9,104 +9,42 @@
   if (!area || !window.TekiEditor) return;
   var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- the sprite: 28 x 23 pixels ----------
-     An undercover senior dev: a round, big-eyed elephant (cute shapes help people slow down and focus:
-     Nittono et al., PLOS ONE 2012) in a fedora with the lime band, a trench coat and the gold Teki badge.
-     Faces are pixel patches [x, y, colour] over the eyes. */
-  var PAL = { o: '#0b0e0c', b: '#d6dbd4', s: '#a8b1a8', p: '#ffaaa0', P: '#e8827a', e: '#161a17', w: '#ffffff',
-    H: '#262c28', h: '#3e4640', v: '#b2dd31', k: '#d6be8c', K: '#aa9264', g: '#f2b63d', c: '#7fd8c9', G: '#141815' };
-  var BASE = [
-    ".........oHHHooHHHo.........",
-    "........oHHHHhhHHHHo........",
-    "........oHHHHHHHHHHo........",
-    ".....oooovvvvvvvvvvoooo.....",
-    "....oHHHHHHHHHHHHHHHHHHo....",
-    "...oHoooooobbbbbbooooooHo...",
-    "...oooooobbbbbbbbbboooooo...",
-    "..osssssbbbbbbbbbbbbssssso..",
-    ".osssppbbbbbbbbbbbbbbppssso.",
-    ".osspppbbbbbbbbbbbbbbpppsso.",
-    "ossspppbbbbbbbbbbbbbbpppssso",
-    "osspppbbbbbbbbbbbbbbbbpppsso",
-    "osspppbbbbbbbbbbbbbbbbpppsso",
-    "ossspppbppbbbsbbbbppbpppssso",
-    ".osspppbbbbbbsbbbbbbbpppsso.",
-    ".osssppbbbbPbsbbsbbbbppssso.",
-    "..ossssssbbbPsbbsbbsssssso..",
-    "...oooooossssssssssoooooo...",
-    "......oKKKkkkKKkkkKKKo......",
-    "......okkkKkkKKkkKkkko......",
-    "......okkkkKkKKkKkkkko......",
-    "......okkkgkkKKkkkkkko......",
-    "......oKKgKgKKKKKKKKKo......"
-  ];
-  var FACES = {
-    idle: [[9, 9, "w"], [10, 9, "e"], [11, 9, "e"], [9, 10, "e"], [10, 10, "e"], [11, 10, "e"], [9, 11, "e"], [10, 11, "e"], [11, 11, "e"], [16, 9, "w"], [17, 9, "e"], [18, 9, "e"], [16, 10, "e"], [17, 10, "e"], [18, 10, "e"], [16, 11, "e"], [17, 11, "e"], [18, 11, "e"]],
-    blink: [[9, 9, "b"], [10, 9, "b"], [11, 9, "b"], [9, 10, "b"], [10, 10, "b"], [11, 10, "b"], [9, 11, "e"], [10, 11, "e"], [11, 11, "e"], [16, 9, "b"], [17, 9, "b"], [18, 9, "b"], [16, 10, "b"], [17, 10, "b"], [18, 10, "b"], [16, 11, "e"], [17, 11, "e"], [18, 11, "e"]],
-    happy: [[9, 9, "b"], [10, 9, "b"], [11, 9, "b"], [9, 10, "b"], [10, 10, "e"], [11, 10, "b"], [9, 11, "e"], [10, 11, "b"], [11, 11, "e"], [16, 9, "b"], [17, 9, "b"], [18, 9, "b"], [16, 10, "b"], [17, 10, "e"], [18, 10, "b"], [16, 11, "e"], [17, 11, "b"], [18, 11, "e"], [8, 12, "P"], [19, 12, "P"]],
-    oops: [[9, 9, "w"], [10, 9, "w"], [11, 9, "w"], [9, 10, "w"], [10, 10, "e"], [11, 10, "w"], [9, 11, "w"], [10, 11, "w"], [11, 11, "w"], [16, 9, "w"], [17, 9, "w"], [18, 9, "w"], [16, 10, "w"], [17, 10, "e"], [18, 10, "w"], [16, 11, "w"], [17, 11, "w"], [18, 11, "w"], [23, 6, "c"], [23, 7, "c"]],
-    think: [[9, 9, "e"], [10, 9, "e"], [11, 9, "e"], [9, 10, "e"], [10, 10, "w"], [11, 10, "e"], [9, 11, "b"], [10, 11, "b"], [11, 11, "b"], [16, 9, "e"], [17, 9, "e"], [18, 9, "e"], [16, 10, "e"], [17, 10, "w"], [18, 10, "e"], [16, 11, "b"], [17, 11, "b"], [18, 11, "b"]]
-  };
-  var W = BASE[0].length, H = BASE.length;
-  function rows(face) {
-    var r = BASE.map(function (l) { return l.split(''); });
-    (FACES[face] || FACES.idle).forEach(function (p) { r[p[1]][p[0]] = p[2]; });
-    return r.map(function (l) { return l.join(''); });
-  }
-
-  /* ---------- the dock: Byte peeks over the top of the code panel ---------- */
+  /* ---------- the dock: Byte sits on the top edge of the code panel ----------
+     The art is lab-art.js: a human dev in a lime-trimmed hoodie and headset, inked in the brand's comic style.
+     Cute, friendly faces help people slow down and focus (Nittono et al., PLOS ONE 2012). */
   var panel = area.closest('.lab-panel');
   var dock = document.createElement('div'); dock.className = 'lab-mascot';
   dock.innerHTML = '<p class="lab-mascot-say" id="labMascotSay" role="status" aria-live="polite"></p>' +
-    '<button type="button" class="lab-mascot-poke" aria-label="Poke Byte for a tip"><canvas class="lab-mascot-art" width="' + (W + 8) + '" height="' + (H + 6) + '" aria-hidden="true"></canvas></button>';
+    '<button type="button" class="lab-mascot-poke" aria-label="Poke Byte for a tip"></button>';
   panel.appendChild(dock); panel.classList.add('has-mascot');
-  var cv = dock.querySelector('canvas'), ctx = cv.getContext('2d'), say = $('labMascotSay');
+  var say = $('labMascotSay'), poke = dock.querySelector('.lab-mascot-poke');
+  var art = window.TekiArt.rig('byte', poke);
+  art.el.classList.add('lab-mascot-art'); art.el.setAttribute('aria-hidden', 'true');
 
-  var mood = 'idle', moodUntil = 0, hop = 0, sparks = [], raf = 0, last = 0, blinkAt = 0;
-  function draw(t) {
-    ctx.clearRect(0, 0, cv.width, cv.height);
-    var eyes = mood === 'idle' && t < blinkAt + 140 && t > blinkAt ? 'blink' : mood === 'idle' ? 'idle' : mood;
-    var lift = Math.round(hop), r = rows(eyes);
-    for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
-      var c = PAL[r[y].charAt(x)]; if (!c) continue;
-      ctx.fillStyle = c; ctx.fillRect(x + 4, y + 4 - lift, 1, 1);
-    }
-    sparks.forEach(function (s) { ctx.fillStyle = s.c; ctx.fillRect(Math.round(s.x), Math.round(s.y), 1, 1); });
+  var mood = 'idle', moodTimer = 0;
+  function setMood(m, ms) {
+    mood = m; art.mood(m); clearTimeout(moodTimer);
+    if (m !== 'idle') moodTimer = setTimeout(function () { mood = 'idle'; art.mood('idle'); }, ms || 1600);
   }
-  function tick(t) {
-    if (t - last < 1000 / 24) { raf = requestAnimationFrame(tick); return; }   // 24fps is plenty for pixel art
-    last = t;
-    if (moodUntil && t > moodUntil) { mood = 'idle'; moodUntil = 0; }
-    hop = mood === 'happy' && !REDUCED ? Math.abs(Math.sin(t / 90)) * 3 : Math.max(0, hop - .6);
-    sparks = sparks.filter(function (s) { s.x += s.vx; s.y += s.vy; s.vy += .05; return --s.life > 0; });
-    draw(t);
-    var busy = mood !== 'idle' || hop > 0 || sparks.length || (t > blinkAt && t < blinkAt + 160);
-    raf = busy ? requestAnimationFrame(tick) : 0;
-  }
-  function wake() { if (!raf) raf = requestAnimationFrame(tick); }
-  function blinkLoop() { blinkAt = performance.now(); wake(); setTimeout(blinkLoop, 2600 + Math.random() * 2600); }
 
   /* ---------- reactions ---------- */
   var sayTimer = 0;
   function react(m, text, ms, opts) {
     opts = opts || {};
-    mood = m; moodUntil = performance.now() + (ms || 1600);
-    if (opts.sparks && !REDUCED) for (var i = 0; i < 14; i++)
-      sparks.push({ x: W / 2 + 4, y: 6, vx: (Math.random() - .5) * 1.4, vy: -Math.random() * 1.2 - .4, life: 22 + Math.random() * 10,
-        c: ['#b2dd31', '#f2b63d', '#f4f3ed', '#7fd8c9'][i % 4] });
+    setMood(m, ms);
+    if (opts.sparks) art.burst();
     dock.classList.remove('pop'); void dock.offsetWidth; dock.classList.add('pop');
     if (text) {
-      say.textContent = text; dock.classList.add('talking');
+      say.textContent = text; dock.classList.add('talking'); art.talk(text.length * 45);
       clearTimeout(sayTimer); sayTimer = setTimeout(function () { dock.classList.remove('talking'); }, opts.hold || 3200);
     }
-    wake();
   }
   /* ---------- poke Byte: a tip that fits the lab and the moment, never the same twice in a row ---------- */
   var TS = !!$('tsErrors');
   var TIPS = {
     any: ['Interview tip: say the bug out loud before you fix it. They grade the thinking, not just the fix.',
       'Smallest change that makes the checks pass. Then make it nice.',
-      'Elephants never forget. Typing it yourself is how you join the club.',
+      'Typing it yourself is how it sticks. Copy-paste skips the part your brain needs.',
       'Undercover tip: explain your fix in one sentence. If you can, you understand it.',
       'Why do devs love dark mode? Light attracts bugs. Look at him over there.',
       'Stuck? Read the red check word by word. It is telling you the answer.'],
@@ -127,14 +65,14 @@
   function tip() {
     var step = document.body.getAttribute('data-lab-step') || 'spot';
     if (pokes === 4) return 'Okay, that tickles.';
-    if (pokes === 8) return 'I\'m an elephant. I will remember this.';
+    if (pokes === 8) return 'Careful, I bruise. Ask me for a tip instead.';
     var pool = (TIPS[step] || []).concat(TIPS[TS ? 'ts' : 'react'], TIPS.any);
     var fresh = pool.filter(function (t) { return recentTips.indexOf(t) < 0; });
     var t = (fresh.length ? fresh : pool)[Math.floor(Math.random() * (fresh.length || pool.length))];
     recentTips.push(t); if (recentTips.length > 8) recentTips.shift();
     return t;
   }
-  dock.querySelector('.lab-mascot-poke').addEventListener('click', function () {
+  poke.addEventListener('click', function () {
     var now = Date.now(); if (now - lastPoke < 500) return;   // no machine-gun clicking
     lastPoke = now; pokes++;
     react(pokes === 4 || pokes === 8 ? 'oops' : 'happy', tip(), 900, { hold: 5200 });
@@ -152,7 +90,7 @@
     var d = e.detail || {};
     switch (d.type) {
       case 'type':
-        typed += d.n || 0;
+        typed += d.n || 0; art.look(-1.4, 1.8, 1500);   // eyes on your code
         if (typed >= 60 && streaks < STREAK.length) { typed = 0; react('happy', STREAK[streaks++], 1200, { sparks: true }); }
         clearTimeout(idleTimer);
         idleTimer = setTimeout(function () {
@@ -192,6 +130,5 @@
     hadError = now;
   }).observe(watch, { attributes: true, childList: true, subtree: true, characterData: true });
 
-  draw(0); blinkLoop();
   setTimeout(function () { react('happy', "Psst. I'm Byte, an undercover senior dev. Type the fix yourself, and I'll have your back.", 1300, { hold: 4500 }); }, 900);
 })();

@@ -179,8 +179,8 @@
 
 /* ---------- Byte, the lab mascot (lab-mascot.js) ---------- */
 .lab-panel.has-mascot{position:relative}
-.lab-mascot{position:absolute;right:.9rem;top:-40px;z-index:2;pointer-events:none}
-.lab-mascot-art{width:100px;height:81px;image-rendering:pixelated;image-rendering:crisp-edges;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.lab-mascot{position:absolute;right:.9rem;top:-42px;z-index:2;pointer-events:none}
+.lab-mascot-art{position:relative;width:88px;height:88px}
 .lab-mascot.pop .lab-mascot-art{animation:mascotpop .32s cubic-bezier(.2,1.5,.4,1)}
 @keyframes mascotpop{from{transform:scale(.88)}to{transform:scale(1)}}
 .lab-mascot-say{position:absolute;right:calc(100% + .4rem);bottom:45%;width:max-content;max-width:min(15rem,58vw);margin:0;padding:.55rem .7rem;border-radius:10px 10px 2px 10px;background:#0b0e0c;border:1px solid rgba(178,221,49,.45);
@@ -193,7 +193,7 @@
 .lab-boss.has-nemesis>*{grid-column:2}
 .lab-boss.has-nemesis>.lab-nemesis-poke{grid-column:1;grid-row:1/span 3;align-self:start}
 .lab-boss.has-nemesis>.lab-nemesis-say{grid-column:1/-1}
-.lab-nemesis-art{width:62px;height:50px;image-rendering:pixelated;image-rendering:crisp-edges;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.lab-nemesis-art{width:68px;height:68px;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
 .lab-boss.nemesis-down .lab-nemesis-art{transform:rotate(180deg) translateY(-4px)}
 .lab-nemesis-name{margin-right:auto;padding-right:.6rem;color:var(--fg);letter-spacing:.08em}
 .lab-boss.has-nemesis .lab-boss-top{gap:.4rem}
@@ -204,12 +204,70 @@
 @media (prefers-reduced-motion:reduce){.lab-nemesis-art{transition:none}}
 
 /* Poke Byte or Sir Segfault: pixel buttons with a squash on click */
-.lab-mascot-poke,.lab-nemesis-poke{display:block;padding:0;margin:0;border:0;background:none;cursor:pointer;border-radius:8px;-webkit-tap-highlight-color:transparent}
+.lab-mascot-poke,.lab-nemesis-poke{position:relative;display:block;padding:0;margin:0;border:0;background:none;cursor:pointer;border-radius:8px;-webkit-tap-highlight-color:transparent}
 .lab-mascot-poke{pointer-events:auto}
 .lab-mascot-poke:focus-visible,.lab-nemesis-poke:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
-.lab-mascot-poke:hover .lab-mascot-art,.lab-nemesis-poke:hover .lab-nemesis-art{filter:drop-shadow(0 0 8px rgba(178,221,49,.35))}
+.lab-mascot-poke:hover .lab-mascot-art,.lab-nemesis-poke:hover .lab-nemesis-art{transform:translateY(-2px)}
 .lab-mascot-poke:active .lab-mascot-art{transform:scale(.92,.86)}
 .lab-nemesis-poke.poked{animation:nemesispoke .3s cubic-bezier(.3,1.6,.5,1)}
 @keyframes nemesispoke{0%{transform:scale(1.12,.82)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.lab-nemesis-poke.poked{animation:none}.lab-mascot-poke:active .lab-mascot-art{transform:none}}
-@media (max-width:640px){.lab-mascot{top:-18px;right:.5rem}.lab-mascot-art{width:74px;height:60px}}
+@media (max-width:640px){.lab-mascot{top:-22px;right:.5rem}.lab-mascot-art{width:66px;height:66px}}
+
+/* ---------- Lab characters (lab-art.js): inked vector art, moods by data-mood, transform-only animation ---------- */
+.tk-char{display:block;overflow:visible}
+.tk-char .tk-m,.tk-char .tk-happy-eyes,.tk-char .tk-sweat,.tk-char .tk-closed,.tk-char .tk-x-eyes{display:none}
+.tk-char[data-mood=idle] .tk-m-idle,.tk-char[data-mood=happy] .tk-m-happy,.tk-char[data-mood=oops] .tk-m-oops,.tk-char[data-mood=think] .tk-m-think,
+.tk-char[data-mood=smug] .tk-m-smug,.tk-char[data-mood=hurt] .tk-m-hurt,.tk-char[data-mood=panic] .tk-m-panic,.tk-char[data-mood=dead] .tk-m-dead{display:inline}
+.tk-char.talk:not([data-mood=dead]) .tk-m{display:none}
+.tk-char.talk:not([data-mood=dead]) .tk-m-talk{display:inline;transform-box:fill-box;transform-origin:center;animation:tktalk .2s steps(2) infinite}
+@keyframes tktalk{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+.tk-char .tk-lid{transform:scaleY(0);transform-box:fill-box;transform-origin:50% 0;transition:transform .09s}
+.tk-char.blink .tk-lid{transform:scaleY(1)}
+.tk-char.blink .tk-eyes>ellipse,.tk-char.blink .tk-pupils{visibility:hidden}
+.tk-char.blink .tk-closed{display:inline}
+.tk-char .tk-pupils{transform:translate(var(--look-x,0),var(--look-y,0));transition:transform .25s}
+.tk-char .tk-brow{transform-box:fill-box;transform-origin:center;transition:transform .2s}
+.tk-char .tk-blush{opacity:0;transition:opacity .3s}
+/* Byte's moods */
+.tk-char[data-mood=happy] .tk-happy-eyes{display:inline}
+.tk-char[data-mood=happy] .tk-eyes>ellipse,.tk-char[data-mood=happy] .tk-pupils,.tk-char[data-mood=happy] .tk-lids{display:none}
+.tk-char[data-mood=happy] .tk-blush{opacity:.55}
+.tk-char[data-mood=happy] .tk-brow{transform:translateY(-1.2px)}
+.tk-char[data-mood=oops] .tk-sweat,.tk-char[data-mood=panic] .tk-sweat{display:inline}
+.tk-char[data-mood=oops] .tk-brow-l{transform:translateY(-1.6px) rotate(-10deg)}
+.tk-char[data-mood=oops] .tk-brow-r{transform:translateY(-1.6px) rotate(10deg)}
+.tk-char[data-mood=think] .tk-pupils{transform:translate(1.6px,-2px)}
+.tk-char[data-mood=think] .tk-lid{transform:scaleY(.42)}
+.tk-char[data-mood=think] .tk-brow-r{transform:translateY(-2px) rotate(-6deg)}
+/* Sir Segfault's moods */
+.tk-char[data-mood=smug] .tk-lid{transform:scaleY(.45)}
+.tk-char[data-mood=hurt] .tk-lid{transform:scaleY(1)}
+.tk-char[data-mood=hurt] .tk-eyes>ellipse,.tk-char[data-mood=hurt] .tk-pupils{visibility:hidden}
+.tk-char[data-mood=hurt] .tk-closed{display:inline}
+.tk-char[data-mood=panic] .tk-pupils{transform:scale(.7);transform-box:fill-box;transform-origin:center}
+.tk-char[data-mood=panic] .tk-brow-l{transform:rotate(-24deg) translateY(-2px)}
+.tk-char[data-mood=panic] .tk-brow-r{transform:rotate(24deg) translateY(-2px)}
+.tk-char[data-mood=dead] .tk-eyes>ellipse,.tk-char[data-mood=dead] .tk-pupils,.tk-char[data-mood=dead] .tk-lids,.tk-char[data-mood=dead] .tk-monocle{display:none}
+.tk-char[data-mood=dead] .tk-x-eyes{display:inline}
+/* idle life: breathing, a slow head tilt, swaying antennae */
+.tk-char .tk-body{animation:tkbreathe 3.6s ease-in-out infinite}
+.tk-char .tk-head{transform-box:view-box;transform-origin:60px 90px;animation:tktilt 6s ease-in-out infinite}
+.tk-char .tk-antenna-l{transform-box:view-box;transform-origin:50px 40px;animation:tksway 2.8s ease-in-out infinite}
+.tk-char .tk-antenna-r{transform-box:view-box;transform-origin:70px 40px;animation:tksway 2.8s ease-in-out infinite reverse}
+.tk-char[data-mood=panic] .tk-antenna-l,.tk-char[data-mood=panic] .tk-antenna-r{animation-duration:.5s}
+@keyframes tkbreathe{50%{transform:translateY(1.2px)}}
+@keyframes tktilt{25%{transform:rotate(1.6deg)}75%{transform:rotate(-1.6deg)}}
+@keyframes tksway{50%{transform:rotate(6deg)}}
+.tk-char.tk-paused *{animation-play-state:paused!important}
+.tk-spark{position:absolute;left:50%;top:40%;width:6px;height:6px;border-radius:1px;transform:rotate(45deg);pointer-events:none;animation:tkspark .85s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes tkspark{to{transform:translate(var(--dx),var(--dy)) rotate(225deg) scale(.3);opacity:0}}
+@media (prefers-reduced-motion:reduce){.tk-char *,.tk-char{animation:none!important;transition:none!important}}
+
+/* A soft glow behind each character (static gradient, not a filter, so animation stays cheap on low-end phones) */
+.lab-mascot-poke::before,.lab-nemesis-poke::before{content:"";position:absolute;inset:8% 4% 0;border-radius:50% 50% 40% 40%;pointer-events:none}
+.lab-mascot-poke::before{background:radial-gradient(closest-side,rgba(178,221,49,.28),rgba(178,221,49,.08) 60%,transparent)}
+.lab-nemesis-poke::before{background:radial-gradient(closest-side,rgba(255,122,89,.22),rgba(255,122,89,.06) 60%,transparent)}
+.lab-nemesis-art{position:relative}
+.lab-boss.has-nemesis .lab-boss-top{flex-wrap:nowrap;white-space:nowrap}
+@media (max-width:640px){.lab-nemesis-art{width:56px;height:56px}.lab-boss.has-nemesis{column-gap:.6rem}.lab-nemesis-name{padding-right:.3rem;letter-spacing:.02em}.lab-boss.has-nemesis .lab-boss-top{letter-spacing:.06em}}

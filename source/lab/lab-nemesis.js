@@ -1,4 +1,4 @@
-/* Sir Segfault, the bug you are fighting: a posh pixel cockroach with a gold monocle. He lives in the Bug HP box.
+/* Sir Segfault, the bug you are fighting: a posh cockroach in a top hat and gold monocle. He lives in the Bug HP box.
    "AI" here means a small rule-based dialogue director, like the bark systems in games: every line has a moment
    (an event) and a condition on what is going on (run number, Bug HP, the check that failed, pastes, hints, time of
    day, how many times you have beaten him). The most specific matching rule wins, lines don't repeat back to back,
@@ -12,80 +12,25 @@
   var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var NAME = 'Sir Segfault';
 
-  /* ---------- the sprite: 23 x 18 pixels, faces patched onto rows 5-8 ---------- */
-  var PAL = { o: '#0b0e0c', r: '#ff7a59', R: '#c4492f', B: '#8c3422', h: '#ffbeaa', e: '#f4f3ed', k: '#101311',
-    a: '#c4492f', l: '#7a2e1f', m: '#3c120c', g: '#f2b63d', c: '#7fd8c9' };
-  var BASE = [
-    "...aa.............aa...",
-    ".....a...........a.....",
-    "......a.........a......",
-    ".......ooooooooo.......",
-    "......orrrrrrrrro......",
-    ".....orhrrrrrrrrro.....",
-    ".....orrrrrrrrrrro.....",
-    ".....orrrrrrrrrrro.....",
-    ".....orrrrrrrrrrro.....",
-    "......orrrrrrrrro......",
-    "....ooooBBBBBBBoooo....",
-    "...oBBBBBBBoBBBBBBBo...",
-    "l.oBhBBBBBBoBBBBBBBBo.l",
-    ".loBhBBBBBBoBBBBBBBBol.",
-    "l.oBBBBBBBBoBBBBBBBBo.l",
-    ".loBBBBBBBBoBBBBBBBBol.",
-    "...oBBBBBBBoBBBBBBBo...",
-    "....ooooooooooooooo...."
-  ];
-  var FACES = {
-    idle: ["rRRrrrrgggr", "reeRrrgeeeg", "rekerrgekeg", "rrmmmrrgggr"],
-    smug: ["rrrrrrrgggr", "rRRRrrgRRRg", "rekerrgekeg", "rmmmmmrgggr"],
-    hurt: ["rrrrrrrgggr", "rkkrrrgrkkg", "rrrkrrgkrrg", "rrmmmmrgggr"],
-    panic: ["rrrrrrrgggr", "reeerrgeeeg", "reekrrgkeeg", "rmrmrmrgggr"],
-    dead: ["rrrrrrrrrrr", "rkrkrrrkrkr", "rrkrrrrrkrr", "rrrmmmrrrrr"]
-  };
-  var W = 23, H = BASE.length;
-  function rows(face, frame) {
-    var r = BASE.slice(), f = FACES[face] || FACES.idle;
-    for (var i = 0; i < 4; i++) r[5 + i] = r[5 + i].slice(0, 6) + f[i] + r[5 + i].slice(17);
-    if (face !== 'dead') r[9] = r[9].slice(0, 16) + 'g' + r[9].slice(17);           // monocle chain (it falls off when he loses)
-    if (face === 'panic') { r[5] = r[5].slice(0, 4) + 'c' + r[5].slice(5); r[6] = r[6].slice(0, 4) + 'c' + r[6].slice(5); }
-    if (frame % 2) { r[0] = '....aa...........aa....'; r[1] = '......a.........a......'; }   // antenna twitch
-    if (frame % 2 && face !== 'idle') for (var y = 12; y < 16; y++) r[y] = r[y].charAt(1) + r[y].slice(1, 22) + r[y].charAt(21);   // legs scuttle
-    return r;
-  }
-
-  /* ---------- his corner of the Bug HP box ---------- */
+  /* ---------- his corner of the Bug HP box ----------
+     The art is lab-art.js: a posh cockroach in a top hat and gold monocle, inked in the brand's comic style. */
   boss.classList.add('has-nemesis');
   var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'lab-nemesis-poke';
   btn.setAttribute('aria-label', 'Poke ' + NAME + ', the bug you are fighting');
-  var cv = document.createElement('canvas'); cv.className = 'lab-nemesis-art'; cv.width = W + 2; cv.height = H + 2; cv.setAttribute('aria-hidden', 'true');
-  btn.appendChild(cv); boss.insertBefore(btn, boss.firstChild);
+  boss.insertBefore(btn, boss.firstChild);
+  var art = window.TekiArt.rig('segfault', btn);
+  art.el.classList.add('lab-nemesis-art'); art.el.setAttribute('aria-hidden', 'true');
   var tag = document.createElement('span'); tag.className = 'lab-nemesis-name'; tag.textContent = NAME;
   boss.querySelector('.lab-boss-top').insertBefore(tag, boss.querySelector('.lab-boss-name'));
   var say = document.createElement('p'); say.className = 'lab-nemesis-say'; say.id = 'labNemesisSay';
   say.setAttribute('role', 'status'); say.setAttribute('aria-live', 'polite');
   boss.appendChild(say);
-  var ctx = cv.getContext('2d');
 
-  var face = 'idle', faceUntil = 0, frame = 0, raf = 0, last = 0, dead = false;
-  function draw() {
-    ctx.clearRect(0, 0, cv.width, cv.height);
-    var r = rows(dead ? 'dead' : face, frame);
-    for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
-      var col = PAL[r[y].charAt(x)]; if (col) { ctx.fillStyle = col; ctx.fillRect(x + 1, y + 1, 1, 1); }
-    }
+  var face = 'idle', faceTimer = 0, dead = false;
+  function show(f, ms) {
+    face = f; clearTimeout(faceTimer); art.mood(dead ? 'dead' : f);
+    if (f !== 'idle') faceTimer = setTimeout(function () { face = 'idle'; art.mood(dead ? 'dead' : 'idle'); }, ms || 2200);
   }
-  function tick(t) {
-    raf = 0;
-    if (t - last >= 1000 / 8) {   // 8fps: a scuttle, not a blur
-      last = t; frame++;
-      if (faceUntil && t > faceUntil) { face = 'idle'; faceUntil = 0; }
-      draw();
-    }
-    if (!REDUCED && (faceUntil || dead)) raf = requestAnimationFrame(tick);
-  }
-  function animate() { if (!raf && !REDUCED) raf = requestAnimationFrame(tick); else draw(); }
-  // An idle twitch now and then, so he feels alive without burning battery.
-  (function twitch() { if (!faceUntil && !dead) { frame++; draw(); setTimeout(function () { frame++; draw(); }, 220); } setTimeout(twitch, 3000 + Math.random() * 4000); })();
 
   /* ---------- memory (this browser only) ---------- */
   var KEY = 'tk-nemesis-v1', mem = { defeats: 0, beat: {}, visits: 0 };
@@ -192,9 +137,9 @@
     if (!force && now - lastSaid < 4000) return;   // don't talk over yourself
     var pick = choose(ev); if (!pick) return;
     lastSaid = now; full = pick.text;
-    face = pick.rule.face || (ev === 'fail' ? 'smug' : 'idle'); faceUntil = performance.now() + 2200;
-    if (ev === 'pass') { dead = true; boss.classList.add('nemesis-down'); setTimeout(function () { face = 'dead'; draw(); }, 2200); }
-    animate();
+    show(pick.rule.face || (ev === 'fail' ? 'smug' : 'idle'), 2200);
+    if (ev === 'pass') { dead = true; setTimeout(function () { boss.classList.add('nemesis-down'); art.mood('dead'); }, 1600); }
+    art.talk(full.length * 14);
     // typewriter: he talks like an old game boss
     clearInterval(typer); boss.classList.add('nemesis-talking');
     if (REDUCED) say.textContent = full;
@@ -210,7 +155,6 @@
     lastPoke = now; c.pokes++;
     btn.classList.remove('poked'); void btn.offsetWidth; btn.classList.add('poked');
     speak('poke', true);
-    if (dead) { face = 'dead'; faceUntil = 0; draw(); }
   });
   window.TekiNemesis = { said: function () { return full; }, face: function () { return dead ? 'dead' : face; }, speak: speak, rules: RULES, ctx: c };
 
@@ -233,7 +177,7 @@
         if (dead) { dead = false; boss.classList.remove('nemesis-down'); speak('respawn', true); } else speak('reset');
         break;
       case 'type':
-        typed += d.n || 0;
+        typed += d.n || 0; art.look(-1.6, 1.8, 1500);   // he watches you type
         if (typed > 160 && typingTaunts < 1 && Math.random() < .5) { typingTaunts++; speak('typing'); }
         clearTimeout(idleTimer); idleTimer = setTimeout(function () { if (!idleSaid && !dead) { idleSaid = true; speak('idle'); } }, 60000);
         clearTimeout(seniorTimer); seniorTimer = setTimeout(function () {
@@ -248,6 +192,6 @@
   if (watch) new MutationObserver(function () { var now = hasError(); if (hadError && !now && !dead && Math.random() < .6) speak('compiles'); hadError = now; })
     .observe(watch, { attributes: true, childList: true, subtree: true, characterData: true });
 
-  draw();
+  art.mood('idle');
   setTimeout(function () { speak('intro', true); }, 3200);   // after Byte says hello
 })();

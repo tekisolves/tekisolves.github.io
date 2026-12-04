@@ -1,0 +1,75 @@
+<svg class="tk-char tk-byte" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" data-mood="idle">
+  <defs>
+    <clipPath id="tkByteHead"><path d="M38 58c0-16 9.5-27 22-27s22 11 22 27c0 15-9 28-22 28S38 73 38 58z"/></clipPath>
+  </defs>
+  <g class="tk-body">
+    <!-- hoodie: back of the hood, shoulders, front -->
+    <path d="M22 116c-3-36 6-80 38-84 32 4 41 48 38 84z" fill="#2b3430" stroke="#0b0e0c" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M4 120c2-17 14-26 30-29h52c16 3 28 12 30 29z" fill="#1c2320" stroke="#0b0e0c" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M86 91c13 3 25 11 29 26" fill="none" stroke="#b2dd31" stroke-width="1.6" stroke-linecap="round" opacity=".85"/>
+    <path d="M44 92c4 6 10 9 16 9s12-3 16-9" fill="#121715" stroke="#0b0e0c" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M52 99l-2 13M68 99l2 13" stroke="#b2dd31" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="49.8" cy="113.5" r="1.8" fill="#f4f3ed"/><circle cx="70.2" cy="113.5" r="1.8" fill="#f4f3ed"/>
+    <path d="M90 104l4-5 4 5-4 5z" fill="#f2b63d" stroke="#0b0e0c" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M92 104l2-2.4 2 2.4-2 2.4z" fill="none" stroke="#0b0e0c" stroke-width=".8"/>
+    <!-- inside of the hood -->
+    <path d="M30 96c-2-30 8-56 30-58 22 2 32 28 30 58-8-6-18-8-30-8s-22 2-30 8z" fill="#0f1311"/>
+    <!-- neck -->
+    <path d="M52 80h16v13c-5 3-11 3-16 0z" fill="#7a4a2c" stroke="#0b0e0c" stroke-width="2.4" stroke-linejoin="round"/>
+  </g>
+  <g class="tk-head">
+    <!-- face -->
+    <path d="M38 58c0-16 9.5-27 22-27s22 11 22 27c0 15-9 28-22 28S38 73 38 58z" fill="#9a6440" stroke="#0b0e0c" stroke-width="3"/>
+    <g clip-path="url(#tkByteHead)">
+      <path d="M66 30c14 6 18 22 16 34-2 12-10 22-22 24 10-6 14-16 14-28 0-14-4-24-8-30z" fill="#7a4a2c"/>
+      <path d="M44 46c2-6 6-9 10-10" fill="none" stroke="#b47a52" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+    <!-- hair: short top, faded sides -->
+    <path d="M39.5 50c-.6-12 8-20 20.5-20s21.2 8 20.5 20c-3.6-4.4-10-7-20.5-7s-16.9 2.6-20.5 7z" fill="#151816" stroke="#0b0e0c" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M47 36.5c3-2 7-3 11-3M63 33.6c3 .2 6 1 8.6 2.6" fill="none" stroke="#3a423c" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M39.6 50.6c-.4 2.6-.2 5 .4 7M80.4 50.6c.4 2.6.2 5-.4 7" fill="none" stroke="#3b2a1f" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>
+    <!-- hood rim over the hair: lime edge, like the guardian's armour trim -->
+    <path d="M28 70c-2-24 10-42 32-44 22 2 34 20 32 44" fill="none" stroke="#2b3430" stroke-width="7" stroke-linecap="round"/>
+    <path d="M28 70c-2-24 10-42 32-44 22 2 34 20 32 44" fill="none" stroke="#0b0e0c" stroke-width="1.6" stroke-linecap="round" transform="translate(0 -3.4)"/>
+    <path d="M70 29c11 4 19 14 21 28" fill="none" stroke="#b2dd31" stroke-width="1.6" stroke-linecap="round"/>
+    <!-- ear cup on the right, over the hood -->
+    <rect x="80" y="54" width="9" height="15" rx="4.5" fill="#262e29" stroke="#0b0e0c" stroke-width="2.4"/>
+    <rect x="83.4" y="57" width="2.2" height="9" rx="1.1" fill="#b2dd31"/>
+    <!-- mic boom -->
+    <path d="M84 66c0 9-6 14-14 15" fill="none" stroke="#0b0e0c" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M84 66c0 9-6 14-14 15" fill="none" stroke="#3a443e" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="69.4" cy="81" r="2.6" fill="#b2dd31" stroke="#0b0e0c" stroke-width="1.4"/>
+    <!-- brows -->
+    <path class="tk-brow tk-brow-l" d="M45 50c3-2.4 7-3 10-1.6" fill="none" stroke="#151816" stroke-width="3" stroke-linecap="round"/>
+    <path class="tk-brow tk-brow-r" d="M65 48.4c3-1.4 7-.8 10 1.6" fill="none" stroke="#151816" stroke-width="3" stroke-linecap="round"/>
+    <!-- eyes -->
+    <g class="tk-eyes">
+      <ellipse cx="50.5" cy="59" rx="5.4" ry="6.2" fill="#f4f3ed" stroke="#0b0e0c" stroke-width="1.8"/>
+      <ellipse cx="69.5" cy="59" rx="5.4" ry="6.2" fill="#f4f3ed" stroke="#0b0e0c" stroke-width="1.8"/>
+      <g class="tk-pupils">
+        <circle cx="51" cy="60" r="3.5" fill="#3b2412"/><circle cx="51" cy="60" r="1.9" fill="#0b0e0c"/><circle cx="49.7" cy="58.4" r="1.2" fill="#fff"/>
+        <circle cx="70" cy="60" r="3.5" fill="#3b2412"/><circle cx="70" cy="60" r="1.9" fill="#0b0e0c"/><circle cx="68.7" cy="58.4" r="1.2" fill="#fff"/>
+      </g>
+      <g class="tk-lids" fill="#9a6440">
+        <ellipse class="tk-lid" cx="50.5" cy="59" rx="5.4" ry="6.2"/>
+        <ellipse class="tk-lid" cx="69.5" cy="59" rx="5.4" ry="6.2"/>
+      </g>
+      <g class="tk-closed" fill="none" stroke="#0b0e0c" stroke-width="2.2" stroke-linecap="round"><path d="M45.6 61c3 1.6 6.8 1.6 9.8 0"/><path d="M64.6 61c3 1.6 6.8 1.6 9.8 0"/></g>
+      <g class="tk-happy-eyes" fill="none" stroke="#0b0e0c" stroke-width="2.6" stroke-linecap="round">
+        <path d="M46 61c2-4 7-4 9 0"/><path d="M65 61c2-4 7-4 9 0"/>
+      </g>
+    </g>
+    <!-- nose, cheeks -->
+    <path d="M60 63c-1.6 3.4-2 5.6.6 6.6" fill="none" stroke="#5e3820" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse class="tk-blush" cx="45" cy="68" rx="3.6" ry="2" fill="#e8827a" opacity=".55"/>
+    <ellipse class="tk-blush" cx="75" cy="68" rx="3.6" ry="2" fill="#e8827a" opacity=".55"/>
+    <!-- mouths: one shows per mood -->
+    <path class="tk-m tk-m-idle" d="M54 74.5c3 2.6 9 2.6 12 0" fill="none" stroke="#0b0e0c" stroke-width="2.2" stroke-linecap="round"/>
+    <g class="tk-m tk-m-happy"><path d="M52.5 73c2 6 13 6 15 0z" fill="#3a1410" stroke="#0b0e0c" stroke-width="2" stroke-linejoin="round"/><path d="M54 73.6h12l-.8 1.8H54.8z" fill="#fff"/></g>
+    <path class="tk-m tk-m-oops" d="M54 76c2-2 4-2 6 0s4 2 6 0" fill="none" stroke="#0b0e0c" stroke-width="2.2" stroke-linecap="round"/>
+    <path class="tk-m tk-m-think" d="M55 75.4c3 .8 7 .2 10-2" fill="none" stroke="#0b0e0c" stroke-width="2.2" stroke-linecap="round"/>
+    <ellipse class="tk-m tk-m-talk" cx="60" cy="75" rx="3.6" ry="2.8" fill="#3a1410" stroke="#0b0e0c" stroke-width="1.8"/>
+    <!-- sweat drop (oops) -->
+    <path class="tk-sweat" d="M84 42c-2 3-3 5-1 6.4 2 1.2 4-.6 3-3z" fill="#7fd8c9" stroke="#0b0e0c" stroke-width="1.4"/>
+  </g>
+</svg>

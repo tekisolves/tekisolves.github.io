@@ -150,7 +150,7 @@ with sync_playwright() as p:
             pg.wait_for_function("document.querySelector('#labVerdict').className.includes('ok')", timeout=60000); pg.wait_for_timeout(2900)
             pg.locator(".lab-nemesis-poke").click(); pg.wait_for_timeout(150)
             check(pg.evaluate("TekiNemesis.said()") in pokes and pg.evaluate("TekiNemesis.face()") == "dead", f"poking him when he's beaten stays in character ({pg.evaluate('TekiNemesis.said()')})")
-            check(pg.evaluate("TekiNemesis.face()") == "dead" and pg.locator(".lab-boss.nemesis-down").count() == 1, "beating the bug flips him onto his back")
+            check(pg.evaluate("TekiNemesis.face()") == "dead" and pg.evaluate("document.querySelector('.lab-nemesis-art').dataset.mood") == "dead" and pg.locator(".lab-boss.nemesis-down").count() == 1, "beating the bug flips him onto his back")
             check(pg.evaluate("JSON.parse(localStorage.getItem('tk-nemesis-v1')).defeats") == 1, "he remembers the defeat")
             pg.click("#labReset"); pg.wait_for_timeout(600)
             check("come back" in pg.evaluate("TekiNemesis.said()") and pg.evaluate("TekiNemesis.face()") != "dead", "Reset brings him back, in character")
@@ -166,7 +166,7 @@ with sync_playwright() as p:
             pg.goto(BASE + lab + "/?c=" + cid); pg.wait_for_function("window.TekiMascot")
             pg.evaluate("localStorage.clear(); sessionStorage.clear()"); pg.reload(); pg.wait_for_function("window.TekiMascot")
             pg.evaluate("document.querySelector('#cookieBanner')?.remove()")
-            check(pg.locator(".lab-mascot canvas").count() == 1, "Byte is on the page")
+            check(pg.locator(".lab-mascot svg.tk-char").count() == 1, "Byte is on the page")
             pg.wait_for_timeout(1200); check("Byte" in pg.evaluate("TekiMascot.said()"), "Byte says hello")
             tips = pg.evaluate("Object.values(TekiMascot.tips).flat()")
             seen = []
@@ -178,7 +178,7 @@ with sync_playwright() as p:
             pg.evaluate("c => TekiEditor.set(c)", fix_for(cases, cid)); pg.wait_for_timeout(300)
             pg.evaluate("document.querySelector('#labRun').click()")
             pg.wait_for_function("document.querySelector('#labVerdict').className.includes('ok')", timeout=60000); pg.wait_for_timeout(200)
-            check(pg.evaluate("TekiMascot.mood()") == "happy" and "defeated" in pg.evaluate("TekiMascot.said()"), f"Byte celebrates the pass ({pg.evaluate('TekiMascot.said()')})")
+            check(pg.evaluate("TekiMascot.mood()") == "happy" and pg.evaluate("document.querySelector('.lab-mascot-art').dataset.mood") == "happy" and "defeated" in pg.evaluate("TekiMascot.said()"), f"Byte celebrates the pass ({pg.evaluate('TekiMascot.said()')})")
             xp = lambda: int(pg.inner_text("#labXp").split()[0])
             start = xp()
             def paste(text, how):

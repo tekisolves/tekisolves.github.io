@@ -931,6 +931,7 @@ def react_lab():
 <script src="lab/lab.js?v={asset_ver('lab/lab.js')}" defer></script>
 <script src="lab/lab-hud.js?v={asset_ver('lab/lab-hud.js')}" defer></script>
 <script src="lab/lab-fx.js?v={asset_ver('lab/lab-fx.js')}" defer></script>
+<script src="lab/lab-art.js?v={asset_ver('lab/lab-art.js')}" defer></script>
 <script src="lab/lab-mascot.js?v={asset_ver('lab/lab-mascot.js')}" defer></script>
 <script src="lab/lab-nemesis.js?v={asset_ver('lab/lab-nemesis.js')}" defer></script>"""
     head = f'<link rel="stylesheet" href="lab/vendor/codemirror/codemirror.min.css?v={asset_ver("lab/vendor/codemirror/codemirror.min.css")}"><link rel="stylesheet" href="lab/lab.css?v={asset_ver("lab/lab.css")}">' + crumbs_data
@@ -1016,6 +1017,7 @@ def ts_lab():
 <script src="lab/ts-lab.js?v={asset_ver('lab/ts-lab.js')}" data-v="{ts_v}" defer></script>
 <script src="lab/lab-hud.js?v={asset_ver('lab/lab-hud.js')}" defer></script>
 <script src="lab/lab-fx.js?v={asset_ver('lab/lab-fx.js')}" defer></script>
+<script src="lab/lab-art.js?v={asset_ver('lab/lab-art.js')}" defer></script>
 <script src="lab/lab-mascot.js?v={asset_ver('lab/lab-mascot.js')}" defer></script>
 <script src="lab/lab-nemesis.js?v={asset_ver('lab/lab-nemesis.js')}" defer></script>"""
     head = f'<link rel="stylesheet" href="lab/vendor/codemirror/codemirror.min.css?v={asset_ver("lab/vendor/codemirror/codemirror.min.css")}"><link rel="stylesheet" href="lab/lab.css?v={asset_ver("lab/lab.css")}"><link rel="stylesheet" href="lab/ts-lab.css?v={asset_ver("lab/ts-lab.css")}">' + crumbs_data
