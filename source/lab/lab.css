@@ -92,27 +92,63 @@
 [data-lab-step="why"] .lab-grid>.lab-panel:nth-child(3),
 [data-lab-step="fix"] .lab-grid>.lab-panel:nth-child(3),
 [data-lab-step="pass"] .lab-grid>.lab-panel:nth-child(4){border-color:rgba(178,221,49,.45);box-shadow:0 0 0 1px rgba(178,221,49,.12),0 10px 40px rgba(0,0,0,.25)}
-/* Editor: header with file name and status, highlighted copy under a transparent textarea. */
-.lab-code{border:1px solid var(--line);border-radius:10px;background:#0b0e0c;overflow:hidden}
-.lab-code:focus-within{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime)}
-.lab-code-head{display:flex;align-items:center;gap:.7rem;padding:.5rem .8rem;border-bottom:1px solid var(--line);font:500 .72rem var(--mono);letter-spacing:.06em;color:var(--muted)}
+/* ---------- Editor: CodeMirror 5 with the Teki theme ---------- */
+.lab-code{position:relative;border:1px solid var(--line);border-radius:10px;background:#0b0e0c;overflow:hidden;transition:border-color .2s var(--ease),box-shadow .2s var(--ease)}
+.lab-code.focused{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime),0 0 28px rgba(178,221,49,.12)}
+.lab-code-head{display:flex;align-items:center;gap:.7rem;padding:.5rem .8rem;border-bottom:1px solid var(--line);font:500 .72rem var(--mono);letter-spacing:.06em;color:var(--muted);background:#0d110e}
 .lab-dots{display:flex;gap:5px}.lab-dots i{width:9px;height:9px;border-radius:50%;background:#2e3530}
 .lab-file{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lab-status{padding:.2rem .5rem;border-radius:6px;background:#1c231e;color:var(--lime);letter-spacing:.12em;white-space:nowrap;transition:background .3s var(--ease),color .3s var(--ease)}
 .lab-status.bad{background:#ff7a59;color:#101311}.lab-status.warn{background:var(--sun);color:#101311}.lab-status.ok{background:var(--lime);color:#101311}
-.lab-code-body{position:relative}
-/* The coloured copy and the real textarea must match to the pixel, or the caret drifts.
-   Same box, same font and every font feature pinned, and no browser text boosting on phones. */
-.lab-hl,.lab-code .lab-editor,.lab-gutter{margin:0;box-sizing:border-box;padding:.9rem .9rem .9rem 3.4rem;font-family:var(--mono);font-size:.85rem;line-height:1.55;font-weight:400;font-style:normal;
-  letter-spacing:0;word-spacing:0;tab-size:2;-moz-tab-size:2;white-space:pre;overflow-wrap:normal;word-break:normal;
-  font-kerning:none;font-variant-ligatures:none;font-feature-settings:normal;font-variant:normal;font-synthesis:none;text-transform:none;text-indent:0;
-  -webkit-text-size-adjust:none;text-size-adjust:none;text-rendering:auto}
-.lab-hl{position:absolute;left:0;top:0;right:0;overflow:hidden;pointer-events:none;color:#e8f2d6}
-.lab-gutter{position:absolute;left:0;top:0;width:2.8rem;padding:.9rem .55rem .9rem 0;overflow:hidden;text-align:right;color:#3f4a42;pointer-events:none;user-select:none;border-right:1px solid rgba(244,243,237,.06);background:#0b0e0c}
-.lab-gutter b{font-weight:400;color:var(--lime)}
-.lab-active-line{position:absolute;left:0;right:0;top:0;height:calc(.85rem * 1.55);background:rgba(178,221,49,.06);border-left:2px solid rgba(178,221,49,.5);pointer-events:none;display:none}
-.lab-code .lab-editor{position:relative;display:block;border:0;border-radius:0;background:transparent;color:transparent;-webkit-text-fill-color:transparent;caret-color:var(--lime)}
-.lab-code .lab-editor:focus{outline:none}
-.lab-code .lab-editor::selection{background:rgba(178,221,49,.28);-webkit-text-fill-color:transparent}
-.hl-k{color:var(--sun)}.hl-f{color:var(--lime)}.hl-s{color:#f0a77f}.hl-n{color:#7fd8c9}.hl-c{color:#5f6b62}
-.hl-o{color:#c9cfc9}.hl-p{color:#8e978f}.hl-t{color:#e4f58a}.hl-y{color:#9ad1ff}
+/* The lab's own textarea stays in the page (the lab scripts read it) but out of sight. */
+.lab-src{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;border:0!important;opacity:0;pointer-events:none;clip:rect(0 0 0 0);overflow:hidden}
+.lab-code .CodeMirror{height:auto;min-height:20rem;background:#0b0e0c;color:#e8f2d6;font:400 .9rem/1.6 var(--mono);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.lab-code .CodeMirror-scroll{min-height:20rem;max-height:none;padding-bottom:.6rem}
+.lab-code .CodeMirror-lines{padding:.8rem 0}
+.lab-code .CodeMirror pre.CodeMirror-line,.lab-code .CodeMirror pre.CodeMirror-line-like{padding:0 1rem 0 .7rem}
+.lab-code .CodeMirror-gutters{background:#0b0e0c;border-right:1px solid rgba(244,243,237,.06)}
+.lab-code .CodeMirror-linenumber{color:#3f4a42;padding:0 .6rem 0 .5rem;min-width:1.6rem}
+.lab-code .CodeMirror-cursor{border-left:2px solid var(--lime)}
+.lab-code .CodeMirror-selected{background:rgba(178,221,49,.16)!important}
+.lab-code .CodeMirror-focused .CodeMirror-selected,.lab-code .CodeMirror-line::selection,.lab-code .CodeMirror-line>span::selection,.lab-code .CodeMirror-line>span>span::selection{background:rgba(178,221,49,.24)}
+.lab-code .lab-cm-active{background:rgba(178,221,49,.055);box-shadow:inset 2px 0 0 rgba(178,221,49,.55)}
+.lab-code .lab-cm-match{outline:1px solid rgba(242,182,61,.8);border-radius:2px;background:rgba(242,182,61,.12)}
+.lab-code .CodeMirror-hscrollbar,.lab-code .CodeMirror-vscrollbar{scrollbar-width:thin;scrollbar-color:rgba(178,221,49,.32) transparent}
+.cm-s-teki .cm-keyword{color:var(--sun)}.cm-s-teki .cm-def{color:var(--lime)}.cm-s-teki .cm-string{color:#f0a77f}.cm-s-teki .cm-number{color:#7fd8c9}
+.cm-s-teki .cm-comment{color:#5f6b62}.cm-s-teki .cm-operator{color:#c9cfc9}.cm-s-teki .cm-punctuation,.cm-s-teki .cm-bracket{color:#8e978f}
+.cm-s-teki .cm-tag{color:#e4f58a}.cm-s-teki .cm-type{color:#9ad1ff}.cm-s-teki .cm-variable{color:#e8f2d6}
+@media (max-width:600px){.lab-code .CodeMirror{font-size:.86rem}.lab-code .CodeMirror,.lab-code .CodeMirror-scroll{min-height:16rem}}
+
+/* ---------- Bug HP: the boss bar in the Checks panel ---------- */
+.lab-boss{margin:0 0 .9rem;padding:.75rem .85rem;border:1px solid rgba(255,122,89,.35);border-radius:10px;background:linear-gradient(180deg,rgba(255,122,89,.08),transparent),#0b0e0c;transition:border-color .4s var(--ease)}
+.lab-boss-top{display:flex;justify-content:space-between;align-items:baseline;font:500 .72rem var(--mono);letter-spacing:.16em;color:#ffb39f}
+.lab-boss-pct{font-weight:500;color:var(--fg)}
+.lab-boss-bar{display:flex;gap:4px;margin-top:.5rem;height:12px}
+.lab-boss-bar i{flex:1;border-radius:3px;background:linear-gradient(90deg,#ff7a59,#ff9f7a);box-shadow:0 0 10px rgba(255,122,89,.45);transition:opacity .35s var(--ease),transform .35s var(--ease),background .35s var(--ease)}
+.lab-boss-bar i.hit{opacity:.18;transform:scaleY(.55);background:#3a2a26;box-shadow:none}
+.lab-boss-note{margin:.5rem 0 0;font-size:.85rem;color:var(--muted)}
+.lab-boss.defeated{border-color:rgba(178,221,49,.55);background:linear-gradient(180deg,rgba(178,221,49,.1),transparent),#0b0e0c}
+.lab-boss.defeated .lab-boss-top{color:var(--lime)}.lab-boss.defeated .lab-boss-note{color:var(--lime);font-weight:600}
+.lab-boss.shake{animation:labshake .38s cubic-bezier(.36,.07,.19,.97)}
+@keyframes labshake{10%,90%{transform:translateX(-1px)}20%,80%{transform:translateX(2px)}30%,50%,70%{transform:translateX(-3px)}40%,60%{transform:translateX(3px)}}
+
+/* ---------- Output as a game log (TypeScript Lab) ---------- */
+.lab-log-src{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:pre}
+.lab-log{list-style:none;margin:0;padding:.55rem;border-radius:8px;background:#0b0e0c;border:1px solid var(--line);display:grid;gap:.35rem;max-height:13rem;overflow:auto}
+.lab-log li{display:flex;gap:.6rem;align-items:baseline;padding:.4rem .55rem;border-radius:6px;background:#121812;font:500 .8rem/1.45 var(--mono);animation:loglin .35s var(--ease) both;overflow-wrap:anywhere}
+.lab-log-tag{flex:0 0 auto;font-size:.62rem;letter-spacing:.14em;padding:.12rem .4rem;border-radius:4px;background:#1c231e;color:var(--lime)}
+.lab-log li.bad{background:rgba(255,122,89,.1)}.lab-log li.bad .lab-log-tag{background:#ff7a59;color:#101311}.lab-log li.bad .lab-log-text{color:#ffb39f}
+.lab-log li.meh .lab-log-tag{background:#2b2f2c;color:var(--muted)}.lab-log li.meh .lab-log-text{color:var(--muted)}
+@keyframes loglin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* ---------- Confetti and rank up ---------- */
+.lab-confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9999}
+.lab-rankup{position:fixed;left:50%;top:18%;z-index:10000;transform:translate(-50%,0);padding:1rem 1.6rem;border-radius:14px;text-align:center;background:rgba(16,19,17,.94);border:1px solid var(--sun);box-shadow:0 0 50px rgba(242,182,61,.35);animation:rankin .45s cubic-bezier(.2,1.4,.4,1) both}
+.lab-rankup small{display:block;font:500 .72rem var(--mono);letter-spacing:.24em;color:var(--sun)}
+.lab-rankup b{display:block;margin-top:.3rem;font:800 1.9rem/1 var(--display);color:var(--fg)}
+.lab-rankup.out{transition:opacity .5s,transform .5s;opacity:0;transform:translate(-50%,-12px)}
+@keyframes rankin{from{opacity:0;transform:translate(-50%,10px) scale(.92)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@media (prefers-reduced-motion:reduce){.lab-log li,.lab-rankup{animation:none}.lab-boss-bar i{transition:none}}
+/* Grid children must be allowed to shrink, or a long line of code widens the whole page on phones. */
+.lab-grid>*{min-width:0}
+.lab-code,.lab-code .CodeMirror{max-width:100%}
