@@ -2,6 +2,12 @@
 
 Newest first. Updated automatically after every deploy.
 
+## 2026-12-04 14:16 UTC: Free TypeScript Lab: 10 fix-the-bug challenges (PR #36)
+
+- (no details in the commit message)
+- Areas changed: Automation (build, deploy, checks), Documentation, Images, Page templates and SEO tags
+- SEO check after deploy: 16 pages checked, 0 critical problems, 1 minor warnings
+
 ## 2026-11-30 20:01 UTC: Blog: 3 React bugs interviewers love, and the fix they want (PR #35)
 
 - (no details in the commit message)
