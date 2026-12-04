@@ -34,3 +34,5 @@ jobs:
         run: python3 tests/ts_lab_test.py
       - name: Lab editor tests (clicks, typing, keys)
         run: python3 tests/editor_test.py
+      - name: Navigation and Labs hub tests
+        run: python3 tests/nav_test.py

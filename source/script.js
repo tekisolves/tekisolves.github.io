@@ -25,6 +25,23 @@
     mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
   }
 
+  /* nav groups (Labs): disclosure menus. Hover and focus open them through CSS; the caret button
+     opens them for touch and keyboard. Escape closes and returns focus, and so does a click elsewhere. */
+  const groups = document.querySelectorAll('[data-nav-group]');
+  function setGroup(g, open) {
+    g.toggleAttribute('data-open', open);
+    g.querySelector('.nav-caret').setAttribute('aria-expanded', String(open));
+  }
+  groups.forEach(g => {
+    const caret = g.querySelector('.nav-caret');
+    caret.addEventListener('click', e => { e.stopPropagation(); setGroup(g, !g.hasAttribute('data-open')); });
+    g.addEventListener('mouseenter', () => caret.setAttribute('aria-expanded', 'true'));
+    g.addEventListener('mouseleave', () => { if (!g.hasAttribute('data-open')) caret.setAttribute('aria-expanded', 'false'); });
+    g.addEventListener('keydown', e => { if (e.key === 'Escape') { setGroup(g, false); caret.focus(); } });
+    g.addEventListener('focusout', e => { if (!g.contains(e.relatedTarget)) setGroup(g, false); });
+  });
+  document.addEventListener('click', e => groups.forEach(g => { if (!g.contains(e.target)) setGroup(g, false); }));
+
   /* ---------- scroll reveal (content stays visible without JS) ---------- */
   const reveals = document.querySelectorAll('.reveal, .diamond-line');
   if ('IntersectionObserver' in window) {

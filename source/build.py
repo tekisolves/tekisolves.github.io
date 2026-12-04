@@ -95,14 +95,69 @@ def social_links():
         for k, (n, u, d) in enumerate(SOCIALS))
     return f'<nav class="socials" aria-label="Teki Solves on social media"><p class="socials-label">// FIND US ON</p><ul>{tiles}</ul></nav>'
 
+# ---------- site map: the labs and the main navigation (one source of truth) ----------
+LABS = [
+    {"key": "react", "href": "react-interview-lab/", "name": "React Lab", "tech": "React 19",
+     "tagline": "Fix real React interview bugs, live.",
+     "engine": "Runs real React 19 in your browser.", "store": "tk-react-lab-v1",
+     "topics": ["Stale closures", "Effect cleanup", "Keys in lists", "Race conditions"],
+     "guide": "https://tekisolve.gumroad.com/l/react-interview-questions", "guide_name": "React interview guide"},
+    {"key": "ts", "href": "typescript-interview-lab/", "name": "TypeScript Lab", "tech": "TypeScript",
+     "tagline": "Fix real type bugs with the real compiler.",
+     "engine": "Runs the real TypeScript compiler in your browser.", "store": "tk-ts-lab-v1",
+     "topics": ["any vs unknown", "Exhaustive checks", "Generics", "The ! operator"],
+     "guide": "https://tekisolve.gumroad.com/l/typescript-interview-questions", "guide_name": "TypeScript interview guide"},
+]
+LAB_CHALLENGES = 10   # per lab; the lab tests check each lab really has this many
+
+# Each item is (href, label), or a group: {"href", "label", "children": [(href, label, blurb)]}.
+NAV = [
+    ("products.html", "Products"),
+    {"href": "labs/", "label": "Labs", "children": [(l["href"], l["name"], l["tagline"]) for l in LABS]},
+    ("blog/", "Blog"),
+    ("about.html", "About"),
+    ("contact.html", "Contact"),
+]
+
+def nav_html(current):
+    """Desktop and mobile navigation from NAV. `current` is the page's own href.
+    A group (Labs) counts as current when the page is the group or one of its children."""
+    cur = ' aria-current="page"'
+    desk, mob = [], []
+    for item in NAV:
+        if isinstance(item, tuple):
+            href, label = item
+            desk.append(f'<a href="{href}"{cur if href == current else ""}>{label}</a>')
+            mob.append(f'<a href="{href}"{cur if href == current else ""}>{label}</a>')
+            continue
+        gid = "nav-" + re.sub(r"[^a-z]", "", item["label"].lower())
+        here = current == item["href"] or any(h == current for h, _, _ in item["children"])
+        subs = "".join(f'<li><a href="{h}"{cur if h == current else ""}><b>{esc(t)}</b><span>{esc(b)}</span></a></li>'
+                       for h, t, b in item["children"])
+        desk.append(f'<div class="nav-group{" is-current" if here else ""}" data-nav-group>'
+                    f'<a class="nav-parent" href="{item["href"]}"{cur if current == item["href"] else ""}>{item["label"]}</a>'
+                    f'<button class="nav-caret" type="button" aria-expanded="false" aria-controls="{gid}" aria-label="Show {item["label"].lower()}">'
+                    f'<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>'
+                    f'<ul class="nav-sub" id="{gid}">{subs}</ul></div>')
+        msubs = "".join(f'<a href="{h}"{cur if h == current else ""}>{esc(t)}</a>' for h, t, _ in item["children"])
+        mob.append(f'<div class="mobile-group"><a href="{item["href"]}"{cur if current == item["href"] else ""}>{item["label"]}</a>'
+                   f'<div class="mobile-sub">{msubs}</div></div>')
+    return "".join(desk), "".join(mob)
+
+def breadcrumbs(trail):
+    """Visible breadcrumb plus BreadcrumbList data. trail: [(href, label)], the last item is the current page."""
+    links = "".join(f'<li><a href="{h}">{esc(t)}</a></li>' for h, t in trail[:-1]) + f'<li aria-current="page">{esc(trail[-1][1])}</li>'
+    data = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": t, **({"item": page_url(h + ("index.html" if h.endswith("/") else ""))} if SITE_URL else {})}
+        for i, (h, t) in enumerate(trail)]}
+    return (f'<nav class="crumbs" aria-label="Breadcrumb"><ol>{links}</ol></nav>',
+            f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>')
+
 def shell(path, title, desc, body, current="", robots="index, follow", og_image=DEFAULT_OG_IMAGE, head_extra="", og_type="website"):
     og = f'<meta property="og:url" content="{page_url(path)}">' if SITE_URL else ""
     if og_image and SITE_URL:
         og += f'<meta property="og:image" content="{SITE_URL}/{og_image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">'
-    nav = [("products.html","Products"),("react-interview-lab/","React Lab"),("blog/","Blog"),("about.html","About"),("contact.html","Contact")]
-    cur = ' aria-current="page"'
-    desk = "".join(f'<a href="{h}"{cur if h==current else ""}>{t}</a>' for h,t in nav)
-    mob = "".join(f'<a href="{h}">{t}</a>' for h,t in nav)
+    desk, mob = nav_html(current)
     org_data = {"@context":"https://schema.org","@type":"Organization","name":"Teki Solves",
         "description":"An independent digital product shop and creative workshop making practical digital products that solve real problems.",
         "sameAs":[u for _, u, _ in SOCIALS]}
@@ -152,7 +207,7 @@ def shell(path, title, desc, body, current="", robots="index, follow", og_image=
     <div><a class="brand" href="index.html" aria-label="Teki Solves home"><span class="brand-mark"><img src="assets/logo-diamond.png" alt="Teki Solves logo" width="26" height="26"></span><span class="brand-text">TEKI / SOLVES</span></a>
     <p class="mono gold-metal" style="margin-top:1rem;font-size:.72rem;letter-spacing:.14em">KEEP IT SIMPLE, PROBLEM SOLVED.</p></div>
     {social_links()}
-    <div class="footer-links"><a href="products.html">Products</a><a href="react-interview-lab/">React Lab</a><a href="typescript-interview-lab/">TypeScript Lab</a><a href="blog/">Blog</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy-policy.html">Privacy Policy</a><a href="cookie-policy.html">Cookie Policy</a><a href="{ITCH_PROFILE}" target="_blank" rel="noopener">Teki Solves on itch.io</a><button class="footer-link cookie-settings-trigger" type="button">Cookie Settings</button></div>
+    <div class="footer-links"><a href="products.html">Products</a><a href="labs/">Labs</a><a href="react-interview-lab/">React Lab</a><a href="typescript-interview-lab/">TypeScript Lab</a><a href="blog/">Blog</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy-policy.html">Privacy Policy</a><a href="cookie-policy.html">Cookie Policy</a><a href="{ITCH_PROFILE}" target="_blank" rel="noopener">Teki Solves on itch.io</a><button class="footer-link cookie-settings-trigger" type="button">Cookie Settings</button></div>
     <div class="footer-meta"><a href="mailto:{EMAIL}" style="text-decoration:none">{EMAIL}</a><span>© 2026 Teki Solves</span></div>
   </div>
 </footer>
@@ -807,7 +862,9 @@ def relocate(page, path):
 # ---------- React Lab: free interactive interview challenges ----------
 def react_lab():
     path = "react-interview-lab/index.html"
+    crumbs, crumbs_data = breadcrumbs([("index.html", "Home"), ("labs/", "Labs"), ("react-interview-lab/", "React Lab")])
     body = f"""<section class="band lab-hero"><div class="wrap">
+  {crumbs}
   <span class="eyebrow">Free React interview practice</span>
   <h1 style="margin-top:1rem">React interview practice: fix the bug.</h1>
   <p class="lede">Real React questions interviewers ask, turned into small challenges. Edit the code, watch the result change live, and pass the checks. Free, no sign-up, works on your phone.</p>
@@ -874,7 +931,7 @@ def react_lab():
 <script src="lab/lab.js?v={asset_ver('lab/lab.js')}" defer></script>
 <script src="lab/lab-hud.js?v={asset_ver('lab/lab-hud.js')}" defer></script>
 <script src="lab/lab-fx.js?v={asset_ver('lab/lab-fx.js')}" defer></script>"""
-    head = f'<link rel="stylesheet" href="lab/vendor/codemirror/codemirror.min.css?v={asset_ver("lab/vendor/codemirror/codemirror.min.css")}"><link rel="stylesheet" href="lab/lab.css?v={asset_ver("lab/lab.css")}">'
+    head = f'<link rel="stylesheet" href="lab/vendor/codemirror/codemirror.min.css?v={asset_ver("lab/vendor/codemirror/codemirror.min.css")}"><link rel="stylesheet" href="lab/lab.css?v={asset_ver("lab/lab.css")}">' + crumbs_data
     return path, shell(path, "React Interview Practice: Fix the Bug Challenges | Teki Solves",
         "Free React interview practice. Fix real React bugs in your browser, watch the result live and pass the checks. No sign-up, works on your phone.",
         body, current="react-interview-lab/", head_extra=head)
@@ -882,10 +939,12 @@ def react_lab():
 # ---------- TypeScript Lab: free interactive TypeScript interview challenges ----------
 def ts_lab():
     path = "typescript-interview-lab/index.html"
+    crumbs, crumbs_data = breadcrumbs([("index.html", "Home"), ("labs/", "Labs"), ("typescript-interview-lab/", "TypeScript Lab")])
     # One version for the worker and the files it loads, so a change to any of them busts the cache.
     ts_v = hashlib.sha1(b"".join(open(os.path.join(HERE, "lab", f), "rb").read()
                                  for f in ("ts-worker.js", "ts-compiler.js", "ts-lib.js", "ts-engine.js"))).hexdigest()[:8]
     body = f"""<section class="band lab-hero"><div class="wrap">
+  {crumbs}
   <span class="eyebrow">Free TypeScript interview practice</span>
   <h1 style="margin-top:1rem">TypeScript interview practice: fix the bug.</h1>
   <p class="lede">Real TypeScript questions interviewers ask, turned into small challenges. Edit the code, watch the real compiler react as you type, and pass the checks. Free, no sign-up, works on your phone.</p>
@@ -955,10 +1014,65 @@ def ts_lab():
 <script src="lab/ts-lab.js?v={asset_ver('lab/ts-lab.js')}" data-v="{ts_v}" defer></script>
 <script src="lab/lab-hud.js?v={asset_ver('lab/lab-hud.js')}" defer></script>
 <script src="lab/lab-fx.js?v={asset_ver('lab/lab-fx.js')}" defer></script>"""
-    head = f'<link rel="stylesheet" href="lab/vendor/codemirror/codemirror.min.css?v={asset_ver("lab/vendor/codemirror/codemirror.min.css")}"><link rel="stylesheet" href="lab/lab.css?v={asset_ver("lab/lab.css")}"><link rel="stylesheet" href="lab/ts-lab.css?v={asset_ver("lab/ts-lab.css")}">'
+    head = f'<link rel="stylesheet" href="lab/vendor/codemirror/codemirror.min.css?v={asset_ver("lab/vendor/codemirror/codemirror.min.css")}"><link rel="stylesheet" href="lab/lab.css?v={asset_ver("lab/lab.css")}"><link rel="stylesheet" href="lab/ts-lab.css?v={asset_ver("lab/ts-lab.css")}">' + crumbs_data
     return path, shell(path, "TypeScript Interview Practice: Fix the Bug | Teki Solves",
         "Free TypeScript interview practice. Fix real type bugs in your browser, watch the real compiler react live and pass the checks. No sign-up.",
         body, current="typescript-interview-lab/", head_extra=head, og_image="assets/ts-lab/og.png")
+
+
+# ---------- Labs hub: the home of every lab ----------
+def labs_hub():
+    path = "labs/index.html"
+    crumbs, crumbs_data = breadcrumbs([("index.html", "Home"), ("labs/", "Labs")])
+    def card(l):
+        topics = "".join(f"<li>{esc(t)}</li>" for t in l["topics"])
+        return f"""<article class="lab-card" data-lab-store="{l['store']}">
+    <div class="lab-card-top"><span class="lab-card-tech">{esc(l['tech'])}</span><span class="lab-card-progress" data-lab-progress>{LAB_CHALLENGES} bug hunts</span></div>
+    <h2><a href="{l['href']}">{esc(l['name'])}</a></h2>
+    <p>{esc(l['tagline'])} {esc(l['engine'])}</p>
+    <ul class="lab-card-topics" aria-label="Some of the topics">{topics}</ul>
+    <div class="lab-card-bar" aria-hidden="true"><i data-lab-bar></i></div>
+    <div class="lab-card-actions"><a class="btn btn-primary" href="{l['href']}" data-lab-cta>Start the {esc(l['name'])}</a>
+      <a class="btn btn-outline btn-sm" href="{l['guide']}" target="_blank" rel="noopener">The {esc(l['guide_name'])}</a></div>
+  </article>"""
+    items = [{"@type": "ListItem", "position": i + 1, "name": l["name"], **({"url": page_url(l["href"] + "index.html")} if SITE_URL else {})} for i, l in enumerate(LABS)]
+    schema = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Teki Solves Labs",
+              "description": "Free interview practice labs: fix real React and TypeScript bugs in your browser.",
+              "mainEntity": {"@type": "ItemList", "itemListElement": items}}
+    body = f"""<section class="band lab-hero"><div class="wrap">
+  {crumbs}
+  <span class="eyebrow">Free interview practice</span>
+  <h1 style="margin-top:1rem">Labs: fix the bug, learn the why.</h1>
+  <p class="lede">Short, real interview bugs you fix in your browser. Edit the code, watch it run, pass the checks, and earn XP as you go. Free, no sign-up, works on your phone.</p>
+</div></section>
+<section class="band" style="padding-top:1.5rem"><div class="wrap">
+  <div class="lab-cards">{''.join(card(l) for l in LABS)}</div>
+  <h2 class="labs-how-title">How every lab works</h2>
+  <ol class="labs-how">
+    <li><b>01 · Spot</b><span>Read the mission and watch the bug happen.</span></li>
+    <li><b>02 · Why</b><span>Find the line that breaks the rule. Hints cost a little XP.</span></li>
+    <li><b>03 · Fix</b><span>Edit the code. The result updates as you type.</span></li>
+    <li><b>04 · Pass</b><span>Beat the checks, defeat the bug, then answer the interview follow-up.</span></li>
+  </ol>
+</div></section>
+<script>
+/* Each lab saves its own progress on this device. Show it here so you can pick up where you left off. */
+(function () {{
+  document.querySelectorAll('[data-lab-store]').forEach(function (card) {{
+    var done = 0;
+    try {{ done = Object.keys((JSON.parse(localStorage.getItem(card.getAttribute('data-lab-store'))) || {{}}).done || {{}}).length; }} catch (e) {{}}
+    if (!done) return;
+    card.querySelector('[data-lab-progress]').textContent = done + ' / {LAB_CHALLENGES} cleared';
+    card.querySelector('[data-lab-bar]').style.width = Math.round(done / {LAB_CHALLENGES} * 100) + '%';
+    card.querySelector('[data-lab-cta]').textContent = done >= {LAB_CHALLENGES} ? 'Play again' : 'Continue';
+  }});
+}})();
+</script>"""
+    head = (f'<link rel="stylesheet" href="lab/lab.css?v={asset_ver("lab/lab.css")}">'
+            f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>' + crumbs_data)
+    return path, shell(path, "Free Interview Labs: React and TypeScript | Teki Solves",
+        "Free React and TypeScript interview practice. Fix real bugs in your browser, pass the checks and earn XP. No sign-up, works on your phone.",
+        body, current="labs/", head_extra=head)
 
 # ---------- write ----------
 if os.path.exists(OUT):
@@ -989,6 +1103,8 @@ pages[path] = content
 path, content = react_lab()
 pages[path] = content
 path, content = ts_lab()
+pages[path] = content
+path, content = labs_hub()
 pages[path] = content
 for name, content in pages.items():
     os.makedirs(os.path.dirname(os.path.join(OUT, name)), exist_ok=True)

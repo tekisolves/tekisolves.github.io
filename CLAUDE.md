@@ -41,6 +41,10 @@ Owner: Khaya (Teki Solves). Keep answers short. Correct grammar, no em-dashes, h
 - To add a challenge: add it to ts-challenges.js, then add passing and failing fixes to `tests/ts_lab_cases.py`. `tests/ts_lab_test.py` runs in CI and blocks the deploy, like the React Lab tests.
 - The paid guide's source (content, builder, code tests) is private. Keep it out of this repo.
 
+## Navigation and the Labs section
+- `LABS` and `NAV` in build.py are the one source of truth. `nav_html()` builds the desktop and mobile menus from NAV; Labs is a group (a disclosure menu: hover/focus opens it, the caret button for touch and keyboard, Escape closes). Add a new lab by adding it to LABS: the menu, the Labs hub (`labs/`) and its schema pick it up.
+- Lab pages show Home / Labs / <lab> breadcrumbs (`breadcrumbs()`, with BreadcrumbList data). `tests/nav_test.py` checks the menu, breadcrumbs and hub like a person and blocks the deploy.
+
 ## Lab HUD (both labs)
 - Editor: CodeMirror 5.65.1 (MIT), vendored in `source/lab/vendor/codemirror/` (npm installs are blocked here, so not CodeMirror 6). `source/lab/lab-hud.js` sets it up: a small JS/TS/JSX mode, the `teki` brand theme, VS Code keys (auto-closing brackets and quotes, Enter indent, Backspace outdent, Tab/Shift+Tab, Ctrl+/, Alt+Up/Down, Ctrl+Enter runs the checks), bracket match and current line.
 - The lab's own `<textarea id="labCode">` stays as the source of truth and is synced both ways, so lab.js and ts-lab.js are untouched. Tests set code with `TekiEditor.set(code)`, not `page.fill`.
