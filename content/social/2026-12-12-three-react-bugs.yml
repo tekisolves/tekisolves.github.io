@@ -1,0 +1,32 @@
+# Fix-the-bug campaign, week 1 wrap-up (React Lab).
+id: 2026-12-12-three-react-bugs
+date: 2026-12-12T11:00
+link: https://tekisolves.github.io/react-interview-lab/
+honest: All three bugs are challenges in the free React Lab, each with a fix that passes its automated tests. The guide is the paid React interview PDF on Gumroad.
+
+media:
+  - src: source/assets/social/2026-12-12-three-react-bugs/hud.jpg
+    alt: "Three React interview bugs with colour-coded before and after code: setCount(count + 1) becomes setCount(prev => prev + 1); push then setItems becomes setItems(prev => [...prev, 'Gem']); setSeconds(seconds + 1) becomes setSeconds(s => s + 1)."
+
+posts:
+  instagram:
+    text: |
+      Three React bugs interviewers love, and the one-line fix for each.
+
+      1. +1 instead of +3: each call read the same state. Use setCount(prev => prev + 1).
+      2. Nothing renders: push changed the old array. Give React a new one.
+      3. Timer stuck at 1: the effect closed over stale state. Use the updater.
+
+      Fix all three yourself, plus 7 more, in the free React Lab. Link in bio.
+
+      #reactjs #javascript #webdev #codinginterview #frontend
+  facebook:
+    date: 2026-12-12T12:00
+    text: |
+      Three React bugs that come up in interviews again and again:
+
+      1. +1 instead of +3. Every call read the same state from that render. Use setCount(prev => prev + 1).
+      2. Nothing renders. push changed the old array, so React saw no change. Make a new array.
+      3. Timer stuck at 1. The effect closed over stale state. Use the updater form.
+
+      All three are in our free React Lab, with 7 more. If you want the full breakdown of every question, what the interviewer is checking and the follow-ups, that's in the React interview guide. Both are linked in the Page intro.
