@@ -211,7 +211,7 @@ with sync_playwright() as p:
                 check("senior move" in pg.evaluate("TekiMascot.said()"), "Byte spots the senior move as you type it")
             pg.evaluate("(() => { const cm = TekiEditor.cm; cm.focus(); cm.setCursor({line: cm.lineCount() - 1, ch: 1}); })()")
             pg.keyboard.press("Enter"); pg.keyboard.type("// typing it out myself builds the muscle memory for interviews", delay=8); pg.wait_for_timeout(300)
-            check(any(k in pg.evaluate("TekiMascot.said()") for k in ["rhythm", "zone", "fingers"]), f"Byte cheers a typing streak ({pg.evaluate('TekiMascot.said()')})")
+            check(any(k in pg.evaluate("TekiMascot.said()") for k in ["Steady", "pace", "muscle memory"]), f"Byte cheers a typing streak ({pg.evaluate('TekiMascot.said()')})")
             check(not errs, f"no JavaScript errors {errs}")
             ctx.close()
     browser.close()
