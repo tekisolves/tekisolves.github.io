@@ -2,6 +2,12 @@
 
 Newest first. Updated automatically after every deploy.
 
+## 2026-12-04 23:36 UTC: Labs: inked vector characters for Byte and Sir Segfault (PR #48)
+
+- (no details in the commit message)
+- Areas changed: Documentation, Page templates and SEO tags
+- SEO check after deploy: 17 pages checked, 0 critical problems, 1 minor warnings
+
 ## 2026-12-04 21:47 UTC: Labs: Byte goes undercover (PR #46)
 
 - (no details in the commit message)
