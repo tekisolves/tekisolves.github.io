@@ -2,6 +2,12 @@
 
 Newest first. Updated automatically after every deploy.
 
+## 2026-12-04 15:12 UTC: Labs: gamified HUD and sleek scrollbars (PR #39)
+
+- (no details in the commit message)
+- Areas changed: Design and layout, Documentation, Page templates and SEO tags
+- SEO check after deploy: 16 pages checked, 0 critical problems, 1 minor warnings
+
 ## 2026-12-04 14:56 UTC: Social: fix the two YouTube Shorts Buffer refused (PR #38)
 
 - (no details in the commit message)
