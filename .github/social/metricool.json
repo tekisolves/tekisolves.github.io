@@ -41,6 +41,36 @@
       "date": "2026-12-06T12:00",
       "platform": "pinterest",
       "title": "setFrame fix pin"
+    },
+    {
+      "date": "2026-12-07T13:00",
+      "platform": "bluesky",
+      "title": "Fix the bug: triple tap"
+    },
+    {
+      "date": "2026-12-07T19:00",
+      "platform": "tiktok",
+      "title": "Fix the bug: triple tap (HUD clip)"
+    },
+    {
+      "date": "2026-12-08T13:00",
+      "platform": "bluesky",
+      "title": "Fix the bug: loot bag"
+    },
+    {
+      "date": "2026-12-10T13:00",
+      "platform": "bluesky",
+      "title": "Fix the bug: frozen clock"
+    },
+    {
+      "date": "2026-12-10T19:00",
+      "platform": "tiktok",
+      "title": "Fix the bug: frozen clock (HUD clip)"
+    },
+    {
+      "date": "2026-12-12T13:00",
+      "platform": "bluesky",
+      "title": "Fix the bug: three React bugs"
     }
   ]
 }
