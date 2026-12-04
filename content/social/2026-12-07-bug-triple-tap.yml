@@ -1,0 +1,38 @@
+# Fix-the-bug campaign, week 1 (React Lab). Launch post.
+id: 2026-12-07-bug-triple-tap
+date: 2026-12-07T18:30
+link: https://tekisolves.github.io/react-interview-lab/?c=triple-tap
+video: source/assets/social/2026-12-07-bug-triple-tap/clip.mp4
+honest: The clip is a real screen capture of challenge 01 in the free React Lab. The fix shown passes the lab's checks and its automated tests.
+
+posts:
+  youtube:
+    title: "Can you spot the bug? A classic React interview question #react"
+    text: |
+      Each tap should add 3 to the shield. It only adds 1.
+
+      All three setCharge(charge + 1) calls read the same charge from that render, so they all set it to 1. The fix interviewers listen for is the updater form: setCharge(prev => prev + 1).
+
+      This is challenge 01 of 10 in the free React Lab. Edit real code, watch it run, pass the checks. No sign-up:
+      {link}
+
+      #react #javascript #webdev
+  instagram:
+    text: |
+      Can you spot the bug? Each tap should add 3. It only adds 1.
+
+      All three calls read the same charge from that render, so React sets it to 1 three times. The fix: setCharge(prev => prev + 1).
+
+      It's a classic in React interviews, and it's challenge 01 in the free React Lab. Edit the code, run it, pass the checks. Link in bio.
+
+      #reactjs #javascript #webdev #codinginterview #frontend
+  facebook:
+    date: 2026-12-07T19:30
+    text: |
+      A React bug that comes up in interviews all the time.
+
+      Each tap should add 3 to the shield, but it only adds 1. The three setCharge(charge + 1) calls all read the same value from that render, so they all set it to 1.
+
+      The fix is the updater form, setCharge(prev => prev + 1), which always builds on the latest value.
+
+      You can fix this one yourself in our free React Lab: 10 real interview bugs, live code, instant checks, no sign-up. It's linked in the Page intro.

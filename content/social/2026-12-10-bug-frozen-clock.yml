@@ -1,0 +1,40 @@
+# Fix-the-bug campaign, week 1 (React Lab).
+id: 2026-12-10-bug-frozen-clock
+date: 2026-12-10T18:30
+link: https://tekisolves.github.io/react-interview-lab/?c=frozen-clock
+video: source/assets/social/2026-12-10-bug-frozen-clock/clip.mp4
+honest: The clip is a real screen capture of challenge 02 in the free React Lab. The counter really freezes at 1s, and the fix shown passes the lab's checks and its automated tests.
+
+posts:
+  youtube:
+    title: "Why does this React timer freeze at 1? #react"
+    text: |
+      The interval runs every second, but the counter reaches 1 and stops.
+
+      The effect runs once, so its callback closed over seconds = 0 for good. It keeps setting 0 + 1. The fix: setSeconds(s => s + 1), and keep the cleanup so the timer stops when the component goes.
+
+      Challenge 02 of 10 in the free React Lab:
+      {link}
+
+      #react #javascript #webdev
+  instagram:
+    text: |
+      Why does this timer freeze at 1?
+
+      The effect runs once, so the interval's callback remembers seconds = 0 forever and keeps setting 0 + 1.
+
+      Fix: setSeconds(s => s + 1). Keep the cleanup so the timer stops when the component is removed.
+
+      Challenge 02 in the free React Lab. Link in bio.
+
+      #reactjs #javascript #webdev #codinginterview #frontend
+  facebook:
+    date: 2026-12-10T19:30
+    text: |
+      Why does this React timer freeze at 1 second?
+
+      The effect runs once, so the interval's callback holds on to seconds = 0 from the first render. Every tick it sets 0 + 1, which is still 1.
+
+      The fix is setSeconds(s => s + 1), plus the cleanup that clears the interval when the component is removed. That second part is what interviewers check next.
+
+      Try it in our free React Lab, linked in the Page intro.

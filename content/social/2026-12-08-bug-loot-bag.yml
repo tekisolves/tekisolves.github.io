@@ -1,0 +1,40 @@
+# Fix-the-bug campaign, week 1 (React Lab).
+id: 2026-12-08-bug-loot-bag
+date: 2026-12-08T18:30
+link: https://tekisolves.github.io/react-interview-lab/?c=loot-bag
+honest: This is challenge 07 in the free React Lab, shown as written. The fix passes the lab's checks and its automated tests.
+
+card:
+  eyebrow: React interview · Bug 07
+  title: Why doesn't the *gem* show up?
+  sub: Tap Pick up and nothing changes. The state did change. Can you see why?
+  code: |
+    function pickUp() {
+      items.push('Gem');
+      setItems(items);
+    }
+  pill: Fix it free in the React Lab
+  alt: "Code card: pickUp pushes 'Gem' into the items array, then calls setItems(items). The question asks why the gem never shows up."
+
+posts:
+  instagram:
+    text: |
+      Tap Pick up and nothing shows. Why?
+
+      push changes the old array, then setItems gets that same array back. React compares it, sees the same reference and skips the render.
+
+      Fix: give React a new array. setItems(prev => [...prev, 'Gem']).
+
+      Challenge 07 in the free React Lab. Link in bio.
+
+      #reactjs #javascript #webdev #codinginterview #frontend
+  facebook:
+    date: 2026-12-08T19:30
+    text: |
+      Why doesn't the gem show up?
+
+      items.push('Gem') changes the old array, then setItems(items) hands React the same array. React sees the same reference and skips the update, so the screen never changes.
+
+      The fix is to create a new array: setItems(prev => [...prev, 'Gem']). Interviewers ask this one to check you understand immutable state.
+
+      Try it yourself in our free React Lab, linked in the Page intro.
