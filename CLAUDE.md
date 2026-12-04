@@ -40,3 +40,10 @@ Owner: Khaya (Teki Solves). Keep answers short. Correct grammar, no em-dashes, h
 - Rebuild the compiler files with `node lab-src/ts-build.mjs` (needs esbuild and typescript@6 on NODE_PATH). Don't hand-edit them.
 - To add a challenge: add it to ts-challenges.js, then add passing and failing fixes to `tests/ts_lab_cases.py`. `tests/ts_lab_test.py` runs in CI and blocks the deploy, like the React Lab tests.
 - The paid guide's source (content, builder, code tests) is private. Keep it out of this repo.
+
+## Lab HUD (both labs)
+- `source/lab/lab-hud.js` adds the colour-coded editor (a highlighted copy under a transparent textarea), the file header with a live status tag, and the SPOT, WHY, FIX, PASS steps. It only watches the page (editor input, hint, verdict), so the labs' own logic is untouched. Both lab tests check it.
+- Scrollbars are styled site-wide in `style.css` (thin, lime thumb). Don't add default-looking scroll areas.
+
+## Campaigns
+- Read `.github/social/CAMPAIGNS.md` before planning one. The HUD art generator is in `.github/social/hud/`.
