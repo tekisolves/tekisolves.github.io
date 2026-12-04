@@ -4,16 +4,9 @@ date: 2026-12-12T11:00
 link: https://tekisolves.github.io/react-interview-lab/
 honest: All three bugs are challenges in the free React Lab, each with a fix that passes its automated tests. The guide is the paid React interview PDF on Gumroad.
 
-card:
-  eyebrow: React interview prep · Free
-  title: Three bugs interviewers *love.*
-  sub: Each one has a one-line cause and a one-line fix.
-  points:
-    - "+1 not +3: use setCount(prev => prev + 1)"
-    - "Nothing renders: make a new array, don't push"
-    - "Timer stuck at 1: the effect saw stale state"
-  pill: 10 bugs to fix in the free React Lab
-  alt: "Card listing three React interview bugs and their fixes: use the updater form, create a new array instead of push, and avoid stale state in effects."
+media:
+  - src: source/assets/social/2026-12-12-three-react-bugs/hud.jpg
+    alt: "Three React interview bugs with colour-coded before and after code: setCount(count + 1) becomes setCount(prev => prev + 1); push then setItems becomes setItems(prev => [...prev, 'Gem']); setSeconds(seconds + 1) becomes setSeconds(s => s + 1)."
 
 posts:
   instagram:

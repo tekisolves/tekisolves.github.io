@@ -1,0 +1,103 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'DM Mono';src:url('file:///mnt/skills/examples/canvas-design/canvas-fonts/DMMono-Regular.ttf')}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0E110F;--panel:#151A16;--line:rgba(244,243,237,.10);--cream:#F4F3ED;--muted:#8E978F;--lime:#B2DD31;--gold:#F2B63D;--red:#FF7A66}
+body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:var(--cream);font-family:'Inter Display','Inter',sans-serif;position:relative}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(178,221,49,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(178,221,49,.045) 1px,transparent 1px);background-size:60px 60px}
+.glow{position:absolute;inset:0;background:radial-gradient(900px 700px at 50% 40%,rgba(178,221,49,.10),transparent 70%)}
+.mono{font-family:'DM Mono',monospace}
+/* top HUD */
+.top{position:absolute;left:60px;right:60px;top:64px;display:flex;justify-content:space-between;align-items:center}
+.brand{font:500 26px 'DM Mono';letter-spacing:6px}
+.brand b{color:var(--lime);font-weight:500}
+.xp{display:flex;align-items:center;gap:18px;font:500 24px 'DM Mono';color:var(--muted)}
+.xpbar{width:220px;height:12px;border-radius:9px;background:rgba(244,243,237,.08);overflow:hidden}.xpbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lime),#E4F58A)}
+.xp b{color:var(--lime);font-weight:500;min-width:110px;text-align:right}
+.title{position:absolute;left:60px;right:60px;top:140px}
+.eyebrow{font:500 24px 'DM Mono';letter-spacing:5px;color:var(--lime)}
+.h1{margin-top:14px;font-weight:800;font-size:78px;letter-spacing:-2px;line-height:1.02}
+.h1 span{color:var(--lime)}
+/* steps */
+.steps{position:absolute;left:60px;right:60px;top:400px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:rgba(21,26,22,.8);transition:none}
+.step small{display:block;font:500 18px 'DM Mono';letter-spacing:3px;color:var(--muted)}
+.step div{margin-top:6px;font-weight:700;font-size:32px;color:var(--muted)}
+.step.on{border-color:var(--lime);box-shadow:0 0 0 1px var(--lime),0 0 34px rgba(178,221,49,.25)}
+.step.on small,.step.on div{color:var(--cream)}.step.on small{color:var(--lime)}
+.step.done div{color:var(--lime)}.step.done small{color:var(--lime)}
+/* code */
+.code{position:absolute;left:60px;right:60px;top:540px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:30px 0 30px 0;overflow:hidden}
+.code .bar{position:absolute;left:0;right:0;top:0;height:0}
+.ln{position:relative;display:flex;height:60px;align-items:center;font:400 33px 'DM Mono';white-space:pre}
+.ln .g{width:74px;text-align:right;padding-right:22px;color:#4C554E;font-size:24px}
+.ln .m{width:34px;color:transparent;font-size:28px}
+.ln.minus{background:rgba(255,122,102,.13)}.ln.minus .m{color:var(--red)}.ln.minus .t{opacity:.55;text-decoration:line-through;text-decoration-color:rgba(255,122,102,.7)}
+.ln.plus{background:rgba(178,221,49,.12)}.ln.plus .m{color:var(--lime)}
+.k{color:var(--gold)}.f{color:var(--lime)}.s{color:#F0A77F}.n{color:#7FD8C9}.c{color:#5F6B62;font-style:italic}.p{color:#9AA39B}.v{color:var(--cream)}
+.hot{border-radius:8px;box-shadow:0 0 0 2px var(--gold);background:rgba(242,182,61,.16)}
+.scan{position:absolute;left:0;right:0;height:120px;background:linear-gradient(180deg,transparent,rgba(178,221,49,.16),transparent);pointer-events:none}
+/* reticle */
+.ret{position:absolute;pointer-events:none}
+.ret i{position:absolute;width:34px;height:34px;border:4px solid var(--lime)}
+.ret i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.ret i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+.ret i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.ret i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+.chead{height:64px;margin:-30px 0 18px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font:500 22px 'DM Mono';letter-spacing:2px;color:var(--muted)}.chead>span{display:flex;align-items:center;gap:10px}.dot{width:12px;height:12px;border-radius:50%;background:#2E3530;display:inline-block}#fname{margin-left:10px}
+.tag{font:500 22px 'DM Mono';letter-spacing:3px;padding:8px 14px;border-radius:8px;background:var(--lime);color:#101311;white-space:nowrap}
+/* preview */
+.prev{position:absolute;left:60px;width:440px;height:380px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px 28px}
+.prev small{font:500 20px 'DM Mono';letter-spacing:4px;color:var(--muted)}
+.val{margin-top:30px;font-weight:800;font-size:110px;letter-spacing:-2px;line-height:1}
+.exp{margin-top:12px;font:500 22px 'DM Mono';letter-spacing:2px}
+.meter{margin-top:18px;height:14px;border-radius:9px;background:rgba(244,243,237,.08);overflow:hidden}.meter i{display:block;height:100%;background:var(--lime)}
+.tap{position:absolute;width:90px;height:90px;border-radius:50%;border:3px solid var(--lime)}
+/* explain / checks */
+.side{position:absolute;right:60px;width:500px;height:380px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px 28px}
+.side small{font:500 20px 'DM Mono';letter-spacing:4px;color:var(--lime)}
+.side p{margin-top:16px;font-size:34px;line-height:1.35;font-weight:600}
+.side p em{font-style:normal;color:var(--gold)}
+.chk{margin-top:16px;display:flex;gap:14px;align-items:center;font:400 25px 'DM Mono';color:var(--muted)}
+.chk b{width:34px;height:34px;border-radius:8px;border:2px solid #3B443D;display:grid;place-items:center;font-size:22px;color:#101311}
+.chk.ok{color:var(--cream)}.chk.ok b{background:var(--lime);border-color:var(--lime)}
+/* badge + cta */
+.badge{position:absolute;padding:14px 22px;font-size:24px!important;border:3px solid var(--gold);border-radius:14px;font:500 28px 'DM Mono';letter-spacing:5px;color:var(--gold);background:rgba(16,19,17,.92);box-shadow:0 0 40px rgba(242,182,61,.3)}
+.cta{position:absolute;left:60px;right:60px;bottom:150px;border-radius:26px;padding:34px 40px;background:linear-gradient(135deg,rgba(178,221,49,.16),rgba(21,26,22,.95));border:1px solid rgba(178,221,49,.5)}
+.cta .a{font-weight:800;font-size:52px;letter-spacing:-1px}.cta .a span{color:var(--lime)}
+.cta .b{margin-top:12px;font-size:30px;color:#C9CFC9;font-weight:500}
+.cta .u{margin-top:22px;display:inline-block;font:500 26px 'DM Mono';letter-spacing:2px;color:#101311;background:var(--lime);padding:14px 22px;border-radius:12px}
+.foot{position:absolute;left:60px;right:60px;bottom:64px;display:flex;justify-content:space-between;font:500 22px 'DM Mono';letter-spacing:4px;color:var(--muted);border-top:1px solid var(--line);padding-top:24px}
+.foot b{color:var(--lime);font-weight:500}
+
+body{height:1350px}
+.ln .g,.ln .m{flex-shrink:0}
+.code .ln{height:52px;font-size:30px}
+.h1{font-size:78px!important}
+.h1{font-size:84px}
+.mini{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px 26px;margin-top:22px}
+.mini .row{display:flex;justify-content:space-between;align-items:center}
+.mini .row b{font:500 22px 'DM Mono';letter-spacing:4px;color:var(--lime)}
+.mini .row span{font-weight:700;font-size:30px}
+.mini .ln{height:48px;font-size:28px}
+.mini .ln .g{width:20px;padding-right:0}
+.pill{display:inline-block;margin-top:30px;background:var(--lime);color:#101311;font:700 30px 'Inter Display';padding:20px 30px;border-radius:14px}
+</style></head><body><div class="glow"></div><div class="grid"></div>
+<div class="top"><div class="brand">TEKI <b>/</b> SOLVES</div><div class="xp" style="color:var(--lime)">FREE REACT LAB</div></div>
+<div id="root" style="position:absolute;left:60px;right:60px;top:140px"></div>
+<div class="foot"><span>FREE <b>·</b> NO SIGN-UP</span><span>TEKISOLVES.GITHUB.IO</span></div>
+<script>const KW=new Set(['function','const','let','return','if','else','new','true','false','null','import','from']);
+function hl(src){ // tiny tokenizer: comments, strings, numbers, keywords, calls, punctuation
+  let out='',i=0;const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  while(i<src.length){const r=src.slice(i);let m;
+    if(m=r.match(/^\/\/.*/)){out+=`<span class=c>${esc(m[0])}</span>`;}
+    else if(m=r.match(/^'[^']*'/)){out+=`<span class=s>${esc(m[0])}</span>`;}
+    else if(m=r.match(/^\d+/)){out+=`<span class=n>${m[0]}</span>`;}
+    else if(m=r.match(/^[A-Za-z_$][\w$]*/)){const w=m[0];const call=/^\s*\(/.test(src.slice(i+w.length));
+      out+=KW.has(w)?`<span class=k>${w}</span>`:call?`<span class=f>${w}</span>`:`<span class=v data-w="${w}">${w}</span>`;}
+    else if(m=r.match(/^=>/)){out+=`<span class=k>=&gt;</span>`;}
+    else{m=[r[0]];out+=/\s/.test(r[0])?r[0]:`<span class=p>${esc(r[0])}</span>`;}
+    i+=m[0].length;}
+  return out;}
+
+const S=JSON.parse(decodeURIComponent(location.hash.slice(1)));
+const line=(txt,cls,n)=>`<div class="ln ${cls||''}"><span class=g>${n??''}</span><span class=m>${cls==='minus'?'−':cls==='plus'?'+':' '}</span><span class=t>${hl(txt)}</span></div>`;
+document.getElementById('root').innerHTML=S.html.replace(/\{\{code:(\d+)\}\}/g,(m,i)=>S.blocks[i].map(l=>line(...l)).join(''));
+</script></body></html>

@@ -3,7 +3,7 @@ id: 2026-12-10-bug-frozen-clock
 date: 2026-12-10T18:30
 link: https://tekisolves.github.io/react-interview-lab/?c=frozen-clock
 video: source/assets/social/2026-12-10-bug-frozen-clock/clip.mp4
-honest: The clip is a real screen capture of challenge 02 in the free React Lab. The counter really freezes at 1s, and the fix shown passes the lab's checks and its automated tests.
+honest: The clip is an animated walkthrough of challenge 02 in the free React Lab. The code, the frozen counter, the fix and the three checks are exactly the lab's, and the fix passes its automated tests.
 
 posts:
   youtube:

@@ -3,7 +3,7 @@ id: 2026-12-07-bug-triple-tap
 date: 2026-12-07T18:30
 link: https://tekisolves.github.io/react-interview-lab/?c=triple-tap
 video: source/assets/social/2026-12-07-bug-triple-tap/clip.mp4
-honest: The clip is a real screen capture of challenge 01 in the free React Lab. The fix shown passes the lab's checks and its automated tests.
+honest: The clip is an animated walkthrough of challenge 01 in the free React Lab. The code, the result (+1 instead of +3), the fix and the three checks are exactly the lab's, and the fix passes its automated tests.
 
 posts:
   youtube:

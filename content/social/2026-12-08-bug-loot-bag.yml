@@ -2,19 +2,11 @@
 id: 2026-12-08-bug-loot-bag
 date: 2026-12-08T18:30
 link: https://tekisolves.github.io/react-interview-lab/?c=loot-bag
-honest: This is challenge 07 in the free React Lab, shown as written. The fix passes the lab's checks and its automated tests.
+honest: The code is challenge 07 in the free React Lab (its START_ITEMS shown as the value it holds, ['Map']). The fix passes the lab's checks and its automated tests.
 
-card:
-  eyebrow: React interview · Bug 07
-  title: Why doesn't the *gem* show up?
-  sub: Tap Pick up and nothing changes. The state did change. Can you see why?
-  code: |
-    function pickUp() {
-      items.push('Gem');
-      setItems(items);
-    }
-  pill: Fix it free in the React Lab
-  alt: "Code card: pickUp pushes 'Gem' into the items array, then calls setItems(items). The question asks why the gem never shows up."
+media:
+  - src: source/assets/social/2026-12-08-bug-loot-bag/hud.jpg
+    alt: "Bug Hunt 07 card. Colour-coded code: pickUp pushes 'Gem' into items, then calls setItems(items). A target bracket marks lines 5 and 6. Caption: tap Pick up, nothing changes, why no render?"
 
 posts:
   instagram:
