@@ -870,9 +870,11 @@ def react_lab():
   <noscript><p>This practice lab needs JavaScript to run your code.</p></noscript>
 </div></section>
 <script src="lab/lab-runtime.js?v={asset_ver('lab/lab-runtime.js')}" defer></script>
+<script src="lab/vendor/codemirror/codemirror.min.js?v={asset_ver('lab/vendor/codemirror/codemirror.min.js')}" defer></script>
 <script src="lab/lab.js?v={asset_ver('lab/lab.js')}" defer></script>
-<script src="lab/lab-hud.js?v={asset_ver('lab/lab-hud.js')}" defer></script>"""
-    head = f'<link rel="stylesheet" href="lab/lab.css?v={asset_ver("lab/lab.css")}">'
+<script src="lab/lab-hud.js?v={asset_ver('lab/lab-hud.js')}" defer></script>
+<script src="lab/lab-fx.js?v={asset_ver('lab/lab-fx.js')}" defer></script>"""
+    head = f'<link rel="stylesheet" href="lab/vendor/codemirror/codemirror.min.css?v={asset_ver("lab/vendor/codemirror/codemirror.min.css")}"><link rel="stylesheet" href="lab/lab.css?v={asset_ver("lab/lab.css")}">'
     return path, shell(path, "React Interview Practice: Fix the Bug Challenges | Teki Solves",
         "Free React interview practice. Fix real React bugs in your browser, watch the result live and pass the checks. No sign-up, works on your phone.",
         body, current="react-interview-lab/", head_extra=head)
@@ -948,10 +950,12 @@ def ts_lab():
   <p class="ts-note">The lab runs the real TypeScript compiler in your browser. It uses TypeScript 6, the last version that can run in a browser: TypeScript 7 is native code, and type-checks the same way. Prefer React? Try the <a href="react-interview-lab/">free React Lab</a>.</p>
   <noscript><p>This practice lab needs JavaScript to run the TypeScript compiler.</p></noscript>
 </div></section>
+<script src="lab/vendor/codemirror/codemirror.min.js?v={asset_ver('lab/vendor/codemirror/codemirror.min.js')}" defer></script>
 <script src="lab/ts-challenges.js?v={asset_ver('lab/ts-challenges.js')}" defer></script>
 <script src="lab/ts-lab.js?v={asset_ver('lab/ts-lab.js')}" data-v="{ts_v}" defer></script>
-<script src="lab/lab-hud.js?v={asset_ver('lab/lab-hud.js')}" defer></script>"""
-    head = f'<link rel="stylesheet" href="lab/lab.css?v={asset_ver("lab/lab.css")}"><link rel="stylesheet" href="lab/ts-lab.css?v={asset_ver("lab/ts-lab.css")}">'
+<script src="lab/lab-hud.js?v={asset_ver('lab/lab-hud.js')}" defer></script>
+<script src="lab/lab-fx.js?v={asset_ver('lab/lab-fx.js')}" defer></script>"""
+    head = f'<link rel="stylesheet" href="lab/vendor/codemirror/codemirror.min.css?v={asset_ver("lab/vendor/codemirror/codemirror.min.css")}"><link rel="stylesheet" href="lab/lab.css?v={asset_ver("lab/lab.css")}"><link rel="stylesheet" href="lab/ts-lab.css?v={asset_ver("lab/ts-lab.css")}">'
     return path, shell(path, "TypeScript Interview Practice: Fix the Bug | Teki Solves",
         "Free TypeScript interview practice. Fix real type bugs in your browser, watch the real compiler react live and pass the checks. No sign-up.",
         body, current="typescript-interview-lab/", head_extra=head, og_image="assets/ts-lab/og.png")

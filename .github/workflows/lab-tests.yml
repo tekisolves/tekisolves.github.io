@@ -32,3 +32,5 @@ jobs:
         run: python3 tests/lab_test.py
       - name: Run the TypeScript Lab tests
         run: python3 tests/ts_lab_test.py
+      - name: Lab editor tests (clicks, typing, keys)
+        run: python3 tests/editor_test.py

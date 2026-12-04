@@ -53,7 +53,7 @@ def open_page(browser, url, mobile=False):
     return page, errors
 
 def run(page, code):
-    page.fill("#labCode", code)
+    page.evaluate("c => TekiEditor.set(c)", code)
     page.evaluate("document.querySelector('#labRun').click()")
     page.wait_for_function("(() => { const v = document.querySelector('#labVerdict').textContent; return v.length > 0 && !/Running/.test(v) && !document.querySelector('#labRun').disabled; })()", timeout=30000)
     return "All checks passed" in page.inner_text("#labVerdict")
@@ -98,17 +98,17 @@ with sync_playwright() as p:
     print("Page")
     page, errors = open_page(browser, BASE + "?c=missing-case", mobile=True)
     check(page.locator("h1").count() == 1, "exactly one <h1>")
-    # Lab HUD (lab-hud.js): colour-coded code under the editor, and the SPOT/WHY/FIX/PASS steps.
-    page.wait_for_function("document.querySelector('.lab-hl .hl-k')", timeout=5000)
+    # Lab HUD (lab-hud.js): CodeMirror editor with colour-coded code, and the SPOT/WHY/FIX/PASS steps.
+    page.wait_for_function("document.querySelector('.CodeMirror .cm-keyword')", timeout=5000)
     check(page.locator(".lab-steps li").count() == 4, "HUD shows the four steps")
     check(page.evaluate("document.querySelector('.lab-steps li.on').dataset.step") == "spot", "HUD starts on SPOT")
-    check(page.evaluate("document.querySelector('.lab-hl').textContent.trim() === document.querySelector('#labCode').value.trim()"), "highlighted code matches the editor")
+    check(page.evaluate("TekiEditor.get() === document.querySelector('#labCode').value"), "the code editor and the lab's code stay in sync")
     page.wait_for_function("document.querySelector('#tsErrors').textContent.length > 0", timeout=30000)
     check("Line 6" in page.inner_text("#tsErrors"), "the starter's type error shows live, with its line number")
-    page.fill("#labCode", "function describe(alert: { kind: string }): string { return alert.kind }")
+    page.evaluate("c => TekiEditor.set(c)", "function describe(alert: { kind: string }): string { return alert.kind }")
     page.wait_for_function("/No type errors/.test(document.querySelector('#tsErrors').textContent)", timeout=30000)
     check(True, "fixing the code clears the live error")
-    page.fill("#labCode", "function describe(): string { while (true) {} }")
+    page.evaluate("c => TekiEditor.set(c)", "function describe(): string { while (true) {} }")
     page.evaluate("document.querySelector('#labRun').click()")
     page.wait_for_function("!document.querySelector('#labRun').disabled && /infinite loop/.test(document.querySelector('#labChecks').textContent)", timeout=40000)
     check(True, "an infinite loop is stopped with a clear message")
