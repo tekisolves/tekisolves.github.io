@@ -47,6 +47,8 @@ jobs:
         run: python3 tests/ts_lab_test.py
       - name: Lab editor tests (blocks the deploy if typing or the caret breaks)
         run: python3 tests/editor_test.py
+      - name: Navigation and Labs hub tests
+        run: python3 tests/nav_test.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
