@@ -55,9 +55,10 @@
 
   /* ---------- his corner of the Bug HP box ---------- */
   boss.classList.add('has-nemesis');
-  var cv = document.createElement('canvas'); cv.className = 'lab-nemesis-art'; cv.width = W + 2; cv.height = H + 2;
-  cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', NAME + ', the bug you are fighting');
-  boss.insertBefore(cv, boss.firstChild);
+  var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'lab-nemesis-poke';
+  btn.setAttribute('aria-label', 'Poke ' + NAME + ', the bug you are fighting');
+  var cv = document.createElement('canvas'); cv.className = 'lab-nemesis-art'; cv.width = W + 2; cv.height = H + 2; cv.setAttribute('aria-hidden', 'true');
+  btn.appendChild(cv); boss.insertBefore(btn, boss.firstChild);
   var tag = document.createElement('span'); tag.className = 'lab-nemesis-name'; tag.textContent = NAME;
   boss.querySelector('.lab-boss-top').insertBefore(tag, boss.querySelector('.lab-boss-name'));
   var say = document.createElement('p'); say.className = 'lab-nemesis-say'; say.id = 'labNemesisSay';
@@ -96,7 +97,7 @@
   var c = { id: api.id, title: (document.querySelector('.lab-brief h2, .lab-title, h1') || {}).textContent || 'this bug',
     runs: 0, fails: 0, hp: 1, prevPass: 0, pass: 0, total: 0, hits: 0, left: 0, failed: '', pastes: 0, hints: 0,
     started: Date.now(), hour: new Date().getHours(), get defeats() { return mem.defeats; },
-    get beatThis() { return !!mem.beat[api.id]; }, senior: false };
+    get beatThis() { return !!mem.beat[api.id]; }, senior: false, pokes: 0 };
 
   /* ---------- the lines. p = priority: the most specific rule that matches wins ---------- */
   var TAUNT = {
@@ -149,7 +150,16 @@
     { on: 'typing', p: 1, say: ['All that typing. Adorable.', 'Type away. I\'ve survived three framework rewrites.'], face: 'smug' },
     { on: 'idle', p: 1, say: ['Thinking? Take your time. I\'m immortal.', 'Still there? I\'ll just redecorate your code.'], face: 'smug' },
     { on: 'reset', p: 1, say: ['Back to square one. My favourite square.', 'A fresh start? Cockroaches love a fresh start.'], face: 'smug' },
-    { on: 'respawn', p: 1, say: ['I\'m back. Cockroaches always come back.'], face: 'smug' }
+    { on: 'respawn', p: 1, say: ['I\'m back. Cockroaches always come back.'], face: 'smug' },
+    // when you poke him
+    { on: 'poke', p: 1, say: ['Unhand me. This monocle is vintage.', 'Poking the bug won\'t fix it. Typing might.', 'Careful. I bite. Well, I throw exceptions.',
+      'Do you poke all your problems? Explains a lot.', 'I was here before your framework, and I\'ll be here after it.', 'Rubber duck debugging is so last year. Try poking a roach.',
+      'Hands off. I\'m a feature, technically.'], face: 'smug', byte: ['Poke him harder. With code.'] },
+    { on: 'poke', p: 2, if: function () { return c.runs === 0; }, say: ['Go on, run the checks. I dare you.', 'All talk and no Run button, I see.'], face: 'smug' },
+    { on: 'poke', p: 3, if: function () { return c.pokes >= 3 && c.pokes < 6; }, say: ['Poke me once more and I become a Heisenbug.', 'Stop that. I\'m undefined enough as it is.'], face: 'hurt' },
+    { on: 'poke', p: 3, if: function () { return c.pokes >= 6; }, say: ['That\'s it. I\'m filing a bug report. About you.', 'Rate limited. Try again in 429 seconds.'], face: 'panic' },
+    { on: 'poke', p: 4, if: function () { return c.left === 1 && !dead; }, say: ['Gently! I\'m down to one check. I bruise.'], face: 'panic' },
+    { on: 'poke', p: 5, if: function () { return dead; }, say: ['I\'m not dead. I\'m deprecated.', 'Let me rest. I\'ll be back next sprint.', 'Stop poking the corpse. It\'s unprofessional.'] }
   ];
 
   /* ---------- the director ---------- */
@@ -194,6 +204,14 @@
     if (retort && window.TekiMascot && Math.random() < .5)
       setTimeout(function () { window.TekiMascot.react('happy', retort[Math.floor(Math.random() * retort.length)], 1000, { hold: 3500 }); }, 1800);
   }
+  var lastPoke = 0;
+  btn.addEventListener('click', function () {
+    var now = Date.now(); if (now - lastPoke < 500) return;   // no machine-gun clicking
+    lastPoke = now; c.pokes++;
+    btn.classList.remove('poked'); void btn.offsetWidth; btn.classList.add('poked');
+    speak('poke', true);
+    if (dead) { face = 'dead'; faceUntil = 0; draw(); }
+  });
   window.TekiNemesis = { said: function () { return full; }, face: function () { return dead ? 'dead' : face; }, speak: speak, rules: RULES, ctx: c };
 
   /* ---------- listening to the lab ---------- */

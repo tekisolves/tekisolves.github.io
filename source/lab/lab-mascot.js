@@ -52,7 +52,7 @@
   var panel = area.closest('.lab-panel');
   var dock = document.createElement('div'); dock.className = 'lab-mascot';
   dock.innerHTML = '<p class="lab-mascot-say" id="labMascotSay" role="status" aria-live="polite"></p>' +
-    '<canvas class="lab-mascot-art" width="' + (W + 8) + '" height="' + (H + 6) + '" role="img" aria-label="Byte, the Teki Solves elephant"></canvas>';
+    '<button type="button" class="lab-mascot-poke" aria-label="Poke Byte for a tip"><canvas class="lab-mascot-art" width="' + (W + 8) + '" height="' + (H + 6) + '" aria-hidden="true"></canvas></button>';
   panel.appendChild(dock); panel.classList.add('has-mascot');
   var cv = dock.querySelector('canvas'), ctx = cv.getContext('2d'), say = $('labMascotSay');
 
@@ -95,7 +95,45 @@
     }
     wake();
   }
-  window.TekiMascot = { react: react, mood: function () { return mood; }, said: function () { return say.textContent; } };
+  /* ---------- poke Byte: a tip that fits the lab and the moment, never the same twice in a row ---------- */
+  var TS = !!$('tsErrors');
+  var TIPS = {
+    any: ['Interview tip: say the bug out loud before you fix it. They grade the thinking, not just the fix.',
+      'Smallest change that makes the checks pass. Then make it nice.',
+      'Elephants never forget. Typing it yourself is how you join the club.',
+      'Why do devs love dark mode? Light attracts bugs. Look at him over there.',
+      'Stuck? Read the red check word by word. It is telling you the answer.'],
+    react: ['State is a snapshot. That one idea fixes half the bugs in here.',
+      'If an effect starts something, it should clean it up.',
+      'Keys are identity, not decoration. Index keys lie when the list moves.',
+      'Never change state in place. Make a new copy and React notices.'],
+    ts: ['any switches TypeScript off. unknown makes you check first. Interviewers notice the difference.',
+      'Let TypeScript infer the middle, and type the edges: inputs and outputs.',
+      'A ! tells the compiler "trust me". Interviewers hear "I didn\'t check".',
+      'Generics are just parameters for types. Same idea, one level up.'],
+    spot: ['Read the brief, then find the one line that lies.'],
+    why: ['Ask why before how. The fix is easy once the why clicks.'],
+    fix: ['Change one thing, run the checks, repeat. Small steps win.'],
+    pass: ['Bug down! The follow-up question is where the senior points are.']
+  };
+  var pokes = 0, lastPoke = 0, recentTips = [];
+  function tip() {
+    var step = document.body.getAttribute('data-lab-step') || 'spot';
+    if (pokes === 4) return 'Okay, that tickles.';
+    if (pokes === 8) return 'I\'m an elephant. I will remember this.';
+    var pool = (TIPS[step] || []).concat(TIPS[TS ? 'ts' : 'react'], TIPS.any);
+    var fresh = pool.filter(function (t) { return recentTips.indexOf(t) < 0; });
+    var t = (fresh.length ? fresh : pool)[Math.floor(Math.random() * (fresh.length || pool.length))];
+    recentTips.push(t); if (recentTips.length > 8) recentTips.shift();
+    return t;
+  }
+  dock.querySelector('.lab-mascot-poke').addEventListener('click', function () {
+    var now = Date.now(); if (now - lastPoke < 500) return;   // no machine-gun clicking
+    lastPoke = now; pokes++;
+    react(pokes === 4 || pokes === 8 ? 'oops' : 'happy', tip(), 900, { hold: 5200 });
+  });
+
+  window.TekiMascot = { react: react, tips: TIPS, mood: function () { return mood; }, said: function () { return say.textContent; } };
 
   var api = window.TekiLabApi || {};
   var typed = 0, streaks = 0, seniorSeen = false, idleTimer = 0, hintNudged = false;
