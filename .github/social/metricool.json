@@ -71,6 +71,16 @@
       "date": "2026-12-12T13:00",
       "platform": "bluesky",
       "title": "Fix the bug: three React bugs"
+    },
+    {
+      "date": "2026-12-08T12:00",
+      "platform": "pinterest",
+      "title": "Fix the bug: loot bag pin"
+    },
+    {
+      "date": "2026-12-12T12:00",
+      "platform": "pinterest",
+      "title": "Fix the bug: three React bugs pin"
     }
   ]
 }

@@ -1,0 +1,40 @@
+# Fix-the-bug campaign, week 2 (TypeScript Lab).
+id: 2026-12-17-ts-missing-case
+date: 2026-12-17T18:30
+link: https://tekisolves.github.io/typescript-interview-lab/?c=missing-case
+video: source/assets/social/2026-12-17-ts-missing-case/clip.mp4
+honest: The clip is an animated walkthrough of challenge 02 in the free TypeScript Lab. The code, the real compiler error on line 6, the fix and the check names are the lab's, and the fix passes the lab's checks (tested by Claude in the live lab).
+
+posts:
+  youtube:
+    title: "Which alert fell through? A TypeScript switch bug #typescript"
+    text: |
+      The switch handles hull and fire, but not intruder. The function falls out and returns undefined, and TypeScript flags line 6.
+
+      The fix: add the missing case. TypeScript narrows the alert inside each case, so count is right there. For interviews, add a never check in the default branch so a new alert kind fails to compile.
+
+      Challenge 02 of 10 in the free TypeScript Lab:
+      {link}
+
+      #typescript #javascript #webdev
+  instagram:
+    text: |
+      Which alert fell through?
+
+      The switch never handles 'intruder', so describe() returns undefined, and TypeScript flags it on line 6.
+
+      Fix: add the case. Then add default: { const x: never = alert; } so the next new alert kind fails to compile instead of failing in production.
+
+      Challenge 02 in the free TypeScript Lab. Link in bio.
+
+      #typescript #javascript #webdev #codinginterview #frontend
+  facebook:
+    date: 2026-12-17T19:30
+    text: |
+      Which alert fell through?
+
+      The switch handles hull and fire, but not intruder, so describe() returns undefined. TypeScript catches it: "Function lacks ending return statement".
+
+      Add the missing case, and TypeScript narrows alert so count is right there. Interviewers usually follow up with: how do you stop this happening again? A never check in the default branch turns a forgotten case into a compile error.
+
+      Try it in our free TypeScript Lab, linked in the Page intro.

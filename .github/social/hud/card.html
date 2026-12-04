@@ -80,10 +80,10 @@ body{height:1350px}
 .mini .ln .g{width:20px;padding-right:0}
 .pill{display:inline-block;margin-top:30px;background:var(--lime);color:#101311;font:700 30px 'Inter Display';padding:20px 30px;border-radius:14px}
 </style></head><body><div class="glow"></div><div class="grid"></div>
-<div class="top"><div class="brand">TEKI <b>/</b> SOLVES</div><div class="xp" style="color:var(--lime)">FREE REACT LAB</div></div>
+<div class="top"><div class="brand">TEKI <b>/</b> SOLVES</div><div class="xp" style="color:var(--lime)" id="labname"></div></div>
 <div id="root" style="position:absolute;left:60px;right:60px;top:140px"></div>
 <div class="foot"><span>FREE <b>·</b> NO SIGN-UP</span><span>TEKISOLVES.GITHUB.IO</span></div>
-<script>const KW=new Set(['function','const','let','return','if','else','new','true','false','null','import','from']);
+<script>const KW=new Set(['function','const','let','return','if','else','new','true','false','null','undefined','import','from','type','interface','any','unknown','never','string','number','boolean','switch','case','default','try','catch','throw','typeof','in','keyof','as','satisfies','readonly']);
 function hl(src){ // tiny tokenizer: comments, strings, numbers, keywords, calls, punctuation
   let out='',i=0;const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
   while(i<src.length){const r=src.slice(i);let m;
@@ -99,5 +99,5 @@ function hl(src){ // tiny tokenizer: comments, strings, numbers, keywords, calls
 
 const S=JSON.parse(decodeURIComponent(location.hash.slice(1)));
 const line=(txt,cls,n)=>`<div class="ln ${cls||''}"><span class=g>${n??''}</span><span class=m>${cls==='minus'?'−':cls==='plus'?'+':' '}</span><span class=t>${hl(txt)}</span></div>`;
-document.getElementById('root').innerHTML=S.html.replace(/\{\{code:(\d+)\}\}/g,(m,i)=>S.blocks[i].map(l=>line(...l)).join(''));
+document.getElementById('labname').textContent=S.lab||'FREE REACT LAB'; document.getElementById('root').innerHTML=S.html.replace(/\{\{code:(\d+)\}\}/g,(m,i)=>S.blocks[i].map(l=>line(...l)).join(''));
 </script></body></html>
