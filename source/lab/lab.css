@@ -101,10 +101,18 @@
 .lab-status{padding:.2rem .5rem;border-radius:6px;background:#1c231e;color:var(--lime);letter-spacing:.12em;white-space:nowrap;transition:background .3s var(--ease),color .3s var(--ease)}
 .lab-status.bad{background:#ff7a59;color:#101311}.lab-status.warn{background:var(--sun);color:#101311}.lab-status.ok{background:var(--lime);color:#101311}
 .lab-code-body{position:relative}
-.lab-hl,.lab-code .lab-editor{margin:0;padding:.9rem;font:400 .85rem/1.55 var(--mono);tab-size:2;white-space:pre;letter-spacing:0;word-spacing:0}
-.lab-hl{position:absolute;inset:0;overflow:hidden;pointer-events:none;color:#e8f2d6}
+/* The coloured copy and the real textarea must match to the pixel, or the caret drifts.
+   Same box, same font and every font feature pinned, and no browser text boosting on phones. */
+.lab-hl,.lab-code .lab-editor,.lab-gutter{margin:0;box-sizing:border-box;padding:.9rem .9rem .9rem 3.4rem;font-family:var(--mono);font-size:.85rem;line-height:1.55;font-weight:400;font-style:normal;
+  letter-spacing:0;word-spacing:0;tab-size:2;-moz-tab-size:2;white-space:pre;overflow-wrap:normal;word-break:normal;
+  font-kerning:none;font-variant-ligatures:none;font-feature-settings:normal;font-variant:normal;font-synthesis:none;text-transform:none;text-indent:0;
+  -webkit-text-size-adjust:none;text-size-adjust:none;text-rendering:auto}
+.lab-hl{position:absolute;left:0;top:0;right:0;overflow:hidden;pointer-events:none;color:#e8f2d6}
+.lab-gutter{position:absolute;left:0;top:0;width:2.8rem;padding:.9rem .55rem .9rem 0;overflow:hidden;text-align:right;color:#3f4a42;pointer-events:none;user-select:none;border-right:1px solid rgba(244,243,237,.06);background:#0b0e0c}
+.lab-gutter b{font-weight:400;color:var(--lime)}
+.lab-active-line{position:absolute;left:0;right:0;top:0;height:calc(.85rem * 1.55);background:rgba(178,221,49,.06);border-left:2px solid rgba(178,221,49,.5);pointer-events:none;display:none}
 .lab-code .lab-editor{position:relative;display:block;border:0;border-radius:0;background:transparent;color:transparent;-webkit-text-fill-color:transparent;caret-color:var(--lime)}
 .lab-code .lab-editor:focus{outline:none}
 .lab-code .lab-editor::selection{background:rgba(178,221,49,.28);-webkit-text-fill-color:transparent}
-.hl-k{color:var(--sun)}.hl-f{color:var(--lime)}.hl-s{color:#f0a77f}.hl-n{color:#7fd8c9}.hl-c{color:#5f6b62;font-style:italic}
+.hl-k{color:var(--sun)}.hl-f{color:var(--lime)}.hl-s{color:#f0a77f}.hl-n{color:#7fd8c9}.hl-c{color:#5f6b62}
 .hl-o{color:#c9cfc9}.hl-p{color:#8e978f}.hl-t{color:#e4f58a}.hl-y{color:#9ad1ff}

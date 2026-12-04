@@ -43,6 +43,8 @@ Owner: Khaya (Teki Solves). Keep answers short. Correct grammar, no em-dashes, h
 
 ## Lab HUD (both labs)
 - `source/lab/lab-hud.js` adds the colour-coded editor (a highlighted copy under a transparent textarea), the file header with a live status tag, and the SPOT, WHY, FIX, PASS steps. It only watches the page (editor input, hint, verdict), so the labs' own logic is untouched. Both lab tests check it.
+- The editor should feel like VS Code: line numbers, current line, auto-closing brackets and quotes, Enter keeps indent, Tab/Shift+Tab, Backspace outdent, Ctrl+/ and Ctrl+Z (edits go through execCommand so undo works). Keys are handled in the capture phase in lab-hud.js.
+- The coloured copy and the textarea must stay pixel-matched (same box, same font settings, `text-size-adjust:none`, no italics). `tests/editor_test.py` taps and clicks real characters on desktop and phone sizes and checks the caret lands on them, and it blocks the deploy.
 - Scrollbars are styled site-wide in `style.css` (thin, lime thumb). Don't add default-looking scroll areas.
 
 ## Campaigns
