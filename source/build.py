@@ -931,7 +931,8 @@ def react_lab():
 <script src="lab/lab.js?v={asset_ver('lab/lab.js')}" defer></script>
 <script src="lab/lab-hud.js?v={asset_ver('lab/lab-hud.js')}" defer></script>
 <script src="lab/lab-fx.js?v={asset_ver('lab/lab-fx.js')}" defer></script>
-<script src="lab/lab-mascot.js?v={asset_ver('lab/lab-mascot.js')}" defer></script>"""
+<script src="lab/lab-mascot.js?v={asset_ver('lab/lab-mascot.js')}" defer></script>
+<script src="lab/lab-nemesis.js?v={asset_ver('lab/lab-nemesis.js')}" defer></script>"""
     head = f'<link rel="stylesheet" href="lab/vendor/codemirror/codemirror.min.css?v={asset_ver("lab/vendor/codemirror/codemirror.min.css")}"><link rel="stylesheet" href="lab/lab.css?v={asset_ver("lab/lab.css")}">' + crumbs_data
     return path, shell(path, "React Interview Practice: Fix the Bug Challenges | Teki Solves",
         "Free React interview practice. Fix real React bugs in your browser, watch the result live and pass the checks. No sign-up, works on your phone.",
@@ -1015,7 +1016,8 @@ def ts_lab():
 <script src="lab/ts-lab.js?v={asset_ver('lab/ts-lab.js')}" data-v="{ts_v}" defer></script>
 <script src="lab/lab-hud.js?v={asset_ver('lab/lab-hud.js')}" defer></script>
 <script src="lab/lab-fx.js?v={asset_ver('lab/lab-fx.js')}" defer></script>
-<script src="lab/lab-mascot.js?v={asset_ver('lab/lab-mascot.js')}" defer></script>"""
+<script src="lab/lab-mascot.js?v={asset_ver('lab/lab-mascot.js')}" defer></script>
+<script src="lab/lab-nemesis.js?v={asset_ver('lab/lab-nemesis.js')}" defer></script>"""
     head = f'<link rel="stylesheet" href="lab/vendor/codemirror/codemirror.min.css?v={asset_ver("lab/vendor/codemirror/codemirror.min.css")}"><link rel="stylesheet" href="lab/lab.css?v={asset_ver("lab/lab.css")}"><link rel="stylesheet" href="lab/ts-lab.css?v={asset_ver("lab/ts-lab.css")}">' + crumbs_data
     return path, shell(path, "TypeScript Interview Practice: Fix the Bug | Teki Solves",
         "Free TypeScript interview practice. Fix real type bugs in your browser, watch the real compiler react live and pass the checks. No sign-up.",
