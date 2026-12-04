@@ -8,6 +8,13 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+/* Sleek scrollbars everywhere: thin, dark track, lime thumb that brightens on hover. */
+html{scrollbar-width:thin;scrollbar-color:rgba(178,221,49,.32) #0c0f0d}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#0c0f0d}
+::-webkit-scrollbar-thumb{background:rgba(178,221,49,.3);border-radius:99px;border:2px solid #0c0f0d}
+::-webkit-scrollbar-thumb:hover{background:rgba(178,221,49,.6)}
+::-webkit-scrollbar-corner{background:transparent}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
 body.modal-open{overflow:hidden}
 img,svg{max-width:100%;display:block}
