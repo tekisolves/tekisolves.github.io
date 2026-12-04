@@ -48,5 +48,35 @@
     "buffer_id": "6b0af04a0f9559e0ce21dd62",
     "due": "2026-12-05T11:00:00+00:00",
     "queued": "2026-11-28T15:16:18+00:00"
+  },
+  "2026-12-07-bug-triple-tap:facebook": {
+    "buffer_id": "6b12d31a04d3ea9ea636e0fa",
+    "due": "2026-12-07T19:30:00+00:00",
+    "queued": "2026-12-04T14:50:00+00:00"
+  },
+  "2026-12-07-bug-triple-tap:instagram": {
+    "buffer_id": "6b12d319e4daf1cde2d64a23",
+    "due": "2026-12-07T18:30:00+00:00",
+    "queued": "2026-12-04T14:50:00+00:00"
+  },
+  "2026-12-08-bug-loot-bag:facebook": {
+    "buffer_id": "6b12d31c27b613328e99b3f0",
+    "due": "2026-12-08T19:30:00+00:00",
+    "queued": "2026-12-04T14:50:00+00:00"
+  },
+  "2026-12-08-bug-loot-bag:instagram": {
+    "buffer_id": "6b12d31b8f3a29af16b81fe0",
+    "due": "2026-12-08T18:30:00+00:00",
+    "queued": "2026-12-04T14:50:00+00:00"
+  },
+  "2026-12-10-bug-frozen-clock:facebook": {
+    "buffer_id": "6b12d31ee4daf1cde2d64e5d",
+    "due": "2026-12-10T19:30:00+00:00",
+    "queued": "2026-12-04T14:50:00+00:00"
+  },
+  "2026-12-10-bug-frozen-clock:instagram": {
+    "buffer_id": "6b12d31d27b613328e99b61d",
+    "due": "2026-12-10T18:30:00+00:00",
+    "queued": "2026-12-04T14:50:00+00:00"
   }
 }
