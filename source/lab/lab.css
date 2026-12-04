@@ -191,7 +191,7 @@
 /* ---------- Sir Segfault, the bug (lab-nemesis.js), inside the Bug HP box ---------- */
 .lab-boss.has-nemesis{display:grid;grid-template-columns:auto 1fr;column-gap:.8rem;align-items:center}
 .lab-boss.has-nemesis>*{grid-column:2}
-.lab-boss.has-nemesis>.lab-nemesis-art{grid-column:1;grid-row:1/span 3;align-self:start}
+.lab-boss.has-nemesis>.lab-nemesis-poke{grid-column:1;grid-row:1/span 3;align-self:start}
 .lab-boss.has-nemesis>.lab-nemesis-say{grid-column:1/-1}
 .lab-nemesis-art{width:62px;height:50px;image-rendering:pixelated;image-rendering:crisp-edges;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
 .lab-boss.nemesis-down .lab-nemesis-art{transform:rotate(180deg) translateY(-4px)}
@@ -202,3 +202,13 @@
 .lab-nemesis-say:empty{display:none}
 .lab-boss.defeated .lab-nemesis-say{border-color:rgba(178,221,49,.35);background:rgba(178,221,49,.06)}
 @media (prefers-reduced-motion:reduce){.lab-nemesis-art{transition:none}}
+
+/* Poke Byte or Sir Segfault: pixel buttons with a squash on click */
+.lab-mascot-poke,.lab-nemesis-poke{display:block;padding:0;margin:0;border:0;background:none;cursor:pointer;border-radius:8px;-webkit-tap-highlight-color:transparent}
+.lab-mascot-poke{pointer-events:auto}
+.lab-mascot-poke:focus-visible,.lab-nemesis-poke:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.lab-mascot-poke:hover .lab-mascot-art,.lab-nemesis-poke:hover .lab-nemesis-art{filter:drop-shadow(0 0 8px rgba(178,221,49,.35))}
+.lab-mascot-poke:active .lab-mascot-art{transform:scale(.92,.86)}
+.lab-nemesis-poke.poked{animation:nemesispoke .3s cubic-bezier(.3,1.6,.5,1)}
+@keyframes nemesispoke{0%{transform:scale(1.12,.82)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.lab-nemesis-poke.poked{animation:none}.lab-mascot-poke:active .lab-mascot-art{transform:none}}

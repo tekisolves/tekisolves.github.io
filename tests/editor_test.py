@@ -142,9 +142,14 @@ with sync_playwright() as p:
                 line = pg.evaluate("TekiNemesis.said()")
                 check(line and "{" not in line and line not in said, f"failed run {i + 1}: a fresh line, placeholders filled ({line})")
                 said.add(line); prev = line
+            pokes = [l for r in pg.evaluate("TekiNemesis.rules.filter(r => r.on === 'poke').map(r => r.say)") for l in r]
+            pg.wait_for_timeout(600); pg.locator(".lab-nemesis-poke").click(); pg.wait_for_timeout(150)
+            check(pg.evaluate("TekiNemesis.said()") in pokes, f"poking Sir Segfault gets a comeback ({pg.evaluate('TekiNemesis.said()')})")
             pg.evaluate("c => TekiEditor.set(c)", fix_for(cases, cid)); pg.wait_for_timeout(300)
             pg.evaluate("document.querySelector('#labRun').click()")
             pg.wait_for_function("document.querySelector('#labVerdict').className.includes('ok')", timeout=60000); pg.wait_for_timeout(2900)
+            pg.locator(".lab-nemesis-poke").click(); pg.wait_for_timeout(150)
+            check(pg.evaluate("TekiNemesis.said()") in pokes and pg.evaluate("TekiNemesis.face()") == "dead", f"poking him when he's beaten stays in character ({pg.evaluate('TekiNemesis.said()')})")
             check(pg.evaluate("TekiNemesis.face()") == "dead" and pg.locator(".lab-boss.nemesis-down").count() == 1, "beating the bug flips him onto his back")
             check(pg.evaluate("JSON.parse(localStorage.getItem('tk-nemesis-v1')).defeats") == 1, "he remembers the defeat")
             pg.click("#labReset"); pg.wait_for_timeout(600)
@@ -163,6 +168,12 @@ with sync_playwright() as p:
             pg.evaluate("document.querySelector('#cookieBanner')?.remove()")
             check(pg.locator(".lab-mascot canvas").count() == 1, "Byte is on the page")
             pg.wait_for_timeout(1200); check("Byte" in pg.evaluate("TekiMascot.said()"), "Byte says hello")
+            tips = pg.evaluate("Object.values(TekiMascot.tips).flat()")
+            seen = []
+            for i in range(3):
+                pg.wait_for_timeout(600); pg.locator(".lab-mascot-poke").click() if i < 2 else (pg.focus(".lab-mascot-poke"), pg.keyboard.press("Enter"))
+                pg.wait_for_timeout(150); seen.append(pg.evaluate("TekiMascot.said()"))
+            check(all(t in tips for t in seen) and len(set(seen)) == 3, f"poking Byte gives fresh tips, by tap and by keyboard ({seen[-1]})")
             # earn some XP first (a pass), so a paste has something to cost
             pg.evaluate("c => TekiEditor.set(c)", fix_for(cases, cid)); pg.wait_for_timeout(300)
             pg.evaluate("document.querySelector('#labRun').click()")
