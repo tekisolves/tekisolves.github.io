@@ -12,6 +12,8 @@
   if (!area || !verdict) return;
   var isTS = !!document.querySelector('script[src*="ts-lab.js"]');
   var CM = window.CodeMirror;
+  // Lab events for the game layer and the mascot: window 'teki:lab' with detail.type.
+  function emit(type, detail) { window.dispatchEvent(new CustomEvent('teki:lab', { detail: Object.assign({ type: type }, detail || {}) })); }
 
   /* ---------- a small JS / TS / JSX mode (CodeMirror 5 mode API) ---------- */
   var KW = ('function const let var return if else for while do switch case break continue new async await try catch finally throw ' +
@@ -88,6 +90,7 @@
     // CodeMirror -> textarea: the lab scripts listen for 'input' on the textarea.
     cm.on('changes', function () {
       if (syncing) return;
+      userEdit = true;   // a real edit: the steps move to FIX
       proto.set.call(area, cm.getValue());
       area.dispatchEvent(new Event('input', { bubbles: true }));
     });
@@ -120,6 +123,27 @@
     });
     cm.on('focus', function () { wrap.classList.add('focused'); });
     cm.on('blur', function () { wrap.classList.remove('focused'); });
+    /* The copy-paste rule. Pasting is allowed, no shame, but typing is the point, so a paste costs a little XP.
+       Caught: Ctrl/Cmd+V, Shift+Insert, right-click or Edit menu paste and phone long-press paste (all origin 'paste'),
+       drag and drop (origin 'drop'), and a phone keyboard's clipboard chip or autofill that drops a big block in
+       one go (one '+input' of 24+ characters). Moving your own code (copied or cut from this editor) is free. */
+    var PASTE_XP = 5, PASTE_CAP = 3, ownClip = '', pkey = 'tk-paste-' + location.pathname + (new URLSearchParams(location.search).get('c') || '');
+    var norm = function (t) { return String(t).replace(/\s+/g, ' ').trim(); };
+    ['copy', 'cut'].forEach(function (ev) {
+      cm.getWrapperElement().addEventListener(ev, function () { ownClip = cm.getSelection() || cm.getLine(cm.getCursor().line); }, true);
+    });
+    cm.on('change', function (c, ch) {
+      if (syncing) return;
+      var text = ch.text.join('\n'), how = ch.origin;
+      var bulk = how === '+input' && text.length >= 24;
+      if (how === 'paste' || how === 'drop' || bulk) {
+        if (norm(text).length < 6 || (ownClip && norm(text) === norm(ownClip))) return;   // tiny or your own code: free
+        var n = 0; try { n = +sessionStorage.getItem(pkey) || 0; sessionStorage.setItem(pkey, n + 1); } catch (e) {}
+        var capped = n >= PASTE_CAP, api = window.TekiLabApi, lost = 0;
+        if (!capped && api) lost = api.addXp(-PASTE_XP, '· Paste');   // XP never goes below 0, so this can be less
+        emit('paste', { how: bulk ? 'bulk' : how, penalty: lost || 0, capped: capped, count: n + 1 });
+      } else if (how === '+input' || how === '+delete') emit('type', { n: Math.max(1, text.length) });
+    });
     window.TekiEditor = {   // used by the automated tests and lab-fx.js
       cm: cm,
       get: function () { return cm.getValue(); },
@@ -243,9 +267,8 @@
     st.textContent = m[s][0]; st.className = 'lab-status ' + m[s][1];
   }
   var userEdit = false;
-  if (cm) cm.on('changes', function () { if (!syncing) userEdit = true; });
   area.addEventListener('input', function () { fileName(); if (userEdit && step !== 'fix') setStep('fix'); userEdit = false; });
-  var hint = $('labHint'); if (hint) hint.addEventListener('click', function () { if (step === 'spot') setStep('why'); });
+  var hint = $('labHint'); if (hint) hint.addEventListener('click', function () { emit('hint'); if (step === 'spot') setStep('why'); });
   var reset = $('labReset'); if (reset) reset.addEventListener('click', function () { setTimeout(function () { setStep('spot'); }, 0); });
   new MutationObserver(function () {
     var c = verdict.className;

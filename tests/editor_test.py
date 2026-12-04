@@ -83,6 +83,7 @@ with sync_playwright() as p:
             v = pg.evaluate("TekiEditor.get()")
             check("const x = fn(a, [1, 2]);" in v and "]);)" not in v and "2]]" not in v, "typing brackets: they close themselves and closers step over")
             check(pg.evaluate("window.__long") == 0, f"typing stays smooth (long tasks while typing: {pg.evaluate('window.__long')})")
+            check(pg.inner_text("#labStatus") == "PATCHING", "status tag says PATCHING once you start typing")
             pg.keyboard.press("Enter"); pg.keyboard.type("if (x) {", delay=20); pg.keyboard.press("Enter")
             c = cursor(pg); here = pg.evaluate("TekiEditor.cm.getLine(%d)" % c[0]); below = pg.evaluate("TekiEditor.cm.getLine(%d)" % (c[0] + 1)); above = pg.evaluate("TekiEditor.cm.getLine(%d)" % (c[0] - 1))
             base = len(above) - len(above.lstrip())
@@ -125,6 +126,58 @@ with sync_playwright() as p:
             pg.wait_for_timeout(2600)   # let the first burst finish
             pg.locator("#quizOptions .lab-option").nth(QUIZ[cid]).click(); pg.wait_for_timeout(150)
             check(pg.inner_text("#quizExplain").startswith("Correct") and pg.evaluate("TekiFx.count()") > 0, "a right follow-up answer fires confetti")
+            check(not errs, f"no JavaScript errors {errs}")
+            ctx.close()
+    # ---------- Byte the mascot, and the copy-paste rule ----------
+    for dev, opts in DEVICES:
+        for lab, cid, cases in LABS:
+            print(f"== mascot and copy-paste · {dev} · {lab}")
+            ctx = browser.new_context(**opts, permissions=["clipboard-read", "clipboard-write"]); pg = ctx.new_page(); errs = []
+            pg.on("pageerror", lambda e: errs.append(str(e)))
+            pg.route("**/*", lambda r: r.continue_() if r.request.url.startswith("http://127.0.0.1") else r.abort())
+            pg.goto(BASE + lab + "/?c=" + cid); pg.wait_for_function("window.TekiMascot")
+            pg.evaluate("localStorage.clear(); sessionStorage.clear()"); pg.reload(); pg.wait_for_function("window.TekiMascot")
+            pg.evaluate("document.querySelector('#cookieBanner')?.remove()")
+            check(pg.locator(".lab-mascot canvas").count() == 1, "Byte is on the page")
+            pg.wait_for_timeout(1200); check("Byte" in pg.evaluate("TekiMascot.said()"), "Byte says hello")
+            # earn some XP first (a pass), so a paste has something to cost
+            pg.evaluate("c => TekiEditor.set(c)", fix_for(cases, cid)); pg.wait_for_timeout(300)
+            pg.evaluate("document.querySelector('#labRun').click()")
+            pg.wait_for_function("document.querySelector('#labVerdict').className.includes('ok')", timeout=60000); pg.wait_for_timeout(200)
+            check(pg.evaluate("TekiMascot.mood()") == "happy" and "defeated" in pg.evaluate("TekiMascot.said()"), f"Byte celebrates the pass ({pg.evaluate('TekiMascot.said()')})")
+            xp = lambda: int(pg.inner_text("#labXp").split()[0])
+            start = xp()
+            def paste(text, how):
+                if how == "keys" and dev == "desktop":
+                    pg.evaluate("t => navigator.clipboard.writeText(t)", text)
+                    pg.evaluate("TekiEditor.cm.focus(); TekiEditor.cm.setCursor({line: 0, ch: 0})"); pg.keyboard.press("Control+V")
+                else:   # phone long-press paste, drag and drop, and a keyboard clipboard chip all reach CodeMirror like this
+                    origin = {"keys": "paste", "drop": "drop", "bulk": "+input"}[how]
+                    pg.evaluate("([t, o]) => TekiEditor.cm.replaceRange(t, {line: 0, ch: 0}, {line: 0, ch: 0}, o)", [text, origin])
+                pg.wait_for_timeout(200)
+            paste("const fromTheWeb = copyThis(); // pasted", "keys")
+            check(xp() == start - 5 and pg.evaluate("TekiMascot.mood()") == "oops", f"a paste costs 5 XP and Byte reacts ({start} -> {xp()})")
+            paste("let dropped = 'dragged in from somewhere';", "drop")
+            check(xp() == start - 10, "drag and drop counts as a paste")
+            paste("const chip = 'from the phone keyboard clipboard';", "bulk")
+            check(xp() == start - 15, "a big block from a phone keyboard counts as a paste")
+            paste("const fourth = 'no more XP lost after three';", "keys")
+            check(xp() == start - 15 and "Pasted again" in pg.evaluate("TekiMascot.said()"), "after three pastes, no more XP is lost")
+            if dev == "desktop":   # copying and pasting your own code is free
+                sessionStorage_reset = pg.evaluate("sessionStorage.clear()")
+                before = xp()
+                pg.evaluate("(() => { const cm = TekiEditor.cm; cm.focus(); cm.setSelection({line: 1, ch: 0}, {line: 1, ch: cm.getLine(1).length}); })()")
+                pg.keyboard.press("Control+C"); pg.evaluate("TekiEditor.cm.setCursor({line: 0, ch: 0})"); pg.keyboard.press("Control+V"); pg.wait_for_timeout(200)
+                check(xp() == before, "copying and pasting your own code is free")
+            # real-time feedback while typing
+            pg.click("#labReset"); pg.wait_for_timeout(300)
+            if cid == "triple-tap":
+                pg.evaluate("(() => { const cm = TekiEditor.cm, l = cm.getValue().split('\\n').findIndex(s => s.includes('setCharge(charge + 1)')); cm.focus(); cm.setCursor({line: l, ch: 0}); })()")
+                pg.keyboard.type("    setCharge(prev => prev + 1);\n", delay=20); pg.wait_for_timeout(700)
+                check("senior move" in pg.evaluate("TekiMascot.said()"), "Byte spots the senior move as you type it")
+            pg.evaluate("(() => { const cm = TekiEditor.cm; cm.focus(); cm.setCursor({line: cm.lineCount() - 1, ch: 1}); })()")
+            pg.keyboard.press("Enter"); pg.keyboard.type("// typing it out myself builds the muscle memory for interviews", delay=8); pg.wait_for_timeout(300)
+            check(any(k in pg.evaluate("TekiMascot.said()") for k in ["rhythm", "zone", "fingers"]), f"Byte cheers a typing streak ({pg.evaluate('TekiMascot.said()')})")
             check(not errs, f"no JavaScript errors {errs}")
             ctx.close()
     browser.close()

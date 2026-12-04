@@ -551,6 +551,10 @@
   var ch = CHALLENGES.filter(function (c) { return c.id === wanted; })[0] ||
     CHALLENGES.filter(function (c) { return !state.done[c.id]; })[0] || CHALLENGES[0];
   var idx = CHALLENGES.indexOf(ch);
+  // Shared with lab-hud.js (copy-paste rule) and lab-mascot.js (live feedback). Kept small on purpose.
+  window.TekiLabApi = { id: ch.id,
+    addXp: function (n, why) { var before = state.xp; addXp(n, why); return state.xp - before; },   // the XP actually gained or lost
+    isSenior: function (code) { return typeof ch.senior === 'function' && !!ch.senior(code); } };
 
   /* ---------- DOM ---------- */
   var $ = function (id) { return document.getElementById(id); };

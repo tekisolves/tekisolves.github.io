@@ -176,3 +176,14 @@
 .labs-how b{font:500 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
 .labs-how span{font-size:.92rem;color:var(--muted)}
 @media(prefers-reduced-motion:reduce){.lab-card{transition:none}.lab-card:hover{transform:none}}
+
+/* ---------- Byte, the lab mascot (lab-mascot.js) ---------- */
+.lab-panel.has-mascot{position:relative}
+.lab-mascot{position:absolute;right:.9rem;top:-40px;z-index:2;display:flex;align-items:flex-end;gap:.5rem;pointer-events:none}
+.lab-mascot-art{width:93px;height:80px;image-rendering:pixelated;image-rendering:crisp-edges;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.lab-mascot.pop .lab-mascot-art{animation:mascotpop .32s cubic-bezier(.2,1.5,.4,1)}
+@keyframes mascotpop{from{transform:scale(.88)}to{transform:scale(1)}}
+.lab-mascot-say{position:relative;max-width:min(15rem,52vw);margin:0 0 2.4rem;padding:.55rem .7rem;border-radius:10px 10px 2px 10px;background:#0b0e0c;border:1px solid rgba(178,221,49,.45);
+  color:var(--fg);font:500 .78rem/1.4 var(--sans);box-shadow:0 10px 24px -10px rgba(0,0,0,.6);opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s var(--ease)}
+.lab-mascot.talking .lab-mascot-say{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.lab-mascot.pop .lab-mascot-art{animation:none}.lab-mascot-say{transition:none}}
