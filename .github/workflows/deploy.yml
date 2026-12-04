@@ -37,12 +37,14 @@ jobs:
         run: python3 build.py
       - name: SEO guard (blocks the deploy if a critical rule fails)
         run: python3 .github/seo-bot/seo_bot.py check --dist source/dist
-      - name: Install Playwright + Chrome (for the React Lab tests)
+      - name: Install Playwright + Chrome (for the React and TypeScript Lab tests)
         run: |
           pip install "playwright==1.63.0"
           python3 -m playwright install --with-deps chromium
       - name: React Lab tests (blocks the deploy if the lab is broken)
         run: python3 tests/lab_test.py
+      - name: TypeScript Lab tests (blocks the deploy if the lab is broken)
+        run: python3 tests/ts_lab_test.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

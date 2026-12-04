@@ -1,8 +1,8 @@
-name: React Lab tests
+name: Lab tests
 
-# Runs the React Lab tests in a real headless Chrome on every pull request.
+# Runs the React Lab and TypeScript Lab tests in a real headless Chrome on every pull request.
 # A red X on the PR means something in the lab broke. GitHub emails you when a run fails.
-# Run it by hand any time: Actions > React Lab tests > Run workflow.
+# Run it by hand any time: Actions > Lab tests > Run workflow.
 
 on:
   pull_request:
@@ -30,3 +30,5 @@ jobs:
         run: python3 build.py
       - name: Run the React Lab tests
         run: python3 tests/lab_test.py
+      - name: Run the TypeScript Lab tests
+        run: python3 tests/ts_lab_test.py

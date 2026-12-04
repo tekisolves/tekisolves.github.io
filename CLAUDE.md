@@ -33,3 +33,10 @@ Owner: Khaya (Teki Solves). Keep answers short. Correct grammar, no em-dashes, h
 - Every post names Khaya as author and has an honest "How this post was made" note.
 - Only claim what has actually been done or tested, and say who did it.
 - Keep every link relevant to the post's topic. No forced plugs (Khaya, 30 Nov 2026): link a product only when it fits, e.g. Retro Arsenal in game dev posts, and say plainly that he made it.
+
+## TypeScript Lab (typescript-interview-lab/)
+- Ten "fix the bug" TypeScript challenges in `source/lab/ts-challenges.js`. The page is `ts_lab()` in build.py; the UI is `source/lab/ts-lab.js` and `ts-lab.css` (on top of the React Lab's `lab.css`).
+- The real TypeScript compiler runs in a web worker (`ts-worker.js` + `ts-engine.js`), so typing stays smooth on phones and an infinite loop can be stopped. It uses TypeScript 6 (`ts-compiler.js`, `ts-lib.js`): TypeScript 7 is native code with no browser build, and type-checks the same way.
+- Rebuild the compiler files with `node lab-src/ts-build.mjs` (needs esbuild and typescript@6 on NODE_PATH). Don't hand-edit them.
+- To add a challenge: add it to ts-challenges.js, then add passing and failing fixes to `tests/ts_lab_cases.py`. `tests/ts_lab_test.py` runs in CI and blocks the deploy, like the React Lab tests.
+- The paid guide's source (content, builder, code tests) is private. Keep it out of this repo.

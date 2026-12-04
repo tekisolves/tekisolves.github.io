@@ -152,7 +152,7 @@ def shell(path, title, desc, body, current="", robots="index, follow", og_image=
     <div><a class="brand" href="index.html" aria-label="Teki Solves home"><span class="brand-mark"><img src="assets/logo-diamond.png" alt="Teki Solves logo" width="26" height="26"></span><span class="brand-text">TEKI / SOLVES</span></a>
     <p class="mono gold-metal" style="margin-top:1rem;font-size:.72rem;letter-spacing:.14em">KEEP IT SIMPLE, PROBLEM SOLVED.</p></div>
     {social_links()}
-    <div class="footer-links"><a href="products.html">Products</a><a href="react-interview-lab/">React Lab</a><a href="blog/">Blog</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy-policy.html">Privacy Policy</a><a href="cookie-policy.html">Cookie Policy</a><a href="{ITCH_PROFILE}" target="_blank" rel="noopener">Teki Solves on itch.io</a><button class="footer-link cookie-settings-trigger" type="button">Cookie Settings</button></div>
+    <div class="footer-links"><a href="products.html">Products</a><a href="react-interview-lab/">React Lab</a><a href="typescript-interview-lab/">TypeScript Lab</a><a href="blog/">Blog</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy-policy.html">Privacy Policy</a><a href="cookie-policy.html">Cookie Policy</a><a href="{ITCH_PROFILE}" target="_blank" rel="noopener">Teki Solves on itch.io</a><button class="footer-link cookie-settings-trigger" type="button">Cookie Settings</button></div>
     <div class="footer-meta"><a href="mailto:{EMAIL}" style="text-decoration:none">{EMAIL}</a><span>© 2026 Teki Solves</span></div>
   </div>
 </footer>
@@ -385,7 +385,7 @@ def home():
 def products_page():
     cards = "".join(product_card(x) for x in live_products())
     return shell("products.html", "Game assets and digital products | Teki Solves",
-        "Game assets and digital products to help you build and learn: Retro Arsenal sci-fi weapon sprites and React interview prep with a free lab.", f'''
+        "Game assets and digital products to help you build and learn: Retro Arsenal weapon sprites, plus React and TypeScript interview prep with free labs.", f'''
 <section class="page-hero">
   <div class="wrap">
     <span class="eyebrow">The Teki Solves catalogue</span>
@@ -408,6 +408,16 @@ def products_page():
     <div style="display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.4rem">
       <a class="btn btn-primary" href="react-interview-lab/">Play the free React Lab</a>
       <a class="btn btn-outline" href="https://tekisolve.gumroad.com/l/react-interview-questions" target="_blank" rel="noopener">Get the guide (€32)</a>
+    </div></div>
+  </div>
+</section>
+<section class="band" aria-labelledby="cat-ts">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="eyebrow">Category</span><h2 id="cat-ts">TypeScript interview prep</h2>
+    <p class="lede">Ten real TypeScript interview bugs you fix in your browser with the real compiler, free, plus the full guide that breaks down 30 questions the way interviewers judge them.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.4rem">
+      <a class="btn btn-primary" href="typescript-interview-lab/">Play the free TypeScript Lab</a>
+      <a class="btn btn-outline" href="https://tekisolve.gumroad.com/l/typescript-interview-questions" target="_blank" rel="noopener">Get the guide (€29)</a>
     </div></div>
   </div>
 </section>
@@ -866,6 +876,84 @@ def react_lab():
         "Free React interview practice. Fix real React bugs in your browser, watch the result live and pass the checks. No sign-up, works on your phone.",
         body, current="react-interview-lab/", head_extra=head)
 
+# ---------- TypeScript Lab: free interactive TypeScript interview challenges ----------
+def ts_lab():
+    path = "typescript-interview-lab/index.html"
+    # One version for the worker and the files it loads, so a change to any of them busts the cache.
+    ts_v = hashlib.sha1(b"".join(open(os.path.join(HERE, "lab", f), "rb").read()
+                                 for f in ("ts-worker.js", "ts-compiler.js", "ts-lib.js", "ts-engine.js"))).hexdigest()[:8]
+    body = f"""<section class="band lab-hero"><div class="wrap">
+  <span class="eyebrow">Free TypeScript interview practice</span>
+  <h1 style="margin-top:1rem">TypeScript interview practice: fix the bug.</h1>
+  <p class="lede">Real TypeScript questions interviewers ask, turned into small challenges. Edit the code, watch the real compiler react as you type, and pass the checks. Free, no sign-up, works on your phone.</p>
+  <div class="lab-hud" id="labHud" aria-live="polite">
+    <div><small>RANK</small><div class="rank" id="labRank">Intern</div></div>
+    <div class="xpwrap"><small id="labXp">0 XP</small><div class="xpbar"><i id="labXpBar"></i></div><small id="labNext"></small></div>
+    <small id="labCleared"></small>
+  </div>
+  <nav class="lab-map" id="labMap" aria-label="Challenges"></nav>
+</div></section>
+<section class="band" style="padding-top:1.5rem"><div class="wrap">
+  <div class="lab-grid">
+      <div class="lab-panel lab-mission" style="grid-area:mission">
+        <span class="num" id="labNum">BUG HUNT 01</span>
+        <h2 id="labTitle">Loading</h2>
+        <span class="topic" id="labTopic"></span>
+        <p id="labBrief"></p>
+      </div>
+      <div class="lab-panel ts-sees" style="grid-area:result">
+        <h2>What TypeScript sees</h2>
+        <p class="ts-status mono" id="tsStatus" aria-live="polite">Loading the TypeScript checker...</p>
+        <ul class="ts-list" id="tsErrors"></ul>
+        <div id="tsTypesWrap" hidden><h3 class="ts-sub">Inferred types</h3><ul class="ts-list ts-types" id="tsTypes"></ul></div>
+        <div id="tsOutputWrap" hidden><h3 class="ts-sub">Output</h3><pre class="ts-output" id="tsOutput"></pre></div>
+      </div>
+      <div class="lab-panel" style="grid-area:code">
+        <h2><label for="labCode">Your code</label></h2>
+        <textarea class="lab-editor" id="labCode" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="labBrief"></textarea>
+        <div class="lab-keys" aria-label="Code keys">
+          <button type="button" data-key="&lt;">&lt;</button><button type="button" data-key="&gt;">&gt;</button>
+          <button type="button" data-key="{{">{{</button><button type="button" data-key="}}">}}</button>
+          <button type="button" data-key=": ">:</button><button type="button" data-key=" | ">|</button>
+          <button type="button" data-key=" => "> =&gt; </button><button type="button" data-key="?">?</button>
+          <button type="button" data-key="  ">tab</button>
+        </div>
+        <div class="lab-actions">
+          <button class="btn btn-primary" id="labRun" type="button">Run checks</button>
+          <button class="btn btn-outline btn-sm" id="labHint" type="button">Hint</button>
+          <button class="btn btn-outline btn-sm" id="labReset" type="button">Reset code</button>
+        </div>
+        <div class="lab-hints" id="labHintText"></div>
+      </div>
+      <div class="lab-panel" style="grid-area:checks">
+        <h2>Checks</h2>
+        <ul class="lab-checks" id="labChecks"><li>Press Run checks when you're ready.</li></ul>
+        <p class="lab-verdict" id="labVerdict" aria-live="polite"></p>
+      </div>
+  </div>
+  <div class="lab-panel lab-win" id="labWin" hidden>
+    <span class="lab-badge" id="winBadge">JUNIOR FIX</span>
+    <h2 id="winTitle" style="font-size:1.4rem;margin-top:.7rem">Bug squashed.</h2>
+    <p id="winNote"></p>
+    <h2 id="quizQ" style="margin-top:1.2rem"></h2>
+    <div id="quizOptions"></div>
+    <p id="quizExplain" hidden></p>
+    <div class="lab-cta">
+      <p>The guide breaks this question down in full, with what the interviewer is checking, the common wrong answer and the follow-ups, plus 20 more questions.</p>
+      <div class="lab-actions"><a class="btn btn-primary" id="labNextLink" href="#" hidden>Next challenge</a>
+      <a class="btn btn-outline" id="labGuide" href="#" target="_blank" rel="noopener">Get the TypeScript interview guide</a></div>
+    </div>
+  </div>
+  <p class="ts-note">The lab runs the real TypeScript compiler in your browser. It uses TypeScript 6, the last version that can run in a browser: TypeScript 7 is native code, and type-checks the same way. Prefer React? Try the <a href="react-interview-lab/">free React Lab</a>.</p>
+  <noscript><p>This practice lab needs JavaScript to run the TypeScript compiler.</p></noscript>
+</div></section>
+<script src="lab/ts-challenges.js?v={asset_ver('lab/ts-challenges.js')}" defer></script>
+<script src="lab/ts-lab.js?v={asset_ver('lab/ts-lab.js')}" data-v="{ts_v}" defer></script>"""
+    head = f'<link rel="stylesheet" href="lab/lab.css?v={asset_ver("lab/lab.css")}"><link rel="stylesheet" href="lab/ts-lab.css?v={asset_ver("lab/ts-lab.css")}">'
+    return path, shell(path, "TypeScript Interview Practice: Fix the Bug | Teki Solves",
+        "Free TypeScript interview practice. Fix real type bugs in your browser, watch the real compiler react live and pass the checks. No sign-up.",
+        body, current="typescript-interview-lab/", head_extra=head, og_image="assets/ts-lab/og.png")
+
 # ---------- write ----------
 if os.path.exists(OUT):
     shutil.rmtree(OUT)
@@ -893,6 +981,8 @@ for p in posts:
 path, content = blog_index(posts)
 pages[path] = content
 path, content = react_lab()
+pages[path] = content
+path, content = ts_lab()
 pages[path] = content
 for name, content in pages.items():
     os.makedirs(os.path.dirname(os.path.join(OUT, name)), exist_ok=True)

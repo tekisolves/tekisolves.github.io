@@ -72,3 +72,4 @@
 .lab-arena button{min-height:44px;padding:.6rem 1.1rem;border-radius:6px;border:0;background:var(--lime);color:#101311;font:700 .9rem var(--sans);cursor:pointer}
 .lab-arena button[aria-pressed="false"]{background:none;border:1px solid var(--line);color:var(--fg)}
 .lab-arena button:active{transform:translateY(1px)}
+.lab-hero h1{margin-bottom:clamp(.9rem,2vw,1.4rem)}
