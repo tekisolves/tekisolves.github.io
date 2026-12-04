@@ -2,6 +2,12 @@
 
 Newest first. Updated automatically after every deploy.
 
+## 2026-12-04 17:23 UTC: Site: Labs menu, Labs hub and breadcrumbs (PR #42)
+
+- (no details in the commit message)
+- Areas changed: Automation (build, deploy, checks), Design and layout, Documentation, Page templates and SEO tags
+- SEO check after deploy: 17 pages checked, 0 critical problems, 1 minor warnings
+
 ## 2026-12-04 17:06 UTC: Labs: CodeMirror editor, confetti, Bug HP (both labs) (PR #41)
 
 - (no details in the commit message)
