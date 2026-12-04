@@ -2,6 +2,12 @@
 
 Newest first. Updated automatically after every deploy.
 
+## 2026-12-04 14:49 UTC: Social: fix-the-bug campaign, week 1 (React Lab) (PR #37)
+
+- (no details in the commit message)
+- Areas changed: Documentation, Images
+- SEO check after deploy: 16 pages checked, 0 critical problems, 1 minor warnings
+
 ## 2026-12-04 14:16 UTC: Free TypeScript Lab: 10 fix-the-bug challenges (PR #36)
 
 - (no details in the commit message)
