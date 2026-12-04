@@ -97,15 +97,16 @@
   new MutationObserver(function () {
     var c = verdict.className, r = results();
     if (/\b(ok|no)\b/.test(c) && r.total) hp(r.pass, r.total);
-    if (/\bno\b/.test(c)) emit('fail');
+    var failed = checks.querySelector('li.fail'), info = { pass: r.pass, total: r.total, failed: failed ? failed.textContent.trim() : '' };
+    if (/\bno\b/.test(c)) emit('fail', info);
     if (/\bok\b/.test(c) && !won) {
-      won = true; emit('pass');
+      won = true; emit('pass', info);
       cannons();
     }
     if (/\bno\b/.test(c)) won = false;
   }).observe(verdict, { attributes: true, attributeFilter: ['class'] });
   // Reset puts the bug back to full health.
-  var reset = $('labReset'); if (reset) reset.addEventListener('click', function () { won = false; lastHp = 1; hp(0, Math.max(1, segBox.children.length || 3)); $('labBossNote').textContent = 'Every check you pass lands a hit.'; $('labBossPct').textContent = '100%'; });
+  var reset = $('labReset'); if (reset) reset.addEventListener('click', function () { emit('reset'); won = false; lastHp = 1; hp(0, Math.max(1, segBox.children.length || 3)); $('labBossNote').textContent = 'Every check you pass lands a hit.'; $('labBossPct').textContent = '100%'; });
 
   /* ---------- win card: senior badge and the follow-up ---------- */
   var win = $('labWin'), badge = $('winBadge');

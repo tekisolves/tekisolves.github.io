@@ -126,6 +126,29 @@ with sync_playwright() as p:
             pg.wait_for_timeout(2600)   # let the first burst finish
             pg.locator("#quizOptions .lab-option").nth(QUIZ[cid]).click(); pg.wait_for_timeout(150)
             check(pg.inner_text("#quizExplain").startswith("Correct") and pg.evaluate("TekiFx.count()") > 0, "a right follow-up answer fires confetti")
+            # ---------- Sir Segfault, the bug ----------
+            pg.evaluate("localStorage.removeItem('tk-nemesis-v1')"); pg.reload(); pg.wait_for_function("window.TekiNemesis")
+            pg.evaluate("document.querySelector('#cookieBanner')?.remove()")
+            check(pg.locator(".lab-boss .lab-nemesis-art").count() == 1, "Sir Segfault is in the Bug HP box")
+            pg.wait_for_function("TekiNemesis.said().length > 0 && document.querySelector('#labNemesisSay').textContent === TekiNemesis.said()", timeout=8000)
+            check(len(pg.inner_text("#labNemesisSay")) > 10, f"he introduces himself ({pg.evaluate('TekiNemesis.said()')})")
+            pg.click("#labReset"); pg.wait_for_timeout(300)   # back to the buggy starter code
+            said = set()
+            prev = pg.evaluate("TekiNemesis.said()")
+            for i in range(3):   # failing runs: he reacts every time, in context, and never says the same thing twice in a row
+                pg.evaluate("document.querySelector('#labRun').click()")
+                pg.wait_for_function("document.querySelector('#labVerdict').className.includes('no')", timeout=60000)
+                pg.wait_for_function("p => TekiNemesis.said() !== p && document.querySelector('#labNemesisSay').textContent === TekiNemesis.said()", arg=prev, timeout=8000)
+                line = pg.evaluate("TekiNemesis.said()")
+                check(line and "{" not in line and line not in said, f"failed run {i + 1}: a fresh line, placeholders filled ({line})")
+                said.add(line); prev = line
+            pg.evaluate("c => TekiEditor.set(c)", fix_for(cases, cid)); pg.wait_for_timeout(300)
+            pg.evaluate("document.querySelector('#labRun').click()")
+            pg.wait_for_function("document.querySelector('#labVerdict').className.includes('ok')", timeout=60000); pg.wait_for_timeout(2900)
+            check(pg.evaluate("TekiNemesis.face()") == "dead" and pg.locator(".lab-boss.nemesis-down").count() == 1, "beating the bug flips him onto his back")
+            check(pg.evaluate("JSON.parse(localStorage.getItem('tk-nemesis-v1')).defeats") == 1, "he remembers the defeat")
+            pg.click("#labReset"); pg.wait_for_timeout(600)
+            check("come back" in pg.evaluate("TekiNemesis.said()") and pg.evaluate("TekiNemesis.face()") != "dead", "Reset brings him back, in character")
             check(not errs, f"no JavaScript errors {errs}")
             ctx.close()
     # ---------- Byte the mascot, and the copy-paste rule ----------
