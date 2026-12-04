@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Teki Solves SEO bot. Standard library only: no AI, no paid APIs, no third-party scoring.
 
+Rule: never repeat content in any form. fresh.py remembers every story, topic, tip, idea and warning
+the bot has emailed and drops anything already sent or close enough to read the same. The site check
+also fails the deploy if two pages share a title or description, or two real pages read 60%+ alike.
+
   check     --dist DIR              rule checks on the built site; exit 1 if a critical rule fails (blocks the deploy)
   indexnow  --dist DIR --site URL   tell Bing/Yandex/Seznam (IndexNow) which pages exist after a deploy
   run       --site URL [--digest]   read the news feeds, check the live site, email you if anything matters
@@ -8,11 +12,14 @@
 Email goes from and to TEKI_EMAIL using GMAIL_APP_PASSWORD (both repo secrets).
 Rules live in this file in plain Python, so you can read and change every one of them.
 """
-import argparse, posixpath, datetime as dt, email.utils, hashlib, html, json, os, re, smtplib, sys
+import argparse, glob, posixpath, datetime as dt, email.utils, hashlib, html, json, os, re, smtplib, sys
 import urllib.request, urllib.error, urllib.parse
 import xml.etree.ElementTree as ET
 from email.message import EmailMessage
 from html.parser import HTMLParser
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import fresh  # never-repeat memory, duplicate-content check, and the no-AI ideas engine
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATE_FILE = os.path.join(HERE, "state.json")
@@ -112,12 +119,24 @@ def cmd_check(args):
         for f in fs: files.add(os.path.relpath(os.path.join(root, f), args.dist).replace(os.sep, "/"))
     pages = sorted(f for f in files if f.endswith(".html"))
     total_crit = 0
+    texts = {}   # indexable pages: title, description, visible text (for the duplicate-content rule)
     for name in pages:
         if "/demo/" in name: continue   # small standalone demos (noindex), not site pages
-        crit, warn = check_page(name, open(os.path.join(args.dist, name), encoding="utf-8").read(), files)
+        raw = open(os.path.join(args.dist, name), encoding="utf-8").read()
+        if 'content="noindex' not in raw and name != "404.html":
+            pp = Page(); pp.feed(raw)
+            m = re.search(r"<main.*?</main>", raw, re.S)        # the page's own content, not shared chrome
+            body = re.sub(r"<(script|style|nav|header|footer)[^>]*>.*?</\1>", " ", m.group(0) if m else raw, flags=re.S | re.I)
+            texts[name] = (pp.title, pp.meta.get("description", ""), html.unescape(re.sub(r"<[^>]+>", " ", body)))
+        crit, warn = check_page(name, raw, files)
         for c in crit: print(f"CRITICAL  {name}: {c}")
         for w in warn: print(f"warning   {name}: {w}")
         total_crit += len(crit)
+    # Never repeat content: no shared titles or descriptions, no pages that read alike.
+    dcrit, dwarn = fresh.duplicate_pages(texts)
+    for c in dcrit: print(f"CRITICAL  duplicate content: {c}")
+    for w in dwarn: print(f"warning   similar content: {w}")
+    total_crit += len(dcrit)
     sm = os.path.join(args.dist, "sitemap.xml")
     if os.path.exists(sm):
         listed = {(x + "index.html") if (x == "" or x.endswith("/")) else x
@@ -272,9 +291,16 @@ def cmd_run(args):
     is_monday = NOW.weekday() == 0
     send_digest = args.digest or first_run or (is_monday and state.get("last_digest") != NOW.date().isoformat())
 
+    # Never repeat: anything already emailed (or close enough to read the same) is dropped.
+    mem = fresh.Memory(state)
+    new_urgent = fresh.fresh(mem, "story", fresh.stories(new_urgent), key=lambda i: i["title"], url=lambda i: i["link"])
+    changed_docs = fresh.fresh(mem, "doc", changed_docs)
+
     # urgent email: only for new official ranking news or a broken live site, and only once per problem
     problem_key = hashlib.sha1("|".join(sorted(site_crit)).encode()).hexdigest()[:12] if site_crit else ""
     site_alert = bool(site_crit) and problem_key != state.get("last_site_problem")
+    if site_alert:
+        fresh.fresh(mem, "crit", site_crit)   # reported now, so the digest lists them as known, not new
     if (new_urgent or changed_docs or site_alert) and not first_run:
         lines = []
         if site_alert:
@@ -288,26 +314,56 @@ def cmd_run(args):
     state["last_site_problem"] = problem_key
 
     if send_digest:
-        topics = agreed_topics(items)
         week = [i for i in items if i["date"] and i["date"] >= NOW - dt.timedelta(days=7)]
+        # one line per story (outlets covering the same thing are merged), never one already sent
+        official = fresh.fresh(mem, "story", fresh.stories([i for i in week if i["tier"] == 1]),
+                               key=lambda i: i["title"], url=lambda i: i["link"])[:10]
+        topics = fresh.fresh(mem, "topic", fresh.topic_clusters(agreed_topics(items)), key=lambda c: c["key"])
+        warns = fresh.fresh(mem, "warn", site_warn)
+        docs = fresh.fresh(mem, "doc", doc_news)
+        doc_news = []
+        # creative part: turn this week's news into something to do and something to make
+        talk = " ".join([c["key"] for c in topics] + [i["title"] for i in week])
+        todo = fresh.advice(mem, talk)
+        made = [re.sub(r"^(title|seo_title):\s*", "", l).strip() for f in glob.glob(os.path.join(HERE, "..", "..", "source", "blog", "*.md"))
+                for l in open(f).read().splitlines() if l.startswith(("title:", "seo_title:"))]
+        made += [os.path.basename(f)[11:-4].replace("-", " ") for f in glob.glob(os.path.join(HERE, "..", "..", "content", "social", "*.yml"))]
+        found = fresh.concepts(talk)
+        evergreen = [c for c in fresh.CONCEPTS if c not in found]
+        make = fresh.ideas(mem, found + evergreen, made)
+        # known site problems: list each once; afterwards just count them (details on the dashboard)
+        new_crit = fresh.fresh(mem, "crit", site_crit)
+        old_crit = len(site_crit) - len(new_crit)
+
         lines = ["TEKI SOLVES WEEKLY SEO DIGEST", ""]
         if first_run: lines += ["The SEO bot is live. From now on you only hear from it on Mondays, or when something urgent happens.", ""]
+        hello = fresh.opener(mem)
+        if hello: lines += [hello, ""]
         lines += ["YOUR SITE",
-                  "- All rule checks pass." if not site_crit else f"- {len(site_crit)} critical problem(s):",
-                  *[f"  - {x}" for x in site_crit], *[f"  - (minor) {x}" for x in site_warn[:6]],
-                  "- Every deploy refreshes the sitemap, blocks pages that break a critical rule, and pings IndexNow.", ""]
-        lines += ["WHAT 2+ SOURCES AGREE ON THIS WEEK"]
-        lines += [f'- "{k}" ({len(v)} sources): ' + "; ".join(f'{x["title"]} ({s})' for s, x in list(v.items())[:2]) for k, v in topics] or ["- Nothing that more than one source covered."]
-        lines += ["", "OFFICIAL (tier 1), LAST 7 DAYS"]
-        lines += [f'- {i["title"]} ({i["source"]})\n  {i["link"]}' for i in week if i["tier"] == 1][:10] or ["- No new official posts."]
-        if doc_news:
-            lines += ["", "GOOGLE SEARCH DOCUMENTATION CHANGES", *[f"- {d}" for d in doc_news[:10]]]
-            doc_news = []
-        lines += ["", f"Read {len(items)} items from {len(cfg['feeds']) - len(broken)} feeds; {len(week)} were from this week."]
-        if broken: lines += ["", "FEEDS THAT FAILED (swap the URL in .github/seo-bot/feeds.json)", *[f"- {b}" for b in broken]]
+                  *(["- All rule checks pass."] if not site_crit else [f"- {len(new_crit)} new critical problem(s):"] if new_crit else []),
+                  *[f"  - {x}" for x in new_crit],
+                  *([f"- {old_crit} known problem(s) still open (already reported; see the admin dashboard)."] if old_crit else []),
+                  *[f"  - (new, minor) {x}" for x in warns[:6]], ""]
+        if topics:
+            lines += ["WHAT 2+ SOURCES AGREE ON (new this week)"]
+            lines += [f'- {sorted(c["titles"], key=len)[0]} ({len(c["sources"])} sources)' for c in topics[:5]]
+            lines += [""]
+        lines += ["READ: OFFICIAL NEWS YOU HAVEN'T SEEN"]
+        lines += [f'- {i["title"]} ({i["source"]}' + (f' +{len(i["also"])} more' if i["also"] else "") + f')\n  {i["link"]}' for i in official] \
+                 or ["- Nothing new from official sources."]
+        if docs:
+            lines += ["", "GOOGLE SEARCH DOCUMENTATION CHANGES", *[f"- {d}" for d in docs[:10]]]
+        if todo:
+            lines += ["", "DO: ONE SMALL WIN FOR TEKI SOLVES", *[f"- {t}" for t in todo]]
+        if make:
+            lines += ["", "MAKE: CONTENT IDEAS FROM THIS WEEK'S NEWS (never suggested before)", *[f"- {m}" for m in make]]
+        lines += ["", f"Read {len(items)} items from {len(cfg['feeds']) - len(broken)} feeds. Everything above is new to you: the bot remembers all it has sent."]
+        broken_new = fresh.fresh(mem, "broken", broken)
+        if broken_new: lines += ["", "FEEDS THAT FAILED (swap the URL in .github/seo-bot/feeds.json)", *[f"- {b}" for b in broken_new]]
         send("📬 Teki SEO weekly digest", "\n".join(lines))
         state["last_digest"] = NOW.date().isoformat()
 
+    mem.save()
     state["seen"] = sorted(seen)[-3000:]
     state.pop("pages", None)   # old whole-page hashes (replaced by doc_headings)
     state["doc_headings"] = known
