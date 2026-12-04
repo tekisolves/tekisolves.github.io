@@ -11,6 +11,7 @@
   if (!verdict || !checks) return;
   var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var COLORS = ['#B2DD31', '#E4F58A', '#F2B63D', '#F4F3ED', '#7FD8C9'];
+  function emit(type, detail) { window.dispatchEvent(new CustomEvent('teki:lab', { detail: Object.assign({ type: type }, detail || {}) })); }
 
   /* ---------- confetti ---------- */
   var canvas = null, ctx = null, parts = [], raf = 0, dpr = 1;
@@ -96,8 +97,9 @@
   new MutationObserver(function () {
     var c = verdict.className, r = results();
     if (/\b(ok|no)\b/.test(c) && r.total) hp(r.pass, r.total);
+    if (/\bno\b/.test(c)) emit('fail');
     if (/\bok\b/.test(c) && !won) {
-      won = true;
+      won = true; emit('pass');
       cannons();
     }
     if (/\bno\b/.test(c)) won = false;
@@ -122,7 +124,7 @@
   if (rank) new MutationObserver(function () {
     var now = rank.textContent;
     if (now && lastRank && now !== lastRank && now !== 'Intern') {
-      shower(140);
+      shower(140); emit('rank', { rank: now });
       var b = document.createElement('div'); b.className = 'lab-rankup'; b.setAttribute('role', 'status');
       b.innerHTML = '<small>RANK UP</small><b></b>'; b.lastChild.textContent = now;
       document.body.appendChild(b); setTimeout(function () { b.classList.add('out'); }, 2200); setTimeout(function () { b.remove(); }, 2800);

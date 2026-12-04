@@ -51,6 +51,8 @@ Owner: Khaya (Teki Solves). Keep answers short. Correct grammar, no em-dashes, h
 - Also in lab-hud.js: the file header with a live status tag, and the SPOT, WHY, FIX, PASS steps.
 - `source/lab/lab-fx.js` is the game layer: brand confetti (one canvas, stops when idle, reduced motion respected) on a pass, a senior badge, a right follow-up and a rank up; Bug HP (a boss bar, each passing check is a hit); TypeScript output as a game log.
 - `tests/editor_test.py` uses the labs like a person (taps, typing, shortcuts, desktop and phone) and checks the game layer. It blocks the deploy.
+- `source/lab/lab-mascot.js` is Byte, the lab mascot: a pixel elephant (canvas, drawn from a pixel map in the file) on the "Your code" panel. Byte reacts to `teki:lab` events (type, paste, hint, fail, pass, rank) and spots the senior move and a clean compile live. `window.TekiLabApi` (in lab.js and ts-lab.js) gives it `addXp` and `isSenior`.
+- Copy-paste rule (lab-hud.js): pasting is allowed, no shame, but costs 5 XP, at most 3 times per challenge. Caught: keyboard, menu and long-press paste, drag and drop, and big one-go inserts from phone keyboards. Moving your own code is free.
 - Scrollbars are styled site-wide in `style.css` (thin, lime thumb). Don't add default-looking scroll areas.
 
 ## Campaigns
