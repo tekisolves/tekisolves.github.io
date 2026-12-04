@@ -11,7 +11,7 @@ posts:
     text: |
       The interval runs every second, but the counter reaches 1 and stops.
 
-      The effect runs once, so its callback closed over seconds = 0 for good. It keeps setting 0 + 1. The fix: setSeconds(s => s + 1), and keep the cleanup so the timer stops when the component goes.
+      The effect runs once, so its callback closed over seconds = 0 for good. It keeps setting 0 + 1. The fix: pass setSeconds a function that adds 1 to the latest value, and keep the cleanup so the timer stops when the component goes.
 
       Challenge 02 of 10 in the free React Lab:
       {link}

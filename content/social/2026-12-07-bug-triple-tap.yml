@@ -11,7 +11,7 @@ posts:
     text: |
       Each tap should add 3 to the shield. It only adds 1.
 
-      All three setCharge(charge + 1) calls read the same charge from that render, so they all set it to 1. The fix interviewers listen for is the updater form: setCharge(prev => prev + 1).
+      All three setCharge(charge + 1) calls read the same charge from that render, so they all set it to 1. The fix interviewers listen for is the updater form: pass setCharge a function, so each call gets the latest value and adds 1 to it.
 
       This is challenge 01 of 10 in the free React Lab. Edit real code, watch it run, pass the checks. No sign-up:
       {link}

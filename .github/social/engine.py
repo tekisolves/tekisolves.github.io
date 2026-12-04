@@ -242,6 +242,8 @@ def check_brief(b, ids, fb_links):
             fb_links[month] = fb_links.get(month, 0) + 1
             if fb_links[month] > lim["links_per_month"]:
                 err.append(f"facebook: over {lim['links_per_month']} link posts in {month} (Page link limit)")
+        if plat == "youtube":
+            need(not re.search(r"[<>]", (p.get("text") or "") + (p.get("title") or "")), "youtube: no < or > characters (YouTube rejects them, so write code like => in words)")
         need(SITE not in (p.get("text") or ""), f"{plat}: write {{link}} instead of a raw site URL so clicks are tracked")
         need("{link}" not in (p.get("text") or "") or b.get("link"), f"{plat}: uses {{link}} but the brief has no link")
         if when(b, plat) < dt.datetime.now(TZ) and f"{b['id']}:{plat}" not in ledger():
