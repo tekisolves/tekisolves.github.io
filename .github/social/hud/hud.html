@@ -28,7 +28,7 @@ body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:var(-
 /* code */
 .code{position:absolute;left:60px;right:60px;top:540px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:30px 0 30px 0;overflow:hidden}
 .code .bar{position:absolute;left:0;right:0;top:0;height:0}
-.ln{position:relative;display:flex;height:60px;align-items:center;font:400 33px 'DM Mono';white-space:pre}
+.ln{position:relative;display:flex;height:var(--lh,60px);align-items:center;font:400 var(--fs,33px) 'DM Mono';white-space:pre}
 .ln .g{flex-shrink:0;width:74px;text-align:right;padding-right:22px;color:#4C554E;font-size:24px}
 .ln .m{flex-shrink:0;width:34px;color:transparent;font-size:28px}
 .ln.minus{background:rgba(255,122,102,.13)}.ln.minus .m{color:var(--red)}.ln.minus .t{opacity:.55;text-decoration:line-through;text-decoration-color:rgba(255,122,102,.7)}
@@ -76,11 +76,11 @@ body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:var(-
 <div class="prev" id="prev"><small id="plabel"></small><div class="val" id="pval"></div><div class="meter" id="pmeter"><i id="pbar"></i></div><div class="exp" id="pexp"></div></div>
 <div class="tap" id="tap"></div>
 <div class="side" id="side"><small id="slabel"></small><div id="sbody"></div></div>
-<div class="badge" id="badge">SENIOR FIX</div>
+<div class="badge" id="badge"></div>
 <div class="cta" id="cta"><div class="a" id="ctaA"></div><div class="b" id="ctaB"></div><div class="u" id="ctaU"></div></div>
 <div class="foot"><span>FREE <b>·</b> NO SIGN-UP</span><span id="footR"></span></div>
 <script>
-const KW=new Set(['function','const','let','return','if','else','new','true','false','null','import','from']);
+const KW=new Set(['function','const','let','return','if','else','new','true','false','null','undefined','import','from','type','interface','any','unknown','never','string','number','boolean','switch','case','default','try','catch','throw','typeof','in','keyof','as','satisfies','readonly']);
 function hl(src){ // tiny tokenizer: comments, strings, numbers, keywords, calls, punctuation
   let out='',i=0;const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
   while(i<src.length){const r=src.slice(i);let m;
@@ -94,10 +94,10 @@ function hl(src){ // tiny tokenizer: comments, strings, numbers, keywords, calls
     i+=m[0].length;}
   return out;}
 const S=JSON.parse(decodeURIComponent(location.hash.slice(1)));
-const $=id=>document.getElementById(id); S.preview=new Function('t','T',S.previewSrc);
+const $=id=>document.getElementById(id); S.preview=new Function('t','T',S.previewSrc); if(S.font){document.documentElement.style.setProperty('--fs',S.font+'px');document.documentElement.style.setProperty('--lh',(S.lh||60)+'px');}
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), ease=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}, seg=(t,a,b)=>ease((t-a)/(b-a));
 $('eyebrow').textContent=S.eyebrow; $('fname').textContent=S.file; $('h1').innerHTML=S.title; $('plabel').textContent=S.plabel; $('footR').textContent=S.foot;
-$('ctaA').innerHTML=S.ctaA; $('ctaB').textContent=S.ctaB; $('ctaU').textContent=S.url;
+$('badge').textContent=S.badge||'SENIOR FIX'; $('ctaA').innerHTML=S.ctaA; $('ctaB').textContent=S.ctaB; $('ctaU').textContent=S.url;
 const STEPS=[['01','SPOT'],['02','WHY'],['03','FIX'],['04','PASS']];
 $('steps').innerHTML=STEPS.map(s=>`<div class=step><small>${s[0]}</small><div>${s[1]}</div></div>`).join('');
 const T=S.times; // {spot,why,fix,pass,cta,end}
@@ -105,9 +105,10 @@ function codeLines(t){
   const fixing=t>=T.fix; const lines=[];
   S.code.forEach((l,i)=>{
     const isBug=S.bug.includes(i);
-    if(isBug&&fixing){lines.push({txt:l,cls:'minus',n:i+1});}
+    if(isBug&&fixing&&!S.keep){lines.push({txt:l,cls:'minus',n:i+1});}
     else lines.push({txt:l,cls:'',n:i+1});
-    if(isBug&&fixing&&S.bug[S.bug.length-1]===i){ // typed fix lines after the last bug line
+    const at=(S.insertAt!=null?S.insertAt:S.bug[S.bug.length-1]);
+    if(fixing&&at===i){ // typed fix lines after the last bug line
       const total=S.fix.join('\n').length, shown=Math.floor(total*clamp((t-T.fix-.8)/1.8));
       let left=shown; S.fix.forEach(f=>{const s=f.slice(0,Math.max(0,left));left-=f.length+1;lines.push({txt:s,cls:'plus',n:'+'});});
     }});
@@ -129,7 +130,7 @@ function render(t){
   // scan line during SPOT
   const sc=$('scan'); const ch=code.offsetHeight; sc.style.opacity=t>0.6&&t<T.spot+1.6?1:0; sc.style.top=(-120+(ch+120)*((t*0.55)%1))+'px';
   // reticle: sweeps, then locks onto bug lines
-  const cb=code.getBoundingClientRect(), lh=60, top0=cb.top+30+52;
+  const cb=code.getBoundingClientRect(), lh=S.lh||60, top0=cb.top+30+52;
   const b0=S.bug[0], b1=S.bug[S.bug.length-1];
   const lockT=clamp((t-(T.spot+.6))/1.0), l=ease(lockT);
   const tgtTop=top0+b0*lh-8, tgtH=(b1-b0+1)*lh+16;

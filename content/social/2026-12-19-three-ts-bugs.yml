@@ -1,0 +1,32 @@
+# Fix-the-bug campaign, week 2 wrap-up (TypeScript Lab).
+id: 2026-12-19-three-ts-bugs
+date: 2026-12-19T11:00
+link: https://tekisolves.github.io/typescript-interview-lab/
+honest: All three bugs are challenges in the free TypeScript Lab, and each fix shown passes the lab's checks. The guide is the paid TypeScript interview PDF on Gumroad.
+
+media:
+  - src: source/assets/social/2026-12-19-three-ts-bugs/hud.jpg
+    alt: "Three TypeScript interview bugs with colour-coded before and after code: any becomes unknown, a ! assertion becomes optional chaining with a fallback, and a missing switch case is added with a never check."
+
+posts:
+  instagram:
+    text: |
+      Three TypeScript bugs interviewers love:
+
+      1. Trusting JSON with any: type it unknown, then check it.
+      2. ! hides a crash: handle the missing value with ?. and ??.
+      3. A case falls through: add it, plus a never check.
+
+      Fix all three yourself, plus 7 more, in the free TypeScript Lab. Link in bio.
+
+      #typescript #javascript #webdev #codinginterview #frontend
+  facebook:
+    date: 2026-12-19T12:00
+    text: |
+      Three TypeScript bugs that come up in interviews again and again:
+
+      1. Trusting JSON with any. Type it as unknown and check the shape first.
+      2. A ! that hides a crash. Handle the missing value with optional chaining and a fallback.
+      3. A switch case that falls through. Add it, and a never check so the next one can't slip past.
+
+      All three are in our free TypeScript Lab, with 7 more and the real compiler in your browser. The lab is linked in the Page intro. If you want the full breakdown of 30 questions, the TypeScript interview guide is in our shop.

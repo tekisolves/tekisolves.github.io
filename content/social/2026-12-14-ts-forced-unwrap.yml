@@ -1,0 +1,40 @@
+# Fix-the-bug campaign, week 2 (TypeScript Lab). Launch post.
+id: 2026-12-14-ts-forced-unwrap
+date: 2026-12-14T18:30
+link: https://tekisolves.github.io/typescript-interview-lab/?c=forced-unwrap
+video: source/assets/social/2026-12-14-ts-forced-unwrap/clip.mp4
+honest: The clip is an animated walkthrough of challenge 06 in the free TypeScript Lab. The code, the real crash message, the fix and the check names are the lab's, and the fix passes the lab's checks (tested by Claude in the live lab).
+
+posts:
+  youtube:
+    title: "What does ! really do in TypeScript? #typescript"
+    text: |
+      Kai has no ship, so shipOf(2) crashes with "Cannot read properties of undefined".
+
+      The ! marks told TypeScript to stop worrying, but ! is deleted when your code compiles. Nothing checks it at runtime. The fix: handle the missing values with optional chaining and a fallback, so the compiler can prove it.
+
+      Challenge 06 of 10 in the free TypeScript Lab, with the real compiler in your browser:
+      {link}
+
+      #typescript #javascript #webdev
+  instagram:
+    text: |
+      What does ! really do in TypeScript?
+
+      It tells the compiler "trust me, this isn't undefined", then it's deleted at runtime. So shipOf(2) still crashes when Kai has no ship.
+
+      Fix: pilot?.ship?.name ?? 'No ship'. Now the compiler can prove every case is handled.
+
+      Challenge 06 in the free TypeScript Lab. Link in bio.
+
+      #typescript #javascript #webdev #codinginterview #frontend
+  facebook:
+    date: 2026-12-14T19:30
+    text: |
+      A TypeScript interview favourite: what does the ! operator actually do?
+
+      It's the non-null assertion. It tells the compiler "this isn't null or undefined", and it's removed when TypeScript compiles to JavaScript. Nothing checks it at runtime, so shipOf(2) crashes when Kai has no ship.
+
+      The fix is to handle the missing values: pilot?.ship?.name ?? 'No ship'. Then the compiler can prove every case is covered.
+
+      Try it in our free TypeScript Lab, linked in the Page intro. It runs the real compiler in your browser.

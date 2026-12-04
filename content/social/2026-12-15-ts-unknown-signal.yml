@@ -1,0 +1,32 @@
+# Fix-the-bug campaign, week 2 (TypeScript Lab).
+id: 2026-12-15-ts-unknown-signal
+date: 2026-12-15T18:30
+link: https://tekisolves.github.io/typescript-interview-lab/?c=unknown-signal
+honest: The code is challenge 01 in the free TypeScript Lab (its return line split over three lines to fit). The unknown plus type guard fix passes all of the lab's checks (tested by Claude in the live lab).
+
+media:
+  - src: source/assets/social/2026-12-15-ts-unknown-signal/hud.jpg
+    alt: "Bug Hunt 01 card. Colour-coded TypeScript: parseSignal types JSON.parse(raw) as any, then reads data.callsign.toUpperCase(). A target bracket marks lines 4 to 6. Caption: it compiles, then hello arrives."
+
+posts:
+  instagram:
+    text: |
+      It compiles. Then "hello" arrives, and it crashes.
+
+      JSON.parse gives you any, and any switches type checking off. Type it as unknown instead: TypeScript then makes you check the shape before you touch it.
+
+      Bonus for interviews: put the checks in a type guard, isSignal(v: unknown): v is Signal.
+
+      Challenge 01 in the free TypeScript Lab. Link in bio.
+
+      #typescript #javascript #webdev #codinginterview #frontend
+  facebook:
+    date: 2026-12-15T19:30
+    text: |
+      Why does this compile, then crash the moment junk arrives?
+
+      JSON.parse returns any, and any turns type checking off. So data.callsign.toUpperCase() compiles even when callsign is a number or missing.
+
+      Type the result as unknown. TypeScript then makes you check before you use it, and a type guard like isSignal(v: unknown): v is Signal keeps that check reusable. That's the answer interviewers hope for at an API boundary.
+
+      Try it in our free TypeScript Lab, linked in the Page intro.
