@@ -79,10 +79,25 @@ body{height:1350px}
 .mini .ln{height:48px;font-size:28px}
 .mini .ln .g{width:20px;padding-right:0}
 .pill{display:inline-block;margin-top:30px;background:var(--lime);color:#101311;font:700 30px 'Inter Display';padding:20px 30px;border-radius:14px}
+.bub.tail-t:after{right:62px;top:-14px;transform:rotate(-135deg)}.bub.tail-l:after{left:-14px;top:38px;transform:rotate(135deg)}
+/* meme mode */
+.handle{position:absolute;right:40px;bottom:34px;font:500 22px 'DM Mono';letter-spacing:2px;color:rgba(244,243,237,.55);z-index:5}
+.mm-cap{font-weight:800;font-size:58px;letter-spacing:-1.2px;line-height:1.08;color:var(--cream)}
+.mm-cap em{font-style:normal;color:var(--lime)}
+.mm-panel{position:absolute;left:40px;right:40px;border:1px solid var(--line);border-radius:28px;background:rgba(21,26,22,.92);overflow:hidden}
+.mm-tag{font:500 20px 'DM Mono';letter-spacing:4px;color:var(--muted)}
+.mm-list{font:500 40px/1.32 'Inter Display';color:var(--cream)}
+.mm-list div{padding:14px 0;border-bottom:1px solid var(--line)}.mm-list div:last-child{border:0}
+.mm-list b{font-weight:800;color:var(--lime)}
+.mm-code{font-family:'DM Mono';font-size:.86em;color:var(--gold)}
+.paper{position:absolute;background:#F4EFE2;color:#1b1d1a;border-radius:6px;box-shadow:12px 14px 0 rgba(0,0,0,.45)}
+.paper .lined{background-image:repeating-linear-gradient(#F4EFE2 0 74px,#cfd8e4 74px 76px)}
+.note{position:absolute;background:#E9F59B;color:#1b1d1a;padding:22px 26px;font:600 30px/1.3 'Inter Display';box-shadow:8px 10px 0 rgba(0,0,0,.4)}
 </style></head><body><div class="glow"></div><div class="grid"></div>
 <div class="top"><div class="brand">TEKI <b>/</b> SOLVES</div><div class="xp" style="color:var(--lime)" id="labname"></div></div>
 <div id="root" style="position:absolute;left:60px;right:60px;top:140px"></div>
 <div class="foot"><span>FREE <b>·</b> NO SIGN-UP</span><span>TEKISOLVES.GITHUB.IO</span></div>
+<script src="chars.js"></script>
 <script>const KW=new Set(['function','const','let','return','if','else','new','true','false','null','undefined','import','from','type','interface','any','unknown','never','string','number','boolean','switch','case','default','try','catch','throw','typeof','in','keyof','as','satisfies','readonly']);
 function hl(src){ // tiny tokenizer: comments, strings, numbers, keywords, calls, punctuation
   let out='',i=0;const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -99,5 +114,16 @@ function hl(src){ // tiny tokenizer: comments, strings, numbers, keywords, calls
 
 const S=JSON.parse(decodeURIComponent(location.hash.slice(1)));
 const line=(txt,cls,n)=>`<div class="ln ${cls||''}"><span class=g>${n??''}</span><span class=m>${cls==='minus'?'−':cls==='plus'?'+':' '}</span><span class=t>${hl(txt)}</span></div>`;
-document.getElementById('labname').textContent=S.lab||'FREE REACT LAB'; document.getElementById('root').innerHTML=S.html.replace(/\{\{code:(\d+)\}\}/g,(m,i)=>S.blocks[i].map(l=>line(...l)).join(''));
+document.getElementById('labname').textContent=S.lab||'FREE REACT LAB';
+if(S.meme){ // meme mode: no ad frame, just the joke and a small handle, like a native post
+  document.querySelector('.top').style.display='none'; document.querySelector('.foot').style.display='none';
+  Object.assign(document.getElementById('root').style,{left:0,right:0,top:0,bottom:0});
+  const h=document.createElement('div');h.className='handle';h.textContent=S.handle||'tekisolves.github.io';document.body.appendChild(h);} document.getElementById('root').innerHTML=S.html.replace(/\{\{code:(\d+)\}\}/g,(m,i)=>S.blocks[i].map(l=>line(...l)).join(''));
+
+// Byte and Sir Segfault on the card: spec.chars = [{kind:'seg'|'byte', mood, x, y, size, flip, say, bx, by, bw, tail}]
+(S.chars||[]).forEach(c=>{const box=document.createElement('div');Object.assign(box.style,{left:c.x+'px',top:c.y+'px',width:c.size+'px',height:c.size+'px'});
+  if(c.flip)box.style.transform='rotate(180deg)'; document.body.appendChild(box); poseChar(mountChar(box,c.kind),0.4,c.mood||'idle',false,0);
+  if(c.say){const b=document.createElement('div');b.className='bub '+(c.kind==='byte'?'byte ':'')+(c.tail?'tail-'+c.tail:'');Object.assign(b.style,{left:c.bx+'px',top:c.by+'px',width:c.bw+'px'});
+    b.innerHTML='<b>'+(c.kind==='byte'?'BYTE':'SIR SEGFAULT')+'</b>'+c.say;document.body.appendChild(b);}});
+if(S.props_after){const d=document.createElement('div');d.innerHTML=S.props_after;document.body.appendChild(d);}
 </script></body></html>

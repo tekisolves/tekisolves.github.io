@@ -6,7 +6,7 @@ date: 2026-12-03
 updated: 2026-12-03
 image: assets/blog/phaser-4-grenade-arc/og.png
 image_alt: Card reading throw to the cursor, land exactly, with the Phaser 4 launch velocity code
-made: Written by Khaya, drafted with help from Claude (AI). Tested by Claude (AI), not yet by Khaya. The arc code is the code running in the live Retro Arsenal demo, and both methods were checked in Node.js over 100,000 random throws.
+made: Written by Teki Solves, drafted with help from Claude (AI). Tested by Claude (AI), not yet by the author. The arc code is the code running in the live Retro Arsenal demo, and both methods were checked in Node.js over 100,000 random throws.
 ---
 
 A grenade that flies in a nice high arc is easy. A grenade that flies in a nice high arc **and lands exactly where the player clicked** is where most attempts go wrong. It falls short on long throws, overshoots on short ones, or drifts a few pixels every time.

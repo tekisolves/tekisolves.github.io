@@ -6,7 +6,7 @@ honest: All three bugs are challenges in the free React Lab, each with a fix tha
 
 media:
   - src: source/assets/social/2026-12-12-three-react-bugs/hud.jpg
-    alt: "Three React interview bugs with colour-coded before and after code: setCount(count + 1) becomes setCount(prev => prev + 1); push then setItems becomes setItems(prev => [...prev, 'Gem']); setSeconds(seconds + 1) becomes setSeconds(s => s + 1)."
+    alt: "Three React interview bugs with colour-coded before and after code: setCount(count + 1) becomes setCount(prev => prev + 1); push then setItems becomes setItems(prev => [...prev, 'Gem']); setSeconds(seconds + 1) becomes setSeconds(s => s + 1). Sir Segfault, a cartoon cockroach in a top hat, lies flipped on his back, and Byte, a cartoon dev in a headset, says: Three bugs down. He never stood a chance."
 
 posts:
   instagram:

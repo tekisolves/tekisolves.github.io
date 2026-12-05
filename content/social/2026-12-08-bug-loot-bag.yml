@@ -6,7 +6,7 @@ honest: The code is challenge 07 in the free React Lab (its START_ITEMS shown as
 
 media:
   - src: source/assets/social/2026-12-08-bug-loot-bag/hud.jpg
-    alt: "Bug Hunt 07 card. Colour-coded code: pickUp pushes 'Gem' into items, then calls setItems(items). A target bracket marks lines 5 and 6. Caption: tap Pick up, nothing changes, why no render?"
+    alt: "Bug Hunt 07 card. Colour-coded code: pickUp pushes 'Gem' into items, then calls setItems(items). A target bracket marks lines 5 and 6. Caption: tap Pick up, nothing changes, why no render? Sir Segfault, a cartoon cockroach in a top hat and monocle, smirks in the top corner, and Byte, a cartoon dev in a hoodie and headset, watches from the bottom."
 
 posts:
   instagram:

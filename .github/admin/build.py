@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the private Teki Solves admin dashboard: one page with everything that needs Khaya.
+"""Builds the private Teki Solves admin dashboard: one page with everything that needs the owner.
 
 Runs in GitHub Actions (admin.yml) and is deployed straight to Cloudflare Pages, which sits
 behind Cloudflare Access (only tekisolutions2@gmail.com can open it). Nothing here is

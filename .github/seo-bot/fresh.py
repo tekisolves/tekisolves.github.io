@@ -130,7 +130,7 @@ PLAYBOOK = [
       "Add HowTo-style numbered steps to the most tutorial-like post.",
       "Check the Retro Arsenal page's Product data has price, currency and availability."]),
     (r"spam|helpful content|quality|e-e-a-t|eeat|experience",
-     ["Add one real screenshot or GIF of Khaya's own result to the newest post (first-hand proof).",
+     ["Add one real screenshot or GIF of the owner's own result to the newest post (first-hand proof).",
       "Re-read the 'How this post was made' notes: each should say exactly who tested what.",
       "Cut any paragraph in the newest post that doesn't help the reader do the task."]),
     (r"index|crawl|sitemap|robots|canonical",

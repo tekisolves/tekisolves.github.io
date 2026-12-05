@@ -3,7 +3,7 @@ id: 2026-12-07-bug-triple-tap
 date: 2026-12-07T18:30
 link: https://tekisolves.github.io/react-interview-lab/?c=triple-tap
 video: source/assets/social/2026-12-07-bug-triple-tap/clip.mp4
-honest: The clip is an animated walkthrough of challenge 01 in the free React Lab. The code, the result (+1 instead of +3), the fix and the three checks are exactly the lab's, and the fix passes its automated tests.
+honest: The clip is an animated walkthrough of challenge 01 in the free React Lab. The code, the result (+1 instead of +3), the fix and the three checks are exactly the lab's, and the fix passes its automated tests. Byte and Sir Segfault are the lab's own characters.
 
 posts:
   youtube:
@@ -23,7 +23,7 @@ posts:
 
       All three calls read the same charge from that render, so React sets it to 1 three times. The fix: setCharge(prev => prev + 1).
 
-      It's a classic in React interviews, and it's challenge 01 in the free React Lab. Edit the code, run it, pass the checks. Link in bio.
+      It's a classic in React interviews, and it's challenge 01 in the free React Lab. Sir Segfault, the bug, lives there. Byte, our undercover senior dev, has your back. Edit the code, run it, pass the checks. Link in bio.
 
       #reactjs #javascript #webdev #codinginterview #frontend
   facebook:
@@ -35,4 +35,4 @@ posts:
 
       The fix is the updater form, setCharge(prev => prev + 1), which always builds on the latest value.
 
-      You can fix this one yourself in our free React Lab: 10 real interview bugs, live code, instant checks, no sign-up. It's linked in the Page intro.
+      You can fix this one yourself in our free React Lab, where Sir Segfault (the bug) taunts you and Byte (an undercover senior dev) helps you beat him: 10 real interview bugs, live code, instant checks, no sign-up. It's linked in the Page intro.

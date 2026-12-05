@@ -1,0 +1,16 @@
+# Fix-the-bug campaign, week 1 (React Lab). The same meme as a still for Facebook, Friday evening.
+id: 2026-12-11-meme-usememo-fb
+date: 2026-12-11T19:30
+link: https://tekisolves.github.io/react-interview-lab/
+honest: A meme made by Teki Solves from classic meme images.
+
+media:
+  - src: source/assets/social/2026-12-11-meme-usememo-fb/meme.jpg
+    alt: "Three-panel meme. Panel one: a confident bearded man in profile, captioned You, acing your tech interview. Panel two: a smiling cartoon man with his hand on another man's shoulder, captioned Interviewer: any questions for us? Panel three: a goofy derp face, captioned Yes. What's useMemo?"
+
+posts:
+  facebook:
+    text: |
+      Peaked one question too early.
+
+      If you've got a React interview coming up, our free React Lab has 10 real interview bugs to fix in your browser. It's linked in the Page intro.

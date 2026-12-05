@@ -732,7 +732,7 @@ def not_found():
 import datetime, markdown as md_lib
 
 BLOG_DIR = os.path.join(HERE, "blog")
-AUTHOR = {"name": "Khaya Khumalo",
+AUTHOR = {"name": "Teki Solves", "display": "Teki / Solves",   # no personal name anywhere on the site (owner's rule, 5 Dec 2026)
           "bio": "Self-taught senior full-stack engineer with 10+ years of experience, including Meta and Accenture. "
                  "I make game assets and small, useful digital products at Teki Solves."}
 
@@ -781,7 +781,7 @@ def post_page(p):
         "@context": "https://schema.org", "@type": "BlogPosting",
         "headline": p["title"], "description": p["description"],
         "datePublished": p["date"], "dateModified": p["updated"],
-        "author": {"@type": "Person", "name": AUTHOR["name"], "url": f"{SITE_URL}/about.html"},
+        "author": {"@type": "Organization", "name": AUTHOR["name"], "url": f"{SITE_URL}/about.html"},
         "publisher": {"@type": "Organization", "name": "Teki Solves", "logo": {"@type": "ImageObject", "url": f"{SITE_URL}/assets/logo-diamond.png"}},
         "image": f"{SITE_URL}/{image}", "mainEntityOfPage": url, "url": url},
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -802,14 +802,14 @@ def post_page(p):
     {draft}<p class="crumbs"><a href="blog/">Blog</a> / Tutorial</p>
     <h1>{esc(p["title"])}</h1>
     <p class="lede">{esc(p["description"])}</p>
-    <p class="post-meta">By <a href="about.html">{esc(AUTHOR["name"])}</a> · <time datetime="{p["date"]}">{nice_date(p["date"])}</time>{updated} · {p["minutes"]} min read</p>
+    <p class="post-meta">By <a href="about.html">{esc(AUTHOR["display"])}</a> · <time datetime="{p["date"]}">{nice_date(p["date"])}</time>{updated} · {p["minutes"]} min read</p>
   </div>
 </header>
 <div class="band"><div class="wrap post-wrap">
   {toc_html}
   <div class="post-body">{p["html"]}</div>
   {made}
-  <aside class="author-box" aria-label="About the author"><p class="eyebrow">Written by</p><p><strong>{esc(AUTHOR["name"])}</strong>. {esc(AUTHOR["bio"])}</p></aside>
+  <aside class="author-box" aria-label="About the author"><p class="eyebrow">Written by</p><p><strong><a href="about.html">{esc(AUTHOR["display"])}</a></strong>. {esc(AUTHOR["bio"])}</p></aside>
   <p style="margin-top:2rem"><a class="link-arrow" href="blog/">← All posts</a></p>
 </div></div>
 </article>'''

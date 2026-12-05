@@ -1,13 +1,17 @@
 # Renders a calm "bug tracker" HUD clip (1080x1920, 24fps) for one React Lab challenge.
 import json, sys, subprocess, urllib.parse, os
+HERE = os.path.dirname(os.path.abspath(__file__))   # works from any checkout
+# Byte and Sir Segfault, handed to the page before it loads (chars.js draws them)
+CHARS = {k: open(os.path.join(HERE, "characters", k + ".svg")).read() for k in ("byte", "segfault")}
+INIT = "window.CHARS=" + json.dumps(CHARS) + ";"
 from playwright.sync_api import sync_playwright
 FPS = 24
 def render(spec, out, still=None):
-    url = "file:///home/claude/campaign/hud/hud.html#" + urllib.parse.quote(json.dumps(spec))
-    fdir = f"/home/claude/campaign/hud/frames-{spec['id']}"; os.makedirs(fdir, exist_ok=True)
+    url = "file://" + HERE + "/hud.html#" + urllib.parse.quote(json.dumps(spec))
+    fdir = f"/tmp/hud-frames-{spec['id']}"; os.makedirs(fdir, exist_ok=True)
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
-        pg = b.new_page(viewport={"width": 1080, "height": 1920})
+        pg = b.new_page(viewport={"width": 1080, "height": 1920}); pg.add_init_script(INIT)
         pg.goto(url); pg.wait_for_timeout(500)
         if still is not None:
             for t, path in still: pg.evaluate(f"render({t})"); pg.screenshot(path=path)
@@ -21,6 +25,6 @@ def render(spec, out, still=None):
 if __name__ == "__main__":
     spec = json.load(open(sys.argv[1]))
     if len(sys.argv) > 2:
-        render(spec, None, still=[(float(t), f"/home/claude/campaign/hud/still-{spec['id']}-{t}.png") for t in sys.argv[2:]])
+        render(spec, None, still=[(float(t), f"/tmp/still-{spec['id']}-{t}.png") for t in sys.argv[2:]])
     else:
-        render(spec, f"/home/claude/campaign/hud/{spec['id']}.mp4")
+        render(spec, os.environ.get("OUT", f"/tmp/{spec['id']}.mp4"))

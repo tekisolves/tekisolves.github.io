@@ -1,6 +1,6 @@
 # Admin dashboard
 
-One private page with everything that needs Khaya: pull requests to merge, empty days in the social calendar, the blog runway, SEO problems and any automation that has failed or gone quiet.
+One private page with everything that needs the owner: pull requests to merge, empty days in the social calendar, the blog runway, SEO problems and any automation that has failed or gone quiet.
 
 - **Built by** `.github/workflows/admin.yml`: on every push to main, after each deploy or social run, and every 3 hours.
 - **Hosted on** Cloudflare Pages (free), project `tekisolves-admin`. It's deployed straight from Actions and never committed, so it isn't on the public site.
