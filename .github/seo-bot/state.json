@@ -41,6 +41,7 @@
   "1a4428c44167026b",
   "1a8934f275ca68f6",
   "1c7d9fbf73ceb1e9",
+  "1d3cd322086d2130",
   "23caada118a5e990",
   "246f069938348dcb",
   "24a46eccdf34d174",
@@ -69,6 +70,7 @@
   "3630b687dd931d15",
   "36ca9b3c3b0398a4",
   "36e4a966b904ef26",
+  "374630a19f13a712",
   "37ea77be15a41d31",
   "388b74f36c1da332",
   "3a0c41df5feb40af",
@@ -98,6 +100,7 @@
   "4e494b3824e45452",
   "51178fb9efbff61d",
   "51b27ada7f314c60",
+  "53f2421a40e50f55",
   "5446f8f9f5968cae",
   "54f6547f1493161c",
   "551b208878813c04",
@@ -229,6 +232,7 @@
   "cf7f712c5142cbd2",
   "d1449c2537454ba1",
   "d5a2ef4349a6b085",
+  "d5fd3471eb9d5fe8",
   "d6203ca4ff952523",
   "d6a2d981dcd35805",
   "d75207888fabd80a",
@@ -256,6 +260,7 @@
   "e52b9184a329f318",
   "e6c386498ade4fcd",
   "e7ec31342af4459e",
+  "e835ceada9610282",
   "e9ed1ccad42a4a76",
   "eaef0716ee69aaba",
   "eb1cd784976264e2",
@@ -269,12 +274,14 @@
   "eea0fcfeda399286",
   "f1f20528724f6561",
   "f2706af6cd5f94f7",
+  "f2be4a17ad951bc9",
   "f35c0d42aa04eae2",
   "f38eebe141342b7c",
   "f3e0c77b7860f25a",
   "f4427ee00a07b729",
   "f4a358d3d08573cd",
   "f56ee336791a1f9e",
+  "f579aa1aa66c9e82",
   "f57d88270319558c",
   "f5c38affc8efed63",
   "f6348dfb5d65c5d5",
@@ -291,7 +298,7 @@
   "fde953ff36721e5d",
   "fdf32fd47c468872"
  ],
- "last_run": "2026-12-04T15:54+00:00",
+ "last_run": "2026-12-05T16:20+00:00",
  "doc_headings": {
   "https://developers.google.com/search/updates": [
    "December 2026",
@@ -591,5 +598,10 @@
   "Expanded the aggregator and supplier units to include South Africa (Google Search documentation updates: https://developers.google.com/search/updates)",
   "Added button label options and a new button attribute to the favorites documentation (Google Search documentation updates: https://developers.google.com/search/updates)",
   "Bringing the aggregator and supplier features to AI Mode and AI Overviews (Google Search documentation updates: https://developers.google.com/search/updates)"
- ]
+ ],
+ "sent": {
+  "urls": [],
+  "texts": {},
+  "fps": []
+ }
 }
