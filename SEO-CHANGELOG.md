@@ -2,6 +2,12 @@
 
 Newest first. Updated automatically after every deploy.
 
+## 2026-12-05 17:52 UTC: React week: characters, useMemo meme, AI post, no personal name (PR #49)
+
+- (no details in the commit message)
+- Areas changed: Automation (build, deploy, checks), Documentation, Images, Page templates and SEO tags, SEO bot rules
+- SEO check after deploy: 17 pages checked, 0 critical problems, 2 minor warnings
+
 ## 2026-12-04 23:51 UTC: SEO bot: never repeat, block duplicate content, more creative digest (PR #47)
 
 - (no details in the commit message)
