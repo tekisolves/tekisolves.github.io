@@ -4,7 +4,7 @@ First run: "fix the bug", 7-20 Dec 2026, React Lab then TypeScript Lab. Repeat i
 
 ## Shape
 - One goal, one link, 1-2 weeks. Example: get developers into the free lab; the guide is the soft next step, never an ad.
-- One message in different forms: a HUD clip (reel/short), a code card, and a recap card. Three or four posts a week per platform, never the same text twice.
+- One message in different forms: a HUD clip (reel/short), a code card, a recap card and a meme or two. Three or four value posts a week per platform, plus up to three memes, never the same text twice.
 - Every link carries tracking. Buffer adds `utm_*` itself; for Metricool and X, add `utm_campaign=<name>` where the link has room.
 
 ## Art (house style)
@@ -12,6 +12,14 @@ First run: "fix the bug", 7-20 Dec 2026, React Lab then TypeScript Lab. Repeat i
 - Code, fixes and check names must be the lab's own, and each fix must pass `tests/lab_cases.py` or `tests/ts_lab_cases.py`. The `honest:` line says it is an animated walkthrough.
 - Clips are 1080x1920, 24fps, about 19 seconds. Cards are 1080x1350.
 - Cast (Khaya's idea, 5 Dec 2026): the lab's own characters star in the art. Sir Segfault (the bug) taunts in the corner with his line for that challenge (`TAUNT` in `source/lab/lab-nemesis.js`), panics during the fix and flips onto his back on the pass. Byte (the mascot) sits on the side panel and gives the WHY and FIX. Set `taunt` and `win` in a clip spec, and `chars` in a card spec.
+
+## Memes and the story (added 5 Dec 2026)
+- Between the value posts, short memes carry a running story: Sir Segfault (the posh bug) brags and taunts, Byte (the undercover senior dev) quietly helps you beat him. Introduce them by using them, never with a "meet our mascot" post. Sir Segfault is always the butt of the joke, never the viewer.
+- Every joke points at a real lab bug, so it teaches as well as entertains, and every post still ends with the free lab.
+- Ride a current trend's format with our own art only (no film stills, celebrities or other people's characters). Week 1-2 used: "kinda chic to..." (caption list), "huss huss huss" (everyone parties, you grind), "tries to act nonchalant" (before and after) and "Dear Santa". Trends go stale in weeks, so re-check before reusing.
+- Why it works (evidence): humour lifts attention and liking of the ad (Eisend 2009, meta-analysis of 369 effects), but funny that leaves people feeling bad backfires on the brand (Warren and McGraw 2016), so no jokes at learners' expense. Amusement is a high-arousal positive emotion, the kind people share (Berger and Milkman 2012). TikTok's own creative guidance: land the point in the first 3 seconds and make it look native to the platform.
+- Platforms: memes go to Instagram and Facebook (Buffer) and X (Khaya posts by hand). Not YouTube (video only). Bluesky only if Metricool has room that month.
+- Meme art: `card.py` with `"meme": true` drops the ad frame for a small handle, like a native post. Specs: `hud/meme-*.json`.
 
 ## Where it goes, and the limits
 - Buffer (merged briefs in `content/social/`): Instagram, Facebook, YouTube. 10 queued per channel, so the engine queues 7 days ahead and tops up daily.

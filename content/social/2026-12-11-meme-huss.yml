@@ -1,0 +1,24 @@
+# Fix-the-bug campaign, week 1. Meme: the "huss huss huss" trend (everyone parties except you). Friday evening, when the trend lands best.
+id: 2026-12-11-meme-huss
+date: 2026-12-11T19:00
+link: https://tekisolves.github.io/react-interview-lab/
+honest: A joke image. The checks on the laptop are topics from the free React Lab.
+
+media:
+  - src: source/assets/social/2026-12-11-meme-huss/meme.jpg
+    alt: "Two-panel meme. Top: the bugs in your code this December, with Sir Segfault, a cartoon cockroach in a top hat, wearing a party hat next to a glass of fizz and confetti. Bottom: you, with a React interview in January, with Byte, a cartoon dev in a headset, sweating at a laptop that ticks off stale state, keys and effects, and the words huss, huss, huss."
+
+posts:
+  instagram:
+    text: |
+      Everyone's at the Christmas party. Your bugs included.
+
+      If there's an interview in January, December is when the reps happen. 10 real React interview bugs, fixed in your browser, free and no sign-up. Link in bio.
+
+      #reactjs #javascript #codinginterview #webdev #programmerhumor
+  facebook:
+    date: 2026-12-11T20:00
+    text: |
+      In this house we prep for January interviews in December.
+
+      The free React Lab has 10 real interview bugs you fix right in the browser, with instant checks and no sign-up. It's linked in the Page intro.
