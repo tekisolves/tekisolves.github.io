@@ -1,6 +1,6 @@
 name: Social daily check
 
-# Emails Khaya at 12:30 Irish time, only when the social calendar needs him.
+# Emails the owner at 12:30 Irish time, only when the social calendar needs him.
 # Two UTC times cover winter and summer time; the script only runs when it's 12:xx in Dublin.
 
 on:

@@ -1,0 +1,25 @@
+# Fix-the-bug campaign, week 1 (React Lab). The owner's meme: "Any questions for us?" / "Yes. What's useMemo?"
+# Short clip: confident panel, the question, an awkward beat, then the derp face with a zoom and a boom.
+id: 2026-12-09-meme-usememo
+date: 2026-12-09T18:30
+link: https://tekisolves.github.io/react-interview-lab/
+video: source/assets/social/2026-12-09-meme-usememo/short.mp4
+honest: A meme made by Teki Solves from classic meme images. The end card points to the free React Lab.
+
+posts:
+  youtube:
+    title: "Any questions for us? #shorts #react"
+    text: |
+      We've all had one answer too many.
+
+      Know your hooks before they ask. The free React Lab has 10 real interview bugs you fix in your browser, no sign-up:
+      {link}
+
+      #react #javascript #codinginterview
+  instagram:
+    text: |
+      "Any questions for us?"
+
+      Know your hooks before they ask. 10 real React interview bugs, free in the React Lab. Link in bio.
+
+      #reactjs #javascript #codinginterview #webdev #programmerhumor

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Content coach: emails Khaya about the next blog post, on a realistic schedule.
+"""Content coach: emails the owner about the next blog post, on a realistic schedule.
 
 Runs daily from GitHub Actions. No AI, no paid services, standard library only.
 It knows a post is done when the post's file exists in the repo, so there is

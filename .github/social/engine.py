@@ -5,12 +5,12 @@ One YAML brief per post lives in content/social/. This script:
   render   draws each brief's card image into source/assets/social/<id>/card.jpg
   check    enforces the brand rules (fails the PR if a post breaks one)
   publish  queues approved posts in Buffer at their scheduled time
-  remind   emails Khaya at 12:30 if the next 7 days have gaps
+  remind   emails the owner at 12:30 if the next 7 days have gaps
   draft    asks Gemini (free tier) for caption options where a post has no text yet
   doctor   checks the Buffer key and channels
 
-Approval = Khaya merging the pull request. Nothing reaches Buffer before that.
-AI only drafts: every caption still passes the brand checks and Khaya's review.
+Approval = the owner merging the pull request. Nothing reaches Buffer before that.
+AI only drafts: every caption still passes the brand checks and the owner's review.
 Free: GitHub Actions + GitHub Pages + Buffer's free API + Gemini's free tier.
 """
 import argparse, datetime as dt, glob, html, json, os, re, sys, urllib.request, urllib.error
@@ -500,7 +500,7 @@ def cmd_draft(args):
     return 0
 
 
-# ---------- remind (daily email at 12:30 if anything needs Khaya) ----------
+# ---------- remind (daily email at 12:30 if anything needs the owner) ----------
 
 def calendar():
     """Every planned post, Buffer briefs and Metricool together: [(datetime, platform, title, via)]."""
@@ -520,7 +520,7 @@ def calendar():
 
 
 def needs_report(now=None):
-    """What needs Khaya, plus the next 7 days. Used by the daily email and the admin dashboard."""
+    """What needs the owner, plus the next 7 days. Used by the daily email and the admin dashboard."""
     now = now or dt.datetime.now(TZ)
     cal, mc = calendar()
     ahead = [c for c in cal if now <= c[0] <= now + dt.timedelta(days=7)]
@@ -558,7 +558,7 @@ def cmd_remind(args):
     needs, ahead = needs_report(now)
     if not needs:
         print("Nothing needs you today."); return 0
-    lines = ["Hi Khaya,", "", "The social calendar needs you today:", ""] + [f"- {n}" for n in needs]
+    lines = ["Hi,", "", "The social calendar needs you today:", ""] + [f"- {n}" for n in needs]
     lines += ["", "Next 7 days:"] + [f"  {c[0]:%a %d %b %H:%M}  {c[1]:<10} {c[2]}  ({c[3]})" for c in ahead]
     lines += ["", "Easiest fix: tell Claude \"do this week's posts\". It writes the briefs and Metricool posts,",
               "opens a pull request, and you review and merge.", "", "Teki Solves social bot"]

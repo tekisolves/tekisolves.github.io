@@ -8,7 +8,7 @@ devto: 2026-12-01T12:00:00Z
 devto_tags: react, javascript, interview, webdev
 image: assets/blog/react-interview-bugs/og.png
 image_alt: Card reading 3 React bugs interviewers love, and the real fix, with the setSeconds updater code
-made: Written by Claude (AI) for Khaya, based on the challenges in Khaya's free React Lab. All six code samples (each bug and each fix) were tested by Claude (AI) with React 19 and jsdom. Not yet tested by Khaya.
+made: Written by Claude (AI) for Teki Solves, based on the challenges in the free React Lab. All six code samples (each bug and each fix) were tested by Claude (AI) with React 19 and jsdom. Not yet tested by the author.
 ---
 
 React interviews rarely ask you to build something huge. Far more often, you get a small component that *almost* works and one question: "What's wrong with this?"
