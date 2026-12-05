@@ -79,10 +79,12 @@ body{height:1350px}
 .mini .ln{height:48px;font-size:28px}
 .mini .ln .g{width:20px;padding-right:0}
 .pill{display:inline-block;margin-top:30px;background:var(--lime);color:#101311;font:700 30px 'Inter Display';padding:20px 30px;border-radius:14px}
+.bub.tail-t:after{right:62px;top:-14px;transform:rotate(-135deg)}.bub.tail-l:after{left:-14px;top:38px;transform:rotate(135deg)}
 </style></head><body><div class="glow"></div><div class="grid"></div>
 <div class="top"><div class="brand">TEKI <b>/</b> SOLVES</div><div class="xp" style="color:var(--lime)" id="labname"></div></div>
 <div id="root" style="position:absolute;left:60px;right:60px;top:140px"></div>
 <div class="foot"><span>FREE <b>·</b> NO SIGN-UP</span><span>TEKISOLVES.GITHUB.IO</span></div>
+<script src="chars.js"></script>
 <script>const KW=new Set(['function','const','let','return','if','else','new','true','false','null','undefined','import','from','type','interface','any','unknown','never','string','number','boolean','switch','case','default','try','catch','throw','typeof','in','keyof','as','satisfies','readonly']);
 function hl(src){ // tiny tokenizer: comments, strings, numbers, keywords, calls, punctuation
   let out='',i=0;const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -100,4 +102,10 @@ function hl(src){ // tiny tokenizer: comments, strings, numbers, keywords, calls
 const S=JSON.parse(decodeURIComponent(location.hash.slice(1)));
 const line=(txt,cls,n)=>`<div class="ln ${cls||''}"><span class=g>${n??''}</span><span class=m>${cls==='minus'?'−':cls==='plus'?'+':' '}</span><span class=t>${hl(txt)}</span></div>`;
 document.getElementById('labname').textContent=S.lab||'FREE REACT LAB'; document.getElementById('root').innerHTML=S.html.replace(/\{\{code:(\d+)\}\}/g,(m,i)=>S.blocks[i].map(l=>line(...l)).join(''));
+
+// Byte and Sir Segfault on the card: spec.chars = [{kind:'seg'|'byte', mood, x, y, size, flip, say, bx, by, bw, tail}]
+(S.chars||[]).forEach(c=>{const box=document.createElement('div');Object.assign(box.style,{left:c.x+'px',top:c.y+'px',width:c.size+'px',height:c.size+'px'});
+  if(c.flip)box.style.transform='rotate(180deg)'; document.body.appendChild(box); poseChar(mountChar(box,c.kind),0.4,c.mood||'idle',false,0);
+  if(c.say){const b=document.createElement('div');b.className='bub '+(c.kind==='byte'?'byte ':'')+(c.tail?'tail-'+c.tail:'');Object.assign(b.style,{left:c.bx+'px',top:c.by+'px',width:c.bw+'px'});
+    b.innerHTML='<b>'+(c.kind==='byte'?'BYTE':'SIR SEGFAULT')+'</b>'+c.say;document.body.appendChild(b);}});
 </script></body></html>

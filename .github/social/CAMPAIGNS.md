@@ -11,6 +11,7 @@ First run: "fix the bug", 7-20 Dec 2026, React Lab then TypeScript Lab. Repeat i
 - Use the bug-tracker HUD in `.github/social/hud/`: colour-coded code, a reticle that locks onto the bug, SPOT, WHY, FIX, PASS steps, XP and a badge. Calm pacing (about 3 seconds per step, no flashing).
 - Code, fixes and check names must be the lab's own, and each fix must pass `tests/lab_cases.py` or `tests/ts_lab_cases.py`. The `honest:` line says it is an animated walkthrough.
 - Clips are 1080x1920, 24fps, about 19 seconds. Cards are 1080x1350.
+- Cast (Khaya's idea, 5 Dec 2026): the lab's own characters star in the art. Sir Segfault (the bug) taunts in the corner with his line for that challenge (`TAUNT` in `source/lab/lab-nemesis.js`), panics during the fix and flips onto his back on the pass. Byte (the mascot) sits on the side panel and gives the WHY and FIX. Set `taunt` and `win` in a clip spec, and `chars` in a card spec.
 
 ## Where it goes, and the limits
 - Buffer (merged briefs in `content/social/`): Instagram, Facebook, YouTube. 10 queued per channel, so the engine queues 7 days ahead and tops up daily.

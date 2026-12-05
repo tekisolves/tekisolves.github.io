@@ -79,6 +79,11 @@ body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:var(-
 <div class="badge" id="badge"></div>
 <div class="cta" id="cta"><div class="a" id="ctaA"></div><div class="b" id="ctaB"></div><div class="u" id="ctaU"></div></div>
 <div class="foot"><span>FREE <b>·</b> NO SIGN-UP</span><span id="footR"></span></div>
+<!-- the lab's two characters: Sir Segfault (the bug) taunts from the top, Byte (the mascot) gives the clue on the side panel -->
+<div id="seg" style="width:170px;height:170px;right:56px;top:150px"></div><div class="bub tail-t" id="segBub" style="right:40px;top:334px;width:430px"><b>SIR SEGFAULT</b><span id="segSay"></span></div>
+<div id="byte" style="width:150px;height:150px"></div>
+<style>.bub.tail-t:after{right:62px;top:-14px;transform:rotate(-135deg)}</style>
+<script src="chars.js"></script>
 <script>
 const KW=new Set(['function','const','let','return','if','else','new','true','false','null','undefined','import','from','type','interface','any','unknown','never','string','number','boolean','switch','case','default','try','catch','throw','typeof','in','keyof','as','satisfies','readonly']);
 function hl(src){ // tiny tokenizer: comments, strings, numbers, keywords, calls, punctuation
@@ -153,7 +158,9 @@ function render(t){
   else if(t<T.fix){lab='WHY';body=`<p>${S.why}</p>`}
   else if(t<T.pass){lab='FIX';body=`<p>${S.fixText}</p>`}
   else{lab='CHECKS';body=S.checks.map((c,i)=>`<div class="chk ${t>T.pass+.4+i*.45?'ok':''}"><b>${t>T.pass+.4+i*.45?'✓':''}</b>${c}</div>`).join('')}
+  if(t>=T.why&&t<T.pass) lab='BYTE · '+lab;  // Byte gives the clue
   $('slabel').textContent=lab; $('sbody').innerHTML=body;
+  chars(t);
   // xp
   const xp=Math.round(S.xp*seg(t,T.pass+.4,T.pass+1.8)); $('xp').textContent='+'+xp; $('xpbar').style.width=(xp/S.xp*100)+'%';
   // badge stamp
@@ -162,6 +169,31 @@ function render(t){
   // cta
   const c=$('cta'), ct=seg(t,T.cta,T.cta+.6); c.style.opacity=ct; c.style.transform=`translateY(${(1-ct)*60}px)`;
   ['prev','side','tap'].forEach(id=>{$(id).style.filter=`blur(${ct*3}px)`;$(id).style.opacity=(id==='tap'?$(id).style.opacity:1)*(1-ct*.65)});
+}
+// ---- characters ----
+const segSvg=mountChar($('seg'),'seg'), byteSvg=mountChar($('byte'),'byte');
+const TAUNT=S.taunt||'You will never find me.', WIN=S.win||'Impossible! Curse your clean code!';
+function chars(t){
+  // Sir Segfault: smug while the bug is hidden, panics during the fix, then flips onto his back when the checks pass
+  const sIn=seg(t,.3,.9); let mood='smug', talk=false, say='';
+  if(t>=T.fix) mood='panic';
+  if(t>=T.pass) mood=t<T.pass+.6?'hurt':'dead';
+  if(t>.9&&t<T.why-.3){say=TAUNT; talk=t<.9+TAUNT.length*.055;}
+  if(t>=T.cta+.3){say=WIN; talk=t<T.cta+.3+WIN.length*.055; mood='dead';}
+  poseChar(segSvg,t,mood,talk,1.3);
+  const flip=seg(t,T.pass+.6,T.pass+1.1);   // rolls onto his back
+  const shake=t>=T.fix&&t<T.pass?Math.sin(t*40)*2:0;
+  $('seg').style.opacity=sIn; $('seg').style.transform=`translate(${shake}px,${(1-sIn)*-30+flip*14}px) rotate(${flip*180}deg)`;
+  const b=$('segBub'), bo=say?clamp((t-(say===WIN?T.cta+.3:.9))/.25):0; $('segSay').textContent=say; b.style.opacity=bo; b.style.transform=`scale(${.9+.1*bo})`; b.style.transformOrigin='90% 0';
+  // Byte: watches the mission, thinks then explains WHY, talks through the FIX, cheers on the PASS
+  let bm='idle', bt=false;
+  if(t>=T.why&&t<T.fix){bm='think'; bt=t>T.why+.5&&t<T.fix-.6;}
+  else if(t>=T.fix&&t<T.pass){bm='think'; bt=t<T.pass-.5;}
+  else if(t>=T.pass) bm='happy';
+  poseChar(byteSvg,t,bm,bt,0);
+  const sd=$('side').getBoundingClientRect(), hop=t>=T.pass&&t<T.pass+.5?Math.sin((t-T.pass)/.5*Math.PI)*16:0;
+  const bIn=seg(t,T.spot,T.spot+.6);
+  Object.assign($('byte').style,{left:(sd.right-176)+'px',top:(sd.top-118-hop)+'px',opacity:bIn*(1-seg(t,T.cta,T.cta+.5))});
 }
 window.render=render;
 </script></body></html>
