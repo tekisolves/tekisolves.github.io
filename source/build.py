@@ -515,6 +515,17 @@ def products_page():
     </div></div>
   </div>
 </section>
+<section class="band band-cream" aria-labelledby="cat-bundle">
+  <div class="wrap cols">
+    <div class="reveal"><img src="assets/bundle/interview-bundle-card.webp" width="800" height="450" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:14px;border:1px solid var(--line)" alt="The Interview Bundle cover: an armoured guardian between an elephant and a rooster under a lime and gold eclipse"></div>
+    <div class="section-head reveal d1"><span class="eyebrow">Save with both</span><h2 id="cat-bundle">The Interview Bundle</h2>
+    <p class="lede">Both guides in one download: 60 React and TypeScript questions, each with the answer, what the interviewer is checking, the common wrong answer and the follow-ups. €55 instead of €61.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.4rem">
+      <a class="btn btn-primary" href="https://tekisolve.gumroad.com/l/yfmisx" target="_blank" rel="noopener">Get the bundle (€55)</a>
+      <a class="btn btn-outline" href="labs/">Try the 20 free labs first</a>
+    </div></div>
+  </div>
+</section>
 <section class="band">
   <div class="wrap"><div class="section-head reveal"><h2>Not quite what you had in mind?</h2>
   <p class="lede">Tell us what you’re trying to do. We’re curious about the problems people need solved.</p>
