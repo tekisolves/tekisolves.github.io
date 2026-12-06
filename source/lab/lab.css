@@ -181,12 +181,12 @@
 .lab-panel.has-mascot{position:relative}
 .lab-mascot{position:absolute;right:.9rem;top:-42px;z-index:2;pointer-events:none}
 .lab-mascot-art{position:relative;width:88px;height:88px}
-.lab-mascot.pop .lab-mascot-art{animation:mascotpop .32s cubic-bezier(.2,1.5,.4,1)}
+.lab-mascot.pop .lab-mascot-poke{animation:mascotpop .32s cubic-bezier(.2,1.5,.4,1)}
 @keyframes mascotpop{from{transform:scale(.88)}to{transform:scale(1)}}
 .lab-mascot-say{position:absolute;right:calc(100% + .4rem);bottom:45%;width:max-content;max-width:min(15rem,58vw);margin:0;padding:.55rem .7rem;border-radius:10px 10px 2px 10px;background:#0b0e0c;border:1px solid rgba(178,221,49,.45);
   color:var(--fg);font:500 .78rem/1.4 var(--sans);box-shadow:0 10px 24px -10px rgba(0,0,0,.6);opacity:0;transform:translateY(4px);transition:opacity .2s,transform .2s var(--ease)}
 .lab-mascot.talking .lab-mascot-say{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.lab-mascot.pop .lab-mascot-art{animation:none}.lab-mascot-say{transition:none}}
+@media (prefers-reduced-motion:reduce){.lab-mascot.pop .lab-mascot-poke{animation:none}.lab-mascot-say{transition:none}}
 
 /* ---------- Sir Segfault, the bug (lab-nemesis.js), inside the Bug HP box ---------- */
 .lab-boss.has-nemesis{display:grid;grid-template-columns:auto 1fr;column-gap:.8rem;align-items:center}
@@ -207,7 +207,6 @@
 .lab-mascot-poke,.lab-nemesis-poke{position:relative;display:block;padding:0;margin:0;border:0;background:none;cursor:pointer;border-radius:8px;-webkit-tap-highlight-color:transparent}
 .lab-mascot-poke{pointer-events:auto}
 .lab-mascot-poke:focus-visible,.lab-nemesis-poke:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
-.lab-mascot-poke:hover .lab-mascot-art,.lab-nemesis-poke:hover .lab-nemesis-art{transform:translateY(-2px)}
 .lab-mascot-poke:active .lab-mascot-art{transform:scale(.92,.86)}
 .lab-nemesis-poke.poked{animation:nemesispoke .3s cubic-bezier(.3,1.6,.5,1)}
 @keyframes nemesispoke{0%{transform:scale(1.12,.82)}100%{transform:none}}
@@ -271,3 +270,31 @@
 .lab-nemesis-art{position:relative}
 .lab-boss.has-nemesis .lab-boss-top{flex-wrap:nowrap;white-space:nowrap}
 @media (max-width:640px){.lab-nemesis-art{width:56px;height:56px}.lab-boss.has-nemesis{column-gap:.6rem}.lab-nemesis-name{padding-right:.3rem;letter-spacing:.02em}.lab-boss.has-nemesis .lab-boss-top{letter-spacing:.06em}}
+
+/* ---------- float and react (lab-art.js adds .tk-motion and .tk-floaty) ----------
+   Hover, focus or a tap lifts the character and lets it bob; leaving lets it settle back softly.
+   Each mood gets a body move on .tk-motion: a hop for happy, a wobble for oops, a lean for think, and so on. */
+.lab-mascot-poke,.lab-nemesis-poke{transition:translate .55s cubic-bezier(.22,1,.36,1)}
+.lab-mascot-poke:hover,.lab-mascot-poke:focus-visible,.lab-mascot-poke.tk-floaty,
+.lab-nemesis-poke:hover,.lab-nemesis-poke:focus-visible,.lab-nemesis-poke.tk-floaty{translate:0 -7px}
+.lab-mascot-poke::before,.lab-nemesis-poke::before{transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .55s}
+.lab-mascot-poke:hover::before,.lab-mascot-poke.tk-floaty::before,.lab-nemesis-poke:hover::before,.lab-nemesis-poke.tk-floaty::before{transform:scale(1.14);opacity:1}
+.lab-mascot-art,.lab-nemesis-art{animation:tkbob 2.6s ease-in-out infinite paused}
+.lab-mascot-poke:hover .lab-mascot-art,.lab-mascot-poke:focus-visible .lab-mascot-art,.lab-mascot-poke.tk-floaty .lab-mascot-art,
+.lab-nemesis-poke:hover .lab-nemesis-art,.lab-nemesis-poke:focus-visible .lab-nemesis-art,.lab-nemesis-poke.tk-floaty .lab-nemesis-art{animation-play-state:running}
+@keyframes tkbob{0%,100%{translate:0 0}50%{translate:0 -4px}}
+.tk-char .tk-motion{transform-box:view-box;transform-origin:60px 116px}
+.tk-char[data-mood=happy] .tk-motion{animation:tkhop .62s cubic-bezier(.3,1.4,.5,1)}
+.tk-char[data-mood=oops] .tk-motion{animation:tkwobble .7s ease-in-out}
+.tk-char[data-mood=think] .tk-motion{animation:tklean 1.5s ease-in-out}
+.tk-char[data-mood=smug] .tk-motion{animation:tksmug 1.2s ease-in-out}
+.tk-char[data-mood=hurt] .tk-motion{animation:tkflinch .55s cubic-bezier(.3,1.4,.5,1)}
+.tk-char[data-mood=panic] .tk-motion{animation:tkjitter .6s linear}
+@keyframes tkhop{25%{transform:translateY(1px) scale(1.06,.93)}55%{transform:translateY(-9px) scale(.97,1.04)}82%{transform:translateY(0) scale(1.03,.97)}}
+@keyframes tkwobble{20%{transform:rotate(-6deg)}45%{transform:rotate(5deg)}70%{transform:rotate(-2.5deg)}}
+@keyframes tklean{35%,70%{transform:rotate(4deg) translateX(1px)}}
+@keyframes tksmug{30%,70%{transform:rotate(-5deg) scale(1.03)}}
+@keyframes tkflinch{18%{transform:translateX(-4px) rotate(-5deg) scale(.93)}}
+@keyframes tkjitter{10%,50%,90%{transform:translateX(-2px)}30%,70%{transform:translateX(2px)}}
+@media (prefers-reduced-motion:reduce){.lab-mascot-poke,.lab-nemesis-poke,.lab-mascot-poke::before,.lab-nemesis-poke::before{transition:none}
+  .lab-mascot-poke:hover,.lab-mascot-poke.tk-floaty,.lab-nemesis-poke:hover,.lab-nemesis-poke.tk-floaty{translate:none}}

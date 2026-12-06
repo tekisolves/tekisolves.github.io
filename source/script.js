@@ -418,3 +418,26 @@
   })},{rootMargin:'-48% 0px -48% 0px'});
   secs.forEach(function(s){io.observe(s)});
 })();
+
+/* shooting stars: two or three rare, small streaks in a few special places (style.css .sky).
+   Pure CSS animation once placed; nothing runs for reduced-motion users. */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const spots = [['.hero', 3], ['.lab-hero', 2], ['.page-hero-lost', 2], ['.site-footer', 1]];
+  let n = 0;
+  spots.forEach(([sel, count]) => {
+    const host = document.querySelector(sel);
+    if (!host) return;
+    const sky = document.createElement('div');
+    sky.className = 'sky'; sky.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < count; i++, n++) {
+      const s = document.createElement('i');
+      // spread them out: upper part of the area, varied angle, long cycles, staggered starts
+      s.style.cssText = `--x:${(8 + Math.random() * 55).toFixed(1)}%;--y:${(4 + Math.random() * 38).toFixed(1)}%;` +
+        `--a:${(16 + Math.random() * 18).toFixed(1)}deg;--t:${(13 + Math.random() * 7).toFixed(1)}s;--d:${(1.5 + n * 4.2 + Math.random() * 2).toFixed(1)}s`;
+      sky.appendChild(s);
+    }
+    host.classList.add('has-sky');
+    host.prepend(sky);
+  });
+})();

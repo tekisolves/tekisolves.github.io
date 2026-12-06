@@ -14,6 +14,18 @@
   function rig(name, host) {
     host.insertAdjacentHTML('beforeend', ART[name]);
     var svg = host.lastElementChild, blinkT = 0, talkT = 0, lookT = 0;
+    // One wrapper group for whole-body motion (hops, wobbles, flinches), so it never fights the face or the flip.
+    var motion = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    motion.setAttribute('class', 'tk-motion');
+    Array.prototype.slice.call(svg.childNodes).forEach(function (n) { if (n.nodeName !== 'defs') motion.appendChild(n); });
+    svg.appendChild(motion);
+    // Hover floats them (CSS); a tap or click floats them for a moment too, so phones get it as well.
+    var floatT = 0;
+    host.addEventListener('click', function () {
+      host.classList.add('tk-floaty'); clearTimeout(floatT);
+      floatT = setTimeout(function () { host.classList.remove('tk-floaty'); }, 2600);
+    });
+    LOOKERS.push(svg);
     function blink() {
       if (!REDUCED && svg.isConnected) {
         svg.classList.add('blink'); setTimeout(function () { svg.classList.remove('blink'); }, 130);
@@ -27,7 +39,11 @@
     }).observe(svg);
     return {
       el: svg,
-      mood: function (m) { svg.setAttribute('data-mood', m); },
+      mood: function (m) {
+        svg.setAttribute('data-mood', m);
+        // restart the body move, so the same mood twice still gets a reaction
+        if (!REDUCED) { motion.style.animation = 'none'; motion.getBoundingClientRect(); motion.style.animation = ''; }
+      },
       talk: function (ms) {
         clearTimeout(talkT); if (REDUCED) return;
         svg.classList.add('talk'); talkT = setTimeout(function () { svg.classList.remove('talk'); }, Math.min(ms, 2600));
@@ -47,6 +63,24 @@
         }
       }
     };
+  }
+  /* Eyes follow the pointer a little (mouse and pen only; touch has no hover). One listener for every character. */
+  var LOOKERS = [];
+  if (!REDUCED && window.matchMedia && matchMedia('(pointer: fine)').matches) {
+    var px = 0, py = 0, queued = false;
+    addEventListener('pointermove', function (e) {
+      px = e.clientX; py = e.clientY;
+      if (queued) return; queued = true;
+      requestAnimationFrame(function () {
+        queued = false;
+        LOOKERS.forEach(function (svg) {
+          if (svg.classList.contains('tk-paused') || svg.getAttribute('data-mood') === 'dead') return;
+          var r = svg.getBoundingClientRect(), dx = px - (r.left + r.width / 2), dy = py - (r.top + r.height / 2), d = Math.hypot(dx, dy) || 1;
+          svg.style.setProperty('--look-x', (dx / d * Math.min(2.2, d / 60)).toFixed(2) + 'px');
+          svg.style.setProperty('--look-y', (dy / d * Math.min(1.6, d / 60)).toFixed(2) + 'px');
+        });
+      });
+    }, { passive: true });
   }
   window.TekiArt = { rig: rig, names: Object.keys(ART) };
 })();
