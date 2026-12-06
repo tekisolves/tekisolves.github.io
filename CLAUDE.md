@@ -57,6 +57,12 @@ Owner: Teki Solves. No personal name anywhere on the site or in posts (owner's r
 - Both characters are buttons: poke Byte for a tip that fits the lab and the step (`TIPS` in lab-mascot.js); poke Sir Segfault for a comeback (`on: 'poke'` rules, which escalate with repeat pokes and change when he's beaten).
 - Copy-paste rule (lab-hud.js): pasting is allowed, no shame, but costs 5 XP, at most 3 times per challenge. Caught: keyboard, menu and long-press paste, drag and drop, and big one-go inserts from phone keyboards. Moving your own code is free.
 - Scrollbars are styled site-wide in `style.css` (thin, lime thumb). Don't add default-looking scroll areas.
+- Float and react: `lab-art.js` wraps each character in `.tk-motion` and adds `.tk-floaty` on tap. Hover, focus or a tap lifts and bobs them (lab.css); each mood plays a body move (hop, wobble, lean, smug, flinch, jitter). Eyes follow a mouse pointer (not touch).
+- Lab pages and the Labs hub skip the first-visit splash, so campaign clicks land straight on the bug.
+
+## Site touches
+- Shooting stars: `script.js` adds a `.sky` (2 to 3 rare streaks) to the home hero, `.lab-hero`, the 404 hero and the footer. CSS in style.css; off for reduced motion.
+- On phones the cookie banner is a thin bar (text and buttons only) so it never hides the page's main button.
 
 ## Campaigns
 - Read `.github/social/CAMPAIGNS.md` before planning one. The HUD art generator is in `.github/social/hud/`.
