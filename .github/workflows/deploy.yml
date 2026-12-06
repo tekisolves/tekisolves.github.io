@@ -34,6 +34,7 @@ jobs:
         working-directory: source
         env:
           TEKI_EMAIL: ${{ secrets.TEKI_EMAIL }}
+          BEACON_URL: ${{ vars.BEACON_URL }}
         run: python3 build.py
       - name: SEO guard (blocks the deploy if a critical rule fails)
         run: python3 .github/seo-bot/seo_bot.py check --dist source/dist
@@ -81,6 +82,7 @@ jobs:
       - name: Record this deploy in SEO-CHANGELOG.md
         env:
           TEKI_EMAIL: ${{ secrets.TEKI_EMAIL }}
+          BEACON_URL: ${{ vars.BEACON_URL }}
         run: |
           (cd source && python3 build.py)
           python3 .github/seo-bot/seo_bot.py check --dist source/dist > /tmp/check.txt || true
@@ -108,6 +110,7 @@ jobs:
         working-directory: source
         env:
           TEKI_EMAIL: ${{ secrets.TEKI_EMAIL }}
+          BEACON_URL: ${{ vars.BEACON_URL }}
         run: python3 build.py
       - name: Tell search engines what changed (IndexNow)
         run: python3 .github/seo-bot/seo_bot.py indexnow --dist source/dist --site https://tekisolves.github.io

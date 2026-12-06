@@ -1,0 +1,28 @@
+name: Engagement beacon
+
+# Deploys the free, cookie-free engagement Worker (.github/beacon) to Cloudflare.
+# Uses the same secrets as the admin dashboard. The token also needs:
+#   Account > Workers Scripts > Edit, and Account > Account Analytics > Read.
+# After the first run, copy the workers.dev URL into the repo variable BEACON_URL.
+
+on:
+  push:
+    branches: [main]
+    paths: [".github/beacon/**", ".github/workflows/beacon.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy the Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "No Cloudflare secrets yet, skipping."; exit 0; fi
+          cd .github/beacon && npx --yes wrangler@4 deploy

@@ -1,0 +1,211 @@
+/* Teki Lab console: the handheld-style game view (lab-ds.js builds it from the lab's own panels).
+   Rules (see .github/LAB-UI-STANDARD.md): fits one screen, no page scroll while playing; touch targets 44px;
+   text scales with --ds-text; 4.5:1 contrast (7:1 in high contrast); motion off in calm mode and for reduced motion. */
+
+body.ds-on{--ds-text:1}
+body.ds-on .lab-hero .lab-hud,body.ds-on .lab-hero .lab-map{margin:0}
+body.ds-on .lab-hero{padding-block:clamp(1.6rem,4vw,2.6rem) .9rem}
+body.ds-on .lab-hero .lede{max-width:62ch}
+
+/* ---------- the shell ---------- */
+.ds{--hdr:72px;scroll-margin-top:calc(var(--hdr) + 8px);position:relative;display:grid;gap:10px;box-sizing:border-box;
+  height:clamp(560px,calc(100dvh - var(--hdr) - 28px),980px);
+  grid-template-rows:minmax(0,.92fr) auto minmax(0,1.08fr);
+  padding:12px;border-radius:30px;
+  background:
+    radial-gradient(120% 70% at 50% -10%,rgba(178,221,49,.10),transparent 60%),
+    linear-gradient(160deg,#252c27 0%,#161b18 55%,#0f1210 100%);
+  border:1px solid #303832;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 -2px 0 rgba(0,0,0,.6),0 30px 60px -30px rgba(0,0,0,.8),0 0 0 6px rgba(16,19,17,.6);
+  font-size:calc(1rem * var(--ds-text))}
+/* power light and the engraved name */
+.ds::before{content:"";position:absolute;left:22px;top:50%;width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime);opacity:.9;z-index:3}
+.ds::after{content:"TEKI LAB";position:absolute;right:26px;top:50%;transform:translateY(-50%);font:600 .62rem var(--mono);letter-spacing:.32em;color:rgba(244,243,237,.28);z-index:3;pointer-events:none}
+
+/* ---------- the two screens ---------- */
+.ds-screen{position:relative;display:flex;flex-direction:column;min-height:0;min-width:0;border-radius:18px;
+  background:#0b0e0c;border:2px solid #050605;
+  box-shadow:inset 0 0 0 1px rgba(178,221,49,.10),inset 0 10px 30px rgba(0,0,0,.55)}
+.ds-top{overflow:hidden}
+.ds-bottom{overflow:visible;z-index:2}   /* Byte peeks over the hinge */
+
+/* top: status bar */
+.ds-bar{display:flex;align-items:center;gap:8px;padding:8px 8px 6px}
+.ds .lab-hud{flex:1;margin:0;padding:.35rem .7rem;border-radius:12px;gap:.2rem 1rem;min-width:0}
+.ds .lab-hud small{font-size:calc(.66rem * var(--ds-text))}
+.ds .lab-hud .rank{font-size:calc(.95rem * var(--ds-text))}
+.ds-icon{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);
+  background:#121713;color:var(--fg);font:700 1.15rem var(--mono);cursor:pointer;transition:transform .12s var(--ease),border-color .12s}
+.ds-icon:hover{border-color:var(--lime)}.ds-icon:active{transform:translateY(1px) scale(.97)}
+.ds-icon:focus-visible,.ds-btn:focus-visible,.ds-start:focus-visible,.ds-tabs button:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.ds-exit{display:none}
+.ds-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* top: the stage (live result) */
+.ds-stage{flex:1 1 46%;min-height:0;display:flex;padding:0 8px}
+.ds-stage>.lab-panel{flex:1;display:flex;flex-direction:column;min-height:0;padding:0;border:0;background:none}
+.ds-stage>.lab-panel>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ds-stage .lab-arena{flex:1;min-height:0;height:auto;border-radius:12px;overflow:auto}
+.ds-stage>.ts-sees{overflow:auto;padding:.6rem .75rem;border-radius:12px;background:#0b0e0c;border:1px dashed rgba(178,221,49,.25)}
+.ds-stage>.ts-sees>h2{position:static;width:auto;height:auto;clip:auto;font:600 .7rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--lime);margin:0 0 .4rem}
+.ds-stage .lab-world{padding:.25rem .2rem 0}
+
+/* top: the talk box (mission, then Sir Segfault and the checks), like a game dialogue box */
+.ds-talk{flex:1 1 54%;min-height:0;overflow:auto;margin:8px;padding:.2rem .15rem;border-radius:12px;
+  border:1px solid rgba(244,243,237,.14);background:linear-gradient(180deg,rgba(26,32,28,.95),rgba(11,14,12,.95));scroll-behavior:smooth}
+.ds-talk>.lab-panel{border:0;background:none;padding:.7rem .8rem}
+.ds-talk .lab-mission h2{font-size:calc(1.2rem * var(--ds-text))}
+.ds-talk .lab-mission p{font-size:calc(1rem * var(--ds-text));line-height:1.55}
+.ds-talk>.lab-panel+.lab-panel{border-top:1px dashed rgba(244,243,237,.12)}
+.ds-talk .lab-checks{font-size:calc(.85rem * var(--ds-text))}
+
+/* hinge: the SPOT, WHY, FIX, PASS steps */
+.ds-hinge{position:relative;padding:0 34px;min-width:0}
+.ds-hinge .lab-steps{margin:0}
+.ds-hinge .lab-steps ol{gap:6px}
+.ds-hinge .lab-steps li{padding:.35rem .55rem;min-height:0}
+.ds-hinge .lab-steps-tip{display:none}
+
+/* bottom: the code */
+.ds-bottom>.lab-panel{flex:1;display:flex;flex-direction:column;min-height:0;padding:.6rem .6rem .7rem;border:0;background:none}
+.ds-bottom>.lab-panel>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ds-bottom .lab-code{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.ds-bottom .lab-code .CodeMirror{flex:1 1 0;height:0;min-height:0;font-size:calc(.9rem * var(--ds-text))}
+.ds-bottom .lab-code .CodeMirror-scroll{min-height:0}   /* lab.css gives phones a 16rem editor; inside the console the screen sets the height */
+.ds-bottom .lab-keys{flex:none;flex-wrap:nowrap;overflow-x:auto;margin:.5rem 0 .3rem;scrollbar-width:thin}
+.ds-bottom .lab-keys button{flex:none;min-height:44px}
+.ds-bottom .lab-actions{flex:none;margin-top:.2rem;align-items:center}
+.ds-bottom #labRun{flex:1 1 auto;min-height:48px;font-size:calc(1rem * var(--ds-text))}
+.ds-bottom #labHint,.ds-bottom #labReset{min-height:44px}
+.ds-bottom .lab-hints{flex:none;max-height:6.5em;overflow:auto}
+.ds-bottom .lab-error{flex:none;max-height:7em;overflow:auto}
+
+/* ---------- overlays: menu and "bug defeated" sit over the console ---------- */
+.ds-overlay{position:absolute;inset:10px;z-index:8;display:none;flex-direction:column;overflow:auto;border-radius:22px;padding:clamp(1rem,3vw,1.6rem);
+  background:radial-gradient(90% 60% at 50% 0%,rgba(178,221,49,.13),transparent 60%),rgba(11,14,12,.97);border:1px solid rgba(178,221,49,.25);
+  box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.ds.ds-menu-open .ds-title,.ds.ds-won .ds-win{display:flex}
+.ds-title-top{display:flex;justify-content:space-between;align-items:center}
+.ds-chip{font:600 .7rem var(--mono);letter-spacing:.28em;color:var(--lime);padding:.35rem .6rem;border:1px solid rgba(178,221,49,.4);border-radius:99px}
+.ds-logo{margin:clamp(.6rem,3vh,1.6rem) 0 .2rem;font:700 clamp(2.4rem,9vw,4.6rem)/.95 var(--display);letter-spacing:-.04em;text-align:center}
+.ds-logo b{color:var(--lime)}
+.ds-tag{margin:0;text-align:center;color:var(--muted);font:500 calc(.85rem * var(--ds-text)) var(--mono);letter-spacing:.08em}
+.ds-start{align-self:center;margin:1rem 0 1.2rem;min-height:52px;padding:.8rem 2.2rem;border-radius:999px;border:0;cursor:pointer;
+  background:var(--lime);color:#101311;font:800 calc(1rem * var(--ds-text)) var(--display);letter-spacing:.14em;text-transform:uppercase;
+  box-shadow:0 0 0 6px rgba(178,221,49,.15),0 10px 30px -8px rgba(178,221,49,.6);animation:dspulse 2.2s ease-in-out infinite}
+@keyframes dspulse{50%{box-shadow:0 0 0 12px rgba(178,221,49,.06),0 10px 30px -8px rgba(178,221,49,.6)}}
+.ds-tabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:.9rem}
+.ds-tabs button,.ds-btn{min-height:44px;padding:.5rem 1rem;border-radius:12px;border:1px solid var(--line);background:#121713;color:var(--fg);
+  font:600 calc(.85rem * var(--ds-text)) var(--sans);cursor:pointer}
+.ds-tabs button[aria-pressed="true"],.ds-btn[aria-pressed="true"]{border-color:var(--lime);color:var(--lime);background:rgba(178,221,49,.08)}
+.ds-pane{max-width:640px;width:100%;margin:0 auto}
+.ds-pane .lab-map{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;overflow:visible}
+.ds-pane .lab-node{min-height:56px}
+.ds-other{margin:1rem 0 0;text-align:center;font:500 calc(.85rem * var(--ds-text)) var(--mono)}
+.ds-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ds-stats div{padding:.7rem .6rem;border-radius:12px;border:1px solid var(--line);background:#121713;text-align:center}
+.ds-stats small{display:block;font:500 .66rem var(--mono);letter-spacing:.14em;color:var(--muted)}
+.ds-stats b{font:700 calc(1.25rem * var(--ds-text)) var(--display);color:var(--fg)}
+.ds-lab{display:grid;grid-template-columns:8.5rem 1fr auto;align-items:center;gap:.7rem;margin-top:.8rem;font-size:calc(.9rem * var(--ds-text))}
+.ds-lab i{height:10px;border-radius:99px;background:linear-gradient(90deg,var(--lime) var(--p),#0b0e0c var(--p));border:1px solid var(--line)}
+.ds-lab small{font:500 .75rem var(--mono);color:var(--muted)}
+.ds-note,.ds-save p{color:var(--muted);font-size:calc(.85rem * var(--ds-text))}
+.ds-row{display:flex;flex-wrap:wrap;gap:8px;margin:.6rem 0}
+.ds-code,.ds-paste{width:100%;box-sizing:border-box;min-height:44px;padding:.6rem .7rem;border-radius:10px;border:1px solid var(--line);background:#0b0e0c;color:var(--fg);font:500 .8rem var(--mono)}
+.ds-label{margin:.2rem 0 0;font:600 .7rem var(--mono);letter-spacing:.16em;color:var(--muted)}
+.ds-switch{display:flex;align-items:center;gap:.7rem;min-height:44px;font-size:calc(.95rem * var(--ds-text));cursor:pointer}
+.ds-switch input{width:22px;height:22px;accent-color:var(--lime)}
+.ds-msg{color:var(--lime)!important}
+
+/* bug defeated: fills the bottom screen */
+.ds-win{justify-content:flex-start;inset:0 0 var(--ds-actions-h,72px) 0;border-radius:16px 16px 12px 12px}
+.ds-win-head{display:flex;justify-content:space-between;align-items:baseline;margin:0 3rem .6rem 0}
+.ds-win-head b{font:800 clamp(1.4rem,5vw,2.2rem) var(--display);letter-spacing:.04em;color:var(--sun)}
+.ds-win-head span{font:500 .7rem var(--mono);letter-spacing:.2em;color:var(--muted)}
+.ds-win-close{position:absolute;top:14px;right:14px}
+.ds-win .lab-win{margin:0;border:0;background:none;padding:0}
+
+/* ---------- layouts ---------- */
+/* Wide screens and phones on their side: the two screens sit side by side, the hinge between them. */
+@media (min-width:900px) and (orientation:landscape),(max-height:520px) and (orientation:landscape){
+  .ds{grid-template-rows:none;grid-template-columns:minmax(0,1fr) auto minmax(0,1.12fr)}
+  .ds::before{left:50%;top:16px;transform:translateX(-50%)}
+  .ds::after{top:auto;bottom:16px;right:auto;left:50%;transform:translateX(-50%) rotate(0);writing-mode:vertical-rl}
+  .ds-hinge{padding:40px 0;display:flex;align-items:center;width:clamp(56px,6vw,78px)}
+  .ds-hinge .lab-steps{width:100%}
+  .ds-hinge .lab-steps ol{display:flex;flex-direction:column}
+  .ds-hinge .lab-steps li{flex-direction:column;align-items:center;text-align:center;padding:.4rem .2rem}
+  .ds-hinge .lab-steps li span{font-size:.62rem}
+}
+@media (max-height:520px) and (orientation:landscape){.ds{height:calc(100dvh - 16px);min-height:0}.ds-talk{flex-basis:40%}}
+@media (max-width:600px){
+  .ds{padding:8px;border-radius:22px;gap:8px;height:calc(100dvh - var(--hdr) - 12px);min-height:520px;grid-template-rows:minmax(0,1fr) auto minmax(0,1fr)}
+  .ds-bar{padding:6px 6px 4px;gap:6px}
+  .ds .lab-hud{flex-wrap:nowrap;padding:.3rem .55rem;gap:.6rem}
+  .ds .lab-hud #labNext,.ds .lab-hud>div:first-child small{display:none}
+  .ds .lab-hud .xpwrap{min-width:0;flex:1 1 auto}
+  .ds .lab-hud #labCleared{white-space:nowrap}
+  .ds-stage{flex-basis:60%;padding:0 6px}
+  .ds-talk{flex-basis:40%;margin:6px}
+  .ds-talk>.lab-panel{padding:.55rem .65rem}
+  .ds-bottom>.lab-panel{padding:.45rem .45rem .5rem}
+  .ds-bottom .lab-actions{flex-wrap:nowrap;gap:6px}
+  .ds-bottom #labHint,.ds-bottom #labReset{padding:.45rem .6rem;font-size:.78rem;white-space:nowrap}
+  .ds-bottom .lab-keys{margin:.4rem 0 .25rem}
+  .ds::before,.ds::after{display:none}
+  .ds-hinge{padding:0}
+  .ds-hinge .lab-steps li b{display:none}
+  .ds-stats{grid-template-columns:repeat(2,1fr)}
+  .ds-lab{grid-template-columns:1fr auto}.ds-lab i{grid-column:1/-1;grid-row:2}
+}
+
+/* play mode: the console is the whole screen, like a handheld */
+body.ds-play{overflow:hidden}
+body.ds-play .site-header{display:none}
+body.ds-play .ds{position:fixed;inset:0;z-index:60;height:100dvh;min-height:0;border-radius:0;
+  padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+body.ds-play .ds-exit{display:grid}
+/* keyboard open on a phone: the top screen shrinks to a status strip so the code has room */
+body.ds-typing .ds{grid-template-rows:auto auto minmax(0,1fr)}
+body.ds-typing .ds-stage,body.ds-typing .ds-talk,body.ds-typing .ds-hinge{display:none}
+
+/* ---------- comfort settings ---------- */
+body.ds-contrast{--muted:#DCE2DC;--line:#8A948C}
+body.ds-contrast .ds-screen{border-color:#F4F3ED}
+body.ds-contrast .ds-talk{background:#000;border-color:#F4F3ED}
+body.ds-contrast .lab-checks li{color:#F4F3ED}
+body.ds-calm .ds *,body.ds-calm .ds{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){.ds-start{animation:none}}
+
+/* Wide screens: Byte's speech drops below his head so the sticky site header never clips it */
+@media (min-width:900px){.ds .lab-mascot-say{bottom:auto;top:58%}}
+
+/* Short landscape phones: shrink the menu so Levels fit without scrolling far */
+@media (orientation:landscape) and (max-height:520px){
+  .ds-title .ds-logo{font-size:clamp(1.6rem,7vh,2.4rem)}
+  .ds-title .ds-start{padding:.6rem 1.4rem;font-size:.95rem}
+  .ds-title .ds-tabs button{padding:.4rem .8rem;font-size:.85rem}
+}
+
+/* Short landscape phones (about 390px tall): one compact row of HUD, smaller type, Byte stays inside */
+@media (orientation:landscape) and (max-height:520px){
+  .ds .lab-hud{flex-wrap:nowrap;padding:.25rem .5rem;gap:.5rem}
+  .ds .lab-hud #labNext,.ds .lab-hud>div:first-child small{display:none}
+  .ds .lab-hud .xpwrap{min-width:0;flex:1 1 auto}
+  .ds .lab-hud #labCleared{white-space:nowrap}
+  .ds-icon{width:40px;height:40px}
+  .ds-stage{flex-basis:55%}
+  .ds-talk{font-size:.85rem}
+  .ds .lab-steps button,.ds .lab-steps>*{padding:.3rem .4rem;font-size:.7rem}
+  .ds-bottom .lab-code .CodeMirror{font-size:calc(.8rem * var(--ds-text))}
+  .ds-bottom .lab-actions button,.ds-bottom #labRun{min-height:44px;padding:.4rem .9rem;font-size:.95rem}
+  .ds .lab-mascot{top:-6px;right:.4rem}
+  .ds .lab-mascot-art{width:56px;height:56px}
+  .ds .lab-mascot-say{bottom:auto;top:70%;max-width:13rem;font-size:.75rem}
+}
+@media (orientation:landscape) and (max-height:520px){
+  .ds-bottom .lab-actions{flex-wrap:nowrap;gap:6px}
+  .ds-bottom .lab-actions button{flex:0 0 auto;padding:.4rem .7rem;font-size:.85rem}
+  .ds-bottom #labRun{flex:1 1 auto}
+  .ds-bottom .lab-keys button{min-height:40px;min-width:40px}
+}
