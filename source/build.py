@@ -19,6 +19,10 @@ def asset_ver(name):
     """Short content hash so browsers fetch the new file after every change (no stale CSS)."""
     return hashlib.sha1(open(os.path.join(HERE, name), "rb").read()).hexdigest()[:8]
 CSS_V, JS_V = asset_ver("style.css"), asset_ver("script.js")
+# Engagement beacon (.github/beacon): cookie-free time-on-page and scroll depth. Off unless BEACON_URL is set.
+BEACON_URL = os.environ.get("BEACON_URL", "").strip()
+BEACON_TAG = (f'<script src="beacon.js?v={asset_ver("beacon.js")}" data-url="{html.escape(BEACON_URL)}" defer></script>'
+              if BEACON_URL.startswith("https://") else "")
 
 def has(path):
     return os.path.exists(os.path.join(HERE, path))
@@ -229,7 +233,7 @@ def shell(path, title, desc, body, current="", robots="index, follow", og_image=
 </div>
 <div class="reticle" id="reticle" aria-hidden="true"><i></i></div>
 <div class="toast" id="achv" role="status" aria-live="polite" hidden><span class="toast-ico" aria-hidden="true">◆</span><div><b>Achievement unlocked: Explorer</b><span>You've seen the whole base. The free sprite sample is on the <a href="blog/">blog</a>.</span></div></div>
-<script src="script.js?v={JS_V}" defer></script>
+<script src="script.js?v={JS_V}" defer></script>{BEACON_TAG}
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "416d294b2e514c8f9a1c0ec0acf85f44"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
@@ -859,6 +863,11 @@ def relocate(page, path):
                   lambda m: f'{m.group(1)}{up}{m.group(2)}"', page)
 
 
+def clean_home_links(page):
+    """Link to "/" (or "../"), never ".../index.html", so analytics counts the homepage as one page."""
+    return re.sub(r'(\shref=")((?:\.\./)*)index\.html"', lambda m: f'{m.group(1)}{m.group(2) or "./"}"', page)
+
+
 # ---------- React Lab: free interactive interview challenges ----------
 def react_lab():
     path = "react-interview-lab/index.html"
@@ -933,8 +942,9 @@ def react_lab():
 <script src="lab/lab-fx.js?v={asset_ver('lab/lab-fx.js')}" defer></script>
 <script src="lab/lab-art.js?v={asset_ver('lab/lab-art.js')}" defer></script>
 <script src="lab/lab-mascot.js?v={asset_ver('lab/lab-mascot.js')}" defer></script>
-<script src="lab/lab-nemesis.js?v={asset_ver('lab/lab-nemesis.js')}" defer></script>"""
-    head = f'<link rel="stylesheet" href="lab/vendor/codemirror/codemirror.min.css?v={asset_ver("lab/vendor/codemirror/codemirror.min.css")}"><link rel="stylesheet" href="lab/lab.css?v={asset_ver("lab/lab.css")}">' + crumbs_data
+<script src="lab/lab-nemesis.js?v={asset_ver('lab/lab-nemesis.js')}" defer></script>
+<script src="lab/lab-ds.js?v={asset_ver('lab/lab-ds.js')}" defer></script>"""
+    head = f'<link rel="stylesheet" href="lab/vendor/codemirror/codemirror.min.css?v={asset_ver("lab/vendor/codemirror/codemirror.min.css")}"><link rel="stylesheet" href="lab/lab.css?v={asset_ver("lab/lab.css")}"><link rel="stylesheet" href="lab/lab-ds.css?v={asset_ver("lab/lab-ds.css")}">' + crumbs_data
     return path, shell(path, "React Interview Practice: Fix the Bug Challenges | Teki Solves",
         "Free React interview practice. Fix real React bugs in your browser, watch the result live and pass the checks. No sign-up, works on your phone.",
         body, current="react-interview-lab/", head_extra=head)
@@ -1019,8 +1029,9 @@ def ts_lab():
 <script src="lab/lab-fx.js?v={asset_ver('lab/lab-fx.js')}" defer></script>
 <script src="lab/lab-art.js?v={asset_ver('lab/lab-art.js')}" defer></script>
 <script src="lab/lab-mascot.js?v={asset_ver('lab/lab-mascot.js')}" defer></script>
-<script src="lab/lab-nemesis.js?v={asset_ver('lab/lab-nemesis.js')}" defer></script>"""
-    head = f'<link rel="stylesheet" href="lab/vendor/codemirror/codemirror.min.css?v={asset_ver("lab/vendor/codemirror/codemirror.min.css")}"><link rel="stylesheet" href="lab/lab.css?v={asset_ver("lab/lab.css")}"><link rel="stylesheet" href="lab/ts-lab.css?v={asset_ver("lab/ts-lab.css")}">' + crumbs_data
+<script src="lab/lab-nemesis.js?v={asset_ver('lab/lab-nemesis.js')}" defer></script>
+<script src="lab/lab-ds.js?v={asset_ver('lab/lab-ds.js')}" defer></script>"""
+    head = f'<link rel="stylesheet" href="lab/vendor/codemirror/codemirror.min.css?v={asset_ver("lab/vendor/codemirror/codemirror.min.css")}"><link rel="stylesheet" href="lab/lab.css?v={asset_ver("lab/lab.css")}"><link rel="stylesheet" href="lab/lab-ds.css?v={asset_ver("lab/lab-ds.css")}"><link rel="stylesheet" href="lab/ts-lab.css?v={asset_ver("lab/ts-lab.css")}">' + crumbs_data
     return path, shell(path, "TypeScript Interview Practice: Fix the Bug | Teki Solves",
         "Free TypeScript interview practice. Fix real type bugs in your browser, watch the real compiler react live and pass the checks. No sign-up.",
         body, current="typescript-interview-lab/", head_extra=head, og_image="assets/ts-lab/og.png")
@@ -1074,7 +1085,7 @@ def labs_hub():
   }});
 }})();
 </script>"""
-    head = (f'<link rel="stylesheet" href="lab/lab.css?v={asset_ver("lab/lab.css")}">'
+    head = (f'<link rel="stylesheet" href="lab/lab.css?v={asset_ver("lab/lab.css")}"><link rel="stylesheet" href="lab/lab-ds.css?v={asset_ver("lab/lab-ds.css")}">'
             f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>' + crumbs_data)
     return path, shell(path, "Free Interview Labs: React and TypeScript | Teki Solves",
         "Free React and TypeScript interview practice. Fix real bugs in your browser, pass the checks and earn XP. No sign-up, works on your phone.",
@@ -1084,7 +1095,7 @@ def labs_hub():
 if os.path.exists(OUT):
     shutil.rmtree(OUT)
 os.makedirs(OUT)
-for f in ("style.css", "script.js", "site.webmanifest"):
+for f in ("style.css", "script.js", "beacon.js", "site.webmanifest"):
     shutil.copy(os.path.join(HERE, f), OUT)
 shutil.copytree(os.path.join(HERE, "assets"), os.path.join(OUT, "assets"))
 shutil.copytree(os.path.join(HERE, "lab"), os.path.join(OUT, "lab"))   # React Lab scripts and styles
@@ -1097,7 +1108,7 @@ for src, title in (("privacy-policy.html", "Privacy Policy"), ("cookie-policy.ht
         s = open(os.path.join(HERE, "..", src), encoding="utf-8").read()
         if SITE_URL and 'rel="canonical"' not in s:   # add the SEO tags the old copy lacks
             s = s.replace("</head>", f'{canon(src)}<meta property="og:url" content="{page_url(src)}"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">\n</head>', 1)
-        open(os.path.join(OUT, src), "w", encoding="utf-8").write(s)
+        open(os.path.join(OUT, src), "w", encoding="utf-8").write(clean_home_links(s))
 for p in products:
     pages[p["slug"]] = product_page(p)
 posts = blog_posts()
@@ -1114,7 +1125,7 @@ path, content = labs_hub()
 pages[path] = content
 for name, content in pages.items():
     os.makedirs(os.path.dirname(os.path.join(OUT, name)), exist_ok=True)
-    open(os.path.join(OUT, name), "w", encoding="utf-8").write(relocate(content, name))
+    open(os.path.join(OUT, name), "w", encoding="utf-8").write(clean_home_links(relocate(content, name)))
 open(os.path.join(OUT, "blog", "feed.xml"), "w", encoding="utf-8").write(blog_feed(posts))
 
 for f in os.listdir(HERE):   # IndexNow key file (public by design), used by the SEO bot after each deploy

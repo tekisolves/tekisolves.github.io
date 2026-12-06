@@ -60,6 +60,16 @@ Owner: Teki Solves. No personal name anywhere on the site or in posts (owner's r
 - Float and react: `lab-art.js` wraps each character in `.tk-motion` and adds `.tk-floaty` on tap. Hover, focus or a tap lifts and bobs them (lab.css); each mood plays a body move (hop, wobble, lean, smug, flinch, jitter). Eyes follow a mouse pointer (not touch).
 - Lab pages and the Labs hub skip the first-visit splash, so campaign clicks land straight on the bug.
 
+## Lab console (both labs)
+- `source/lab/lab-ds.js` + `lab-ds.css` turn each Lab into a one-screen, two-screen handheld (result, mission and checks on top; steps on the hinge; code and controls below). Follow `.github/LAB-UI-STANDARD.md` for any Lab change.
+- Title menu (Levels, Your run, Settings), phone full-screen play mode (✕ exits), keyboard-aware layout, settings `tk-ds-settings-v1`, run stats `tk-run-v1`.
+- Save code `?run=TEKI-...` holds XP and cleared ids only and merges, never overwrites. Share card is a 1200x630 canvas.
+- Plan for the 12 Bugs of Christmas: `.github/CHRISTMAS-BUGS-PLAN.md` (waiting for the owner's yes).
+
+## Analytics
+- Cloudflare Web Analytics on every page, plus the cookie-free engagement beacon (`source/beacon.js` + `.github/beacon/`, setup in its README). On only when the repo variable `BEACON_URL` is set. Results on the admin dashboard. GPC and DNT switch it off; the privacy policy describes it.
+- Home links are always `/` or `../`, never `index.html` (`clean_home_links()` in build.py), so analytics counts the homepage as one page.
+
 ## Site touches
 - Shooting stars: `script.js` adds a `.sky` (2 to 3 rare streaks) to the home hero, `.lab-hero`, the 404 hero and the footer. CSS in style.css; off for reduced motion.
 - On phones the cookie banner is a thin bar (text and buttons only) so it never hides the page's main button.

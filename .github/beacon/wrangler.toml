@@ -1,0 +1,9 @@
+# Deployed by .github/workflows/beacon.yml with the same Cloudflare secrets as the admin dashboard.
+name = "teki-beacon"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[[analytics_engine_datasets]]
+binding = "BEACON"
+dataset = "teki_engagement"

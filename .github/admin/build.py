@@ -80,6 +80,52 @@ def job_health(now):
     return rows
 
 
+def cf_sql(query):
+    """Analytics Engine SQL API (free). Returns rows, or None without Cloudflare secrets."""
+    tok, acc = os.environ.get("CF_TOKEN"), os.environ.get("CF_ACCOUNT")
+    if not tok or not acc:
+        return None
+    req = urllib.request.Request(f"https://api.cloudflare.com/client/v4/accounts/{acc}/analytics_engine/sql",
+                                 data=query.encode(), headers={"Authorization": f"Bearer {tok}"})
+    try:
+        return json.load(urllib.request.urlopen(req, timeout=30)).get("data", [])
+    except Exception as e:
+        print("analytics engine:", e)
+        return None
+
+
+def engagement():
+    """Last 7 days from the beacon: reading time and scroll per page, and how each Lab challenge is going."""
+    w = "timestamp > NOW() - INTERVAL '7' DAY"
+    pages = cf_sql(f"""SELECT blob1 AS path, SUM(_sample_interval) AS views,
+        SUM(_sample_interval * double1) / SUM(_sample_interval) AS secs,
+        SUM(_sample_interval * double2) / SUM(_sample_interval) AS scroll
+        FROM teki_engagement WHERE blob2 = 'page' AND {w}
+        GROUP BY path ORDER BY views DESC LIMIT 15 FORMAT JSON""")
+    devices = cf_sql(f"""SELECT blob3 AS device, SUM(_sample_interval) AS views FROM teki_engagement
+        WHERE blob2 = 'page' AND {w} GROUP BY device ORDER BY views DESC FORMAT JSON""")
+    lab = cf_sql(f"""SELECT blob4 AS item, blob2 AS kind, SUM(_sample_interval) AS n FROM teki_engagement
+        WHERE blob2 LIKE 'lab-%' AND blob4 != '' AND {w} GROUP BY item, kind FORMAT JSON""")
+    if pages is None:
+        return "<p class='muted'>No engagement data yet. It appears once the beacon Worker is live and BEACON_URL is set (see .github/beacon/README.md).</p>"
+    if not pages:
+        return "<p class='muted'>The beacon is live but nothing came in during the last 7 days.</p>"
+    rows = "".join(f"<tr><td>{E(r['path'])}</td><td>{int(float(r['views']))}</td><td>{float(r['secs']):.0f}s</td><td>{float(r['scroll']):.0f}%</td></tr>" for r in pages)
+    out = "<table><tr><td class='muted'>Page</td><td class='muted'>Views</td><td class='muted'>Read time</td><td class='muted'>Scrolled</td></tr>" + rows + "</table>"
+    if devices:
+        out += "<p class='muted'>Devices: " + ", ".join(f"{E(d['device'])} {int(float(d['views']))}" for d in devices) + "</p>"
+    if lab:
+        by = {}
+        for r in lab:
+            by.setdefault(r["item"], {})[r["kind"]] = int(float(r["n"]))
+        out += "<table><tr><td class='muted'>Challenge</td><td class='muted'>Started</td><td class='muted'>Passed</td><td class='muted'>Hints</td><td class='muted'>Pass rate</td></tr>"
+        for item, k in sorted(by.items(), key=lambda x: -x[1].get("lab-start", 0)):
+            st, ps = k.get("lab-start", 0), k.get("lab-pass", 0)
+            out += f"<tr><td>{E(item)}</td><td>{st}</td><td>{ps}</td><td>{k.get('lab-hint', 0)}</td><td>{(100 * ps // st) if st else 0}%</td></tr>"
+        out += "</table><p class='muted'>A low pass rate with many hints means the challenge is too hard or the hint is unclear.</p>"
+    return out
+
+
 def seo_summary(path):
     if not path or not os.path.exists(path):
         return None, [], []
@@ -146,6 +192,7 @@ def build(seo_path, out_dir):
 <h2>Next 14 days</h2><div class="card"><table>{cal_rows}</table></div>
 <h2>Blog</h2><div class="card"><table>{blog_rows}</table></div>
 <h2>Content plan</h2>{plan_rows or "<div class='card good'>Plan complete.</div>"}
+<h2>Engagement (7 days)</h2><div class="card">{engagement()}</div>
 <h2>SEO check</h2><div class="card">{seo_block}</div>
 <h2>Automations</h2><div class="card"><table>{job_rows}</table></div>
 <h2>Shortcuts</h2><div class="card">
