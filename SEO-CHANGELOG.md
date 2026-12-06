@@ -2,6 +2,12 @@
 
 Newest first. Updated automatically after every deploy.
 
+## 2026-12-06 21:03 UTC: Products: The Interview Bundle (€55) (PR #55)
+
+- (no details in the commit message)
+- Areas changed: Images, Page templates and SEO tags
+- SEO check after deploy: 37 pages checked, 0 critical problems, 0 minor warnings
+
 ## 2026-12-06 20:30 UTC: Explore and earn: a page per challenge, no dead ends, Bug of the week (PR #54)
 
 - (no details in the commit message)
