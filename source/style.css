@@ -890,3 +890,49 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,figcaption,blockquote,.np,.np-meta{overflow-w
   8%,100%{opacity:0;transform:rotate(var(--a,24deg)) translateX(calc(var(--run,240px) * 1.25)) scaleX(.6)}}
 @media(max-width:700px){.sky i{--len:72px;--run:160px}}
 @media(prefers-reduced-motion:reduce){.sky{display:none}}
+
+/* ---------- Next mission cards: every page ends with somewhere to go ---------- */
+.missions{padding-top:2.5rem;padding-bottom:3rem}
+.mission-row{display:grid;gap:1rem;margin-top:1rem}
+@media(min-width:760px){.mission-row{grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}}
+.mission-card{position:relative;display:flex;flex-direction:column;gap:.45rem;padding:1.2rem 1.25rem;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,rgba(178,221,49,.07),transparent 50%),var(--surface);color:var(--fg);text-decoration:none;transition:border-color .25s var(--ease),transform .25s var(--ease)}
+.mission-card:hover,.mission-card:focus-visible{border-color:rgba(178,221,49,.5);transform:translateY(-2px)}
+.mission-kicker{font:500 .68rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+.mission-card b{font:700 1.2rem/1.2 var(--display)}
+.mission-blurb{color:var(--muted);font-size:.95rem}
+.mission-card .card-cta{margin-top:auto;color:var(--lime);font:500 .8rem var(--mono)}
+
+/* ---------- Pagination for series (blog posts, lab challenges) ---------- */
+.pager{display:grid;grid-template-columns:1fr auto 1fr;gap:1rem;align-items:center;margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--line)}
+.pager a{display:flex;flex-direction:column;gap:.2rem;color:var(--fg);text-decoration:none;min-height:44px}
+.pager a[rel=next]{text-align:right}
+.pager small{font:500 .7rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--lime)}
+.pager b{font-weight:600}
+.pager-count{font:500 .7rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:center}
+@media(max-width:560px){.pager{grid-template-columns:1fr 1fr}.pager-count{grid-column:1/-1;grid-row:1}}
+
+/* ---------- Challenge pages and the crawlable list under each lab ---------- */
+.challenge-body h2{margin-top:2rem;font-size:1.35rem}
+.challenge-code{overflow:auto;padding:1rem 1.2rem;border:1px solid var(--line);border-radius:12px;background:#0b0e0c;font:400 .88rem/1.55 var(--mono);color:#dfe6dc}
+.challenge-body details{margin-top:.6rem;padding:.8rem 1rem;border:1px solid var(--line);border-radius:10px}
+.challenge-body summary{cursor:pointer;min-height:28px;color:var(--lime);font-weight:600}
+.challenge-cta{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-top:1.4rem}
+.muted-note,.guide-note{color:var(--muted);font-size:.92rem}
+.guide-note{margin-top:1.5rem}
+.xmas-tag{font:500 .75rem var(--mono);letter-spacing:.12em;color:var(--sun);margin-bottom:.4rem}
+.challenge-index h2{font-size:1.4rem;margin:.4rem 0 1rem}
+.challenge-list{list-style:none;padding:0;display:grid;gap:.5rem}
+@media(min-width:760px){.challenge-list{grid-template-columns:1fr 1fr}}
+.challenge-list a{display:grid;grid-template-columns:auto 1fr;gap:.1rem .7rem;padding:.75rem 1rem;border:1px solid var(--line);border-radius:10px;color:var(--fg);text-decoration:none;min-height:44px}
+.challenge-list a:hover{border-color:rgba(178,221,49,.5)}
+.challenge-list b{grid-row:span 2;font:500 .75rem var(--mono);color:var(--lime);align-self:center}
+.challenge-list span{grid-column:2;color:var(--muted);font-size:.85rem}
+.home-labs{padding-top:3rem}
+.continue-strip{display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;margin-bottom:1.6rem;padding:1rem 1.2rem;border:1px solid rgba(178,221,49,.5);border-radius:14px;background:rgba(178,221,49,.08);color:var(--fg);text-decoration:none;min-height:44px}
+.continue-strip[hidden]{display:none}
+.continue-strip .card-cta{margin-left:auto;color:var(--lime);font:500 .85rem var(--mono)}
+
+/* Bug of the week sign-up */
+.sub-strip{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center;justify-content:space-between;margin-top:2rem;padding:1.2rem 1.3rem;border:1px dashed rgba(242,182,61,.55);border-radius:14px;background:rgba(242,182,61,.06)}
+.sub-strip div{display:flex;flex-direction:column;gap:.3rem;max-width:34rem}
+.sub-strip b{font:700 1.15rem/1.25 var(--display)}

@@ -24,6 +24,8 @@ jobs:
         run: |
           today=$(date -u +%F)
           due=$(grep -lE "^date: *$today" source/blog/*.md 2>/dev/null | xargs -r grep -L -E "^draft: *(true|yes|1)" || true)
-          if [ -z "$due" ]; then echo "No post goes live today."; exit 0; fi
+          # Christmas bugs: a challenge with unlock: '<today>' gets its own page today.
+          due="$due$(grep -l "unlock: '$today'" source/lab/lab.js source/lab/ts-challenges.js 2>/dev/null || true)"
+          if [ -z "$due" ]; then echo "Nothing goes live today."; exit 0; fi
           echo "Going live today:"; echo "$due"
           gh api -X POST "repos/${{ github.repository }}/actions/workflows/deploy.yml/dispatches" -f ref=main

@@ -112,7 +112,17 @@ LABS = [
      "topics": ["any vs unknown", "Exhaustive checks", "Generics", "The ! operator"],
      "guide": "https://tekisolve.gumroad.com/l/typescript-interview-questions", "guide_name": "TypeScript interview guide"},
 ]
-LAB_CHALLENGES = 10   # per lab; the lab tests check each lab really has this many
+# Every challenge from the lab files (lab-src/export-challenges.cjs reads them), so pages stay in step with the labs.
+import subprocess
+CHALLENGES = json.loads(subprocess.run(["node", os.path.join(HERE, "..", "lab-src", "export-challenges.cjs"), os.path.join(HERE, "lab")],
+                                       check=True, capture_output=True, text=True).stdout)
+TODAY = __import__("datetime").datetime.now(__import__("datetime").timezone.utc).date().isoformat()
+def is_open(c):
+    """Christmas bugs stay off the site until their day (blog-scheduler.yml redeploys that morning)."""
+    return not c.get("unlock") or c["unlock"] <= TODAY
+def lab_challenges(key):
+    return [c for c in CHALLENGES if c["lab"] == key and is_open(c)]
+LAB_CHALLENGES = {l["key"]: len(lab_challenges(l["key"])) for l in LABS}   # open challenges per lab
 
 # Each item is (href, label), or a group: {"href", "label", "children": [(href, label, blurb)]}.
 NAV = [
@@ -336,6 +346,31 @@ def home():
   </div>
 </section>
 
+<section class="band home-labs" aria-labelledby="labs-h">
+  <div class="wrap">
+    <a class="continue-strip" id="continueRun" href="labs/" hidden><span class="mission-kicker">Welcome back</span><b data-continue-text>Continue your run</b><span class="card-cta" aria-hidden="true">Continue →</span></a>
+    <p class="eyebrow">// FREE INTERVIEW LABS</p>
+    <h2 id="labs-h" style="margin-top:.6rem">Fix real interview bugs in your browser.</h2>
+    <p class="lede" style="max-width:44rem">{sum(LAB_CHALLENGES.values())} React and TypeScript bugs that interviewers really ask about. Edit the code, watch it run, pass the checks, earn XP. Free, no sign-up, works on your phone.</p>
+    <div class="mission-row">{"".join(f"""<a class="mission-card" href="{h}"><span class="mission-kicker">{esc(k)}</span><b>{esc(t)}</b><span class="mission-blurb">{esc(b)}</span><span class="card-cta" aria-hidden="true">Play free →</span></a>""" for h, k, t, b in LAB_MISSIONS)}</div>
+    {subscribe_strip()}
+  </div>
+</section>
+<script>
+/* Returning players: show their progress and send them straight back in. Reads only this browser's own saves. */
+(function () {{
+  var labs = [['tk-react-lab-v1', 'react-interview-lab/', 'React Lab'], ['tk-ts-lab-v1', 'typescript-interview-lab/', 'TypeScript Lab']], best = null, total = 0;
+  labs.forEach(function (l) {{
+    var s = {{}}; try {{ s = JSON.parse(localStorage.getItem(l[0])) || {{}}; }} catch (e) {{}}
+    var n = Object.keys(s.done || {{}}).length; total += n;
+    if (s.xp && (!best || s.xp > best.xp)) best = {{ xp: s.xp, href: l[1], name: l[2] }};
+  }});
+  var el = document.getElementById('continueRun'); if (!best || !el) return;
+  el.href = best.href; el.hidden = false;
+  el.querySelector('[data-continue-text]').textContent = total + (total === 1 ? ' bug' : ' bugs') + ' fixed so far. Pick up the ' + best.name + ' where you left off.';
+}})();
+</script>
+
 <section class="band" aria-labelledby="principles-h">
   <div class="wrap">
     <div class="section-head reveal"><span class="eyebrow">How we think</span><h2 id="principles-h">Three habits behind everything we make.</h2></div>
@@ -485,7 +520,7 @@ def products_page():
   <p class="lede">Tell us what you’re trying to do. We’re curious about the problems people need solved.</p>
   <p><a class="btn btn-outline" href="contact.html">Get in touch</a></p></div></div>
 </section>
-''', current="products.html")
+''' + next_missions(LAB_MISSIONS + [("blog/", "Read", "The blog", "Game dev tutorials with tested code.")], "Keep exploring"), current="products.html")
 
 def product_page(p):
     ok = [x for x in p.get("previewImages", []) if has(x)]
@@ -615,7 +650,7 @@ def product_page(p):
   <div class="cta-actions">{store_btn(buy_label)}<a class="link-arrow" href="products.html">All products</a></div></div></div>
 </section>
 </div>
-''', current="products.html", og_image=p.get("ogImage",""), head_extra=head_extra)
+''' + next_missions([("blog/", "Learn", "Game dev tutorials", "Phaser walkthroughs that use real sprites."), ("products.html", "Shop", "All products", "Game assets and interview guides.")], "Keep exploring"), current="products.html", og_image=p.get("ogImage",""), head_extra=head_extra)
 
 def about():
     return shell("about.html", "About Teki Solves | An independent digital product shop",
@@ -638,7 +673,7 @@ def about():
 </div></section>
 <section class="band band-cream"><div class="wrap cols">
   <div class="reveal stack"><span class="eyebrow">What we make</span><h2>A growing collection of useful digital creations.</h2></div>
-  <div class="prose reveal d1"><p>Our work can include game assets, software tools, coding products, educational material, digital assets and digital art. Our current product focus is game assets, while the wider scope remains open as the right ideas take shape.</p></div>
+  <div class="prose reveal d1"><p>Right now that means three things. Free <a href="labs/">interview labs</a> where you fix real <a href="react-interview-lab/">React</a> and <a href="typescript-interview-lab/">TypeScript</a> bugs in your browser. <a href="products.html">Game assets</a> like Retro Arsenal, and interview guides that go deeper than the labs. And a <a href="blog/">blog</a> of practical game dev tutorials, written from real work.</p></div>
 </div></section>
 <section class="band"><div class="wrap cols">
   <div class="reveal stack"><span class="eyebrow">How we think about products</span><h2>Problem → product → learning.</h2></div>
@@ -648,8 +683,7 @@ def about():
   <div class="reveal stack"><span class="eyebrow">Where we’re going</span><h2>Technology, design and storytelling belong together.</h2></div>
   <div class="prose reveal d1"><p>Digital products are our current focus. Over time, Teki Solves aims to explore a wider creative space where technology, design and storytelling meet, including games, creative arts and hardware innovation as resources allow.</p></div>
 </div></section>
-<section class="band"><div class="wrap"><div class="section-head reveal"><h2>See what we’re making.</h2><p><a class="btn btn-primary" href="products.html">See the products</a></p></div></div></section>
-''', current="about.html")
+''' + next_missions(LAB_MISSIONS + [("blog/", "Read", "The blog", "Game dev tutorials with tested code.")], "Start here"), current="about.html")
 
 def contact():
     return shell("contact.html", "Contact | Teki Solves",
@@ -703,7 +737,7 @@ def contact():
     </div>
   </div>
 </section>
-''', current="contact.html")
+''' + next_missions(LAB_MISSIONS + [("products.html", "Shop", "Products", "Game assets and interview guides.")], "While you wait"), current="contact.html")
 
 def legal(src, out, current_title):
     s = open(os.path.join(LEGACY, src), encoding="utf-8").read()
@@ -715,9 +749,9 @@ def legal(src, out, current_title):
     return shell(out, f"{current_title} | Teki Solves", desc, body)
 
 def not_found():
-    return shell("404.html", "Page not found | Teki Solves", "That page could not be found.", '''
+    return shell("404.html", "Page not found | Teki Solves", "That page could not be found. Try a free interview lab, the blog or the products instead.", '''
 <section class="page-hero page-hero-lost"><div class="wrap"><span class="eyebrow">404</span><h1 style="margin-top:1rem">That page wandered off.</h1>
-<p class="lede">Even the Solver takes a wrong turn sometimes. Let’s get you somewhere useful.</p><p style="margin-top:1.6rem"><a class="btn btn-primary" href="products.html">Explore products</a></p></div></section>''', robots="noindex")
+<p class="lede">Even the Solver takes a wrong turn sometimes. Let’s get you somewhere useful.</p><p style="margin-top:1.6rem"><a class="btn btn-primary" href="labs/">Play a free lab</a></p></div></section>''' + next_missions(LAB_MISSIONS + [("products.html", "Shop", "Products", "Game assets and interview guides.")], "Try one of these"), robots="noindex")
 
 # ---------- blog ----------
 # Posts are Markdown files in source/blog/<slug>.md with a small header:
@@ -814,9 +848,10 @@ def post_page(p):
   <div class="post-body">{p["html"]}</div>
   {made}
   <aside class="author-box" aria-label="About the author"><p class="eyebrow">Written by</p><p><strong><a href="about.html">{esc(AUTHOR["display"])}</a></strong>. {esc(AUTHOR["bio"])}</p></aside>
+  {p.get("pager", "")}
   <p style="margin-top:2rem"><a class="link-arrow" href="blog/">← All posts</a></p>
 </div></div>
-</article>'''
+</article>''' + next_missions(p.get("missions", []) + [("retro-arsenal.html", "Made by Teki Solves", "Retro Arsenal", "15 sci-fi weapon sprites for your game."), ("blog/", "Read", "All posts", "More game dev tutorials.")])
     robots = "noindex" if (p["draft"] or p.get("scheduled")) else "index, follow"
     return path, shell(path, p.get("seo_title") or f'{p["title"]} | Teki Solves', p["description"], body, current="blog/",
                        robots=robots, og_image=image, head_extra=head, og_type="article")
@@ -935,6 +970,7 @@ def react_lab():
   </div>
   <noscript><p>This practice lab needs JavaScript to run your code.</p></noscript>
 </div></section>
+{challenge_list("react")}
 <script src="lab/lab-runtime.js?v={asset_ver('lab/lab-runtime.js')}" defer></script>
 <script src="lab/vendor/codemirror/codemirror.min.js?v={asset_ver('lab/vendor/codemirror/codemirror.min.js')}" defer></script>
 <script src="lab/lab.js?v={asset_ver('lab/lab.js')}" defer></script>
@@ -1022,6 +1058,7 @@ def ts_lab():
   <p class="ts-note">The lab runs the real TypeScript compiler in your browser. It uses TypeScript 6, the last version that can run in a browser: TypeScript 7 is native code, and type-checks the same way. Prefer React? Try the <a href="react-interview-lab/">free React Lab</a>.</p>
   <noscript><p>This practice lab needs JavaScript to run the TypeScript compiler.</p></noscript>
 </div></section>
+{challenge_list("ts")}
 <script src="lab/vendor/codemirror/codemirror.min.js?v={asset_ver('lab/vendor/codemirror/codemirror.min.js')}" defer></script>
 <script src="lab/ts-challenges.js?v={asset_ver('lab/ts-challenges.js')}" defer></script>
 <script src="lab/ts-lab.js?v={asset_ver('lab/ts-lab.js')}" data-v="{ts_v}" defer></script>
@@ -1044,7 +1081,7 @@ def labs_hub():
     def card(l):
         topics = "".join(f"<li>{esc(t)}</li>" for t in l["topics"])
         return f"""<article class="lab-card" data-lab-store="{l['store']}">
-    <div class="lab-card-top"><span class="lab-card-tech">{esc(l['tech'])}</span><span class="lab-card-progress" data-lab-progress>{LAB_CHALLENGES} bug hunts</span></div>
+    <div class="lab-card-top"><span class="lab-card-tech">{esc(l['tech'])}</span><span class="lab-card-progress" data-lab-progress data-total="{LAB_CHALLENGES[l['key']]}">{LAB_CHALLENGES[l['key']]} bug hunts</span></div>
     <h2><a href="{l['href']}">{esc(l['name'])}</a></h2>
     <p>{esc(l['tagline'])} {esc(l['engine'])}</p>
     <ul class="lab-card-topics" aria-label="Some of the topics">{topics}</ul>
@@ -1071,6 +1108,7 @@ def labs_hub():
     <li><b>03 · Fix</b><span>Edit the code. The result updates as you type.</span></li>
     <li><b>04 · Pass</b><span>Beat the checks, defeat the bug, then answer the interview follow-up.</span></li>
   </ol>
+  {subscribe_strip()}
 </div></section>
 <script>
 /* Each lab saves its own progress on this device. Show it here so you can pick up where you left off. */
@@ -1079,9 +1117,10 @@ def labs_hub():
     var done = 0;
     try {{ done = Object.keys((JSON.parse(localStorage.getItem(card.getAttribute('data-lab-store'))) || {{}}).done || {{}}).length; }} catch (e) {{}}
     if (!done) return;
-    card.querySelector('[data-lab-progress]').textContent = done + ' / {LAB_CHALLENGES} cleared';
-    card.querySelector('[data-lab-bar]').style.width = Math.round(done / {LAB_CHALLENGES} * 100) + '%';
-    card.querySelector('[data-lab-cta]').textContent = done >= {LAB_CHALLENGES} ? 'Play again' : 'Continue';
+    var prog = card.querySelector('[data-lab-progress]'), total = +prog.getAttribute('data-total');
+    prog.textContent = Math.min(done, total) + ' / ' + total + ' cleared';
+    card.querySelector('[data-lab-bar]').style.width = Math.min(100, Math.round(done / total * 100)) + '%';
+    card.querySelector('[data-lab-cta]').textContent = done >= total ? 'Play again' : 'Continue';
   }});
 }})();
 </script>"""
@@ -1090,6 +1129,103 @@ def labs_hub():
     return path, shell(path, "Free Interview Labs: React and TypeScript | Teki Solves",
         "Free React and TypeScript interview practice. Fix real bugs in your browser, pass the checks and earn XP. No sign-up, works on your phone.",
         body, current="labs/", head_extra=head)
+
+# ---------- Next mission: every page ends with somewhere useful to go (no dead ends) ----------
+def next_missions(items, title="Next mission"):
+    """items: [(href, kicker, title, blurb)]. Rendered as a row of cards at the end of a page."""
+    cards = "".join(f"""<a class="mission-card" href="{h}"><span class="mission-kicker">{esc(k)}</span>
+      <b>{esc(t)}</b><span class="mission-blurb">{esc(b)}</span><span class="card-cta" aria-hidden="true">Go →</span></a>""" for h, k, t, b in items)
+    return f'<section class="band missions" aria-label="{esc(title)}"><div class="wrap"><p class="eyebrow">// {esc(title.upper())}</p><div class="mission-row">{cards}</div></div></section>'
+
+SUBSCRIBE_URL = "https://tekisolve.gumroad.com/subscribe"
+def subscribe_strip():
+    """Bug of the week: free email via Gumroad's subscribe page (no extra service, no tracking scripts on our pages)."""
+    return (f'<aside class="sub-strip" aria-label="Bug of the week"><div><span class="mission-kicker">Free · Weekly</span>'
+            f'<b>Get one interview bug a week by email.</b><span class="mission-blurb">A real bug, the fix and why interviewers ask it. Unsubscribe any time.</span></div>'
+            f'<a class="btn btn-primary" href="{SUBSCRIBE_URL}" target="_blank" rel="noopener">Send me the bug of the week</a></aside>')
+
+LAB_MISSIONS = [(l["href"], f'Free · {l["tech"]}', l["name"], l["tagline"]) for l in LABS]
+
+# ---------- one page per lab challenge, so each interview question can be found on Google ----------
+def challenge_path(c):
+    lab = next(l for l in LABS if l["key"] == c["lab"])
+    return f'{lab["href"]}{c["id"]}/index.html', lab
+
+def challenge_list(key):
+    """Static list of every challenge in a lab: crawlable links under the console."""
+    items = "".join(f'<li><a href="{challenge_path(c)[0][:-10]}"><b>{esc(c["num"])}</b> {esc(c["title"])}<span>{esc(c["topic"])}</span></a></li>'
+                    for c in lab_challenges(key))
+    return f'<section class="band challenge-index" aria-label="Every challenge"><div class="wrap"><p class="eyebrow">// EVERY QUESTION IN THIS LAB</p><h2>Read any challenge first, then fix it live.</h2><ol class="challenge-list">{items}</ol></div></section>'
+
+def fit(text, limit):
+    """Cut text at a word boundary so it fits a length limit."""
+    if len(text) <= limit: return text
+    return text[:limit - 1].rsplit(" ", 1)[0].rstrip(",.;:") + "…"
+
+def challenge_page(c, seq, i):
+    path, lab = challenge_path(c)
+    here = path[:-10]
+    play = f'{lab["href"]}?c={c["id"]}'
+    lang = "TypeScript" if c["lab"] == "ts" else "React"
+    crumbs, crumbs_data = breadcrumbs([("index.html", "Home"), ("labs/", "Labs"), (lab["href"], lab["name"]), (here, c["title"])])
+    q = c["quiz"]
+    options = "".join(f"<li>{esc(o)}</li>" for o in q["options"])
+    hints = "".join(f"<li>{esc(h)}</li>" for h in c["hints"])
+    checks = "".join(f"<li>{esc(k)}</li>" for k in c["checks"])
+    prev_c, next_c = (seq[i - 1] if i > 0 else None), (seq[i + 1] if i + 1 < len(seq) else None)
+    pager = ('<nav class="pager" aria-label="More challenges">'
+             + (f'<a rel="prev" href="{challenge_path(prev_c)[0][:-10]}"><small>← Previous</small><b>{esc(prev_c["title"])}</b></a>' if prev_c else '<span></span>')
+             + f'<span class="pager-count">Challenge {i + 1} of {len(seq)}</span>'
+             + (f'<a rel="next" href="{challenge_path(next_c)[0][:-10]}"><small>Next →</small><b>{esc(next_c["title"])}</b></a>' if next_c else '<span></span>')
+             + '</nav>')
+    strong = f'<h2>What a strong answer sounds like</h2><p>{esc(c["seniorNote"])}</p>' if c["seniorNote"] else ""
+    xmas = '<p class="xmas-tag">❄ One of the 7 Bugs of Christmas</p>' if c["xmas"] else ""
+    body = f"""<section class="band lab-hero"><div class="wrap post-wrap">
+  {crumbs}
+  {xmas}<span class="eyebrow">{lang} interview question · {esc(c["num"])}</span>
+  <h1 style="margin-top:1rem">{esc(c["title"])}: {esc(c["topic"])}</h1>
+  <p class="lede">{esc(c["brief"])}</p>
+  <p class="challenge-cta"><a class="btn btn-primary" href="{play}">Fix it live in the {esc(lab["name"])}</a> <span class="muted-note">Free, no sign-up, runs in your browser.</span></p>
+</div></section>
+<section class="band"><div class="wrap post-wrap challenge-body">
+  <h2>The buggy code</h2>
+  <pre class="challenge-code"><code>{esc(c["starter"])}</code></pre>
+  <h2>What the checks test</h2>
+  <ul>{checks}</ul>
+  <h2>The interview follow-up</h2>
+  <p><strong>{esc(q["q"])}</strong></p>
+  <ol class="quiz-options">{options}</ol>
+  <details><summary>Show the answer</summary><p><strong>{esc(q["options"][q["answer"]])}</strong> {esc(q["explain"])}</p></details>
+  <h2>Stuck? Two hints</h2>
+  <details><summary>Show the hints</summary><ol>{hints}</ol></details>
+  {strong}
+  <p class="challenge-cta"><a class="btn btn-primary" href="{play}">Try the fix yourself</a></p>
+  <p class="guide-note">Want the full breakdown? Teki Solves wrote the <a href="{lab["guide"]}" target="_blank" rel="noopener" data-buy="{c["lab"]}-guide">{esc(lab["guide_name"])}</a>: what the interviewer is checking, the common wrong answer and the follow-ups.</p>
+  {subscribe_strip()}
+  {pager}
+</div></section>"""
+    schema = {"@context": "https://schema.org", "@type": "LearningResource", "name": f'{c["title"]}: {c["topic"]}',
+              "description": c["brief"], "learningResourceType": "Practice problem", "educationalLevel": "Intermediate",
+              "teaches": c["topic"], "isAccessibleForFree": True, "inLanguage": "en",
+              "provider": {"@type": "Organization", "name": "Teki Solves"}, **({"url": page_url(path)} if SITE_URL else {})}
+    head = (f'<link rel="stylesheet" href="lab/lab.css?v={asset_ver("lab/lab.css")}">'
+            f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>' + crumbs_data)
+    title = f'{c["title"]}: {lang} Interview Question'
+    if len(title) > 65: title = fit(f'{c["topic"]}: {lang} interview question', 65)
+    desc = fit(f'{lang} interview practice: {c["topic"]}. {c["brief"]}', 158)
+    missions = next_missions(([(challenge_path(next_c)[0][:-10], "Next challenge", next_c["title"], next_c["topic"])] if next_c else [])
+                             + [(play, "Play it", f'Fix {c["title"]} live', "Edit the code and watch the checks pass.")]
+                             + [m for m in LAB_MISSIONS if m[0] != lab["href"]])
+    return path, shell(path, title, desc, body + missions, current=lab["href"], head_extra=head)
+
+def challenge_pages():
+    out = {}
+    for l in LABS:
+        seq = lab_challenges(l["key"])
+        for i, c in enumerate(seq):
+            path, content = challenge_page(c, seq, i)
+            out[path] = content
+    return out
 
 # ---------- write ----------
 if os.path.exists(OUT):
@@ -1112,6 +1248,16 @@ for src, title in (("privacy-policy.html", "Privacy Policy"), ("cookie-policy.ht
 for p in products:
     pages[p["slug"]] = product_page(p)
 posts = blog_posts()
+live = [p for p in posts if not (p["draft"] or p.get("scheduled"))]
+live_sorted = sorted(live, key=lambda x: x["date"])   # oldest first: a reading order
+for i, p in enumerate(live_sorted):   # previous / next post, so a series reads like one
+    older, newer = (live_sorted[i - 1] if i else None), (live_sorted[i + 1] if i + 1 < len(live_sorted) else None)
+    p["pager"] = ('<nav class="pager" aria-label="More posts">'
+        + (f'<a rel="prev" href="blog/{older["slug"]}/"><small>← Older</small><b>{esc(older["title"])}</b></a>' if older else '<span></span>')
+        + f'<span class="pager-count">Post {i + 1} of {len(live_sorted)}</span>'
+        + (f'<a rel="next" href="blog/{newer["slug"]}/"><small>Newer →</small><b>{esc(newer["title"])}</b></a>' if newer else '<span></span>')
+        + '</nav>')
+    if newer: p["missions"] = [(f'blog/{newer["slug"]}/', "Read next", newer["title"], newer["description"])]
 for p in posts:
     path, content = post_page(p)
     pages[path] = content
@@ -1123,6 +1269,7 @@ path, content = ts_lab()
 pages[path] = content
 path, content = labs_hub()
 pages[path] = content
+pages.update(challenge_pages())
 for name, content in pages.items():
     os.makedirs(os.path.dirname(os.path.join(OUT, name)), exist_ok=True)
     open(os.path.join(OUT, name), "w", encoding="utf-8").write(clean_home_links(relocate(content, name)))

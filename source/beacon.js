@@ -35,6 +35,15 @@
   });
   addEventListener('pagehide', leave);   // closing or navigating away (some browsers skip visibilitychange)
 
+  // Money moments: clicks to a store (Gumroad, itch.io) and to the Bug of the week sign-up. Item = the product's slug.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var u; try { u = new URL(a.href); } catch (err) { return; }
+    if (!/(^|\.)(gumroad\.com|itch\.io)$/.test(u.hostname)) return;
+    var slug = (u.pathname.split('/').filter(Boolean).pop() || u.hostname.split('.')[0]).toLowerCase();
+    send(/subscribe/.test(u.pathname) ? 'subscribe-click' : 'buy-click', slug);
+  }, true);
+
   // Lab moments: which challenges people start, pass and need hints on.
   var started = {};
   addEventListener('teki:lab', function (e) {
