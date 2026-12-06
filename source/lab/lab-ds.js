@@ -17,8 +17,8 @@
   var $ = function (id) { return document.getElementById(id); };
   var LAB = /typescript/.test(location.pathname) ? 'ts' : 'react';
   var LABS = {   // the two labs share one "run" (one player profile)
-    react: { name: 'React Lab', href: '../react-interview-lab/', key: 'tk-react-lab-v1' },
-    ts: { name: 'TypeScript Lab', href: '../typescript-interview-lab/', key: 'tk-ts-lab-v1' }
+    react: { name: 'React Lab', href: '../react-interview-lab/', key: 'tk-react-lab-v1', total: 15 },
+    ts: { name: 'TypeScript Lab', href: '../typescript-interview-lab/', key: 'tk-ts-lab-v1', total: 12 }
   };
   var RANKS = [[0, 'Intern'], [150, 'Junior'], [500, 'Mid-level'], [1000, 'Senior'], [1600, 'Staff']];
   var RUN_KEY = 'tk-run-v1', SET_KEY = 'tk-ds-settings-v1';
@@ -162,11 +162,12 @@
     if (t === 'hint') blip('tap');
   });
   function profile() {
-    var out = { xp: 0, cleared: 0, total: 20, labs: {} };
+    var out = { xp: 0, cleared: 0, total: 0, xmas: 0, labs: {} };   // xmas: Christmas bugs cleared (7 in all)
     Object.keys(LABS).forEach(function (k) {
       var s = read(LABS[k].key), done = Object.keys(s.done || {});
       out.labs[k] = { xp: s.xp || 0, done: done, senior: done.filter(function (id) { return s.done[id] && s.done[id].senior; }).length };
-      out.xp += s.xp || 0; out.cleared += done.length;
+      out.xp += s.xp || 0; out.cleared += done.length; out.total += LABS[k].total;
+      out.xmas += done.filter(function (id) { return /^xmas-/.test(id); }).length;
     });
     out.rank = rankOf(out.xp); out.streak = streak();
     return out;
@@ -212,7 +213,12 @@
     g.fillStyle = '#F2B63D'; g.font = '700 54px "Space Grotesk", sans-serif'; g.fillText('Rank: ' + p.rank, 80, 320);
     g.fillStyle = '#C9CFC9'; g.font = '500 32px "DM Mono", monospace';
     g.fillText(p.xp + ' XP   ·   ' + p.streak + '-day streak', 80, 390);
-    g.fillText('React ' + p.labs.react.done.length + '/10   ·   TypeScript ' + p.labs.ts.done.length + '/10', 80, 440);
+    g.fillText('React ' + p.labs.react.done.length + '/' + LABS.react.total + '   ·   TypeScript ' + p.labs.ts.done.length + '/' + LABS.ts.total, 80, 440);
+    if (p.xmas >= 7) {   // the gold badge for clearing all 7 Bugs of Christmas
+      g.fillStyle = '#F2B63D'; g.beginPath(); g.arc(1010, 470, 92, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#101311'; g.textAlign = 'center'; g.font = '700 30px "Space Grotesk", sans-serif';
+      g.fillText('7 BUGS', 1010, 462); g.font = '500 20px "DM Mono", monospace'; g.fillText('OF CHRISTMAS', 1010, 494); g.textAlign = 'left';
+    } else if (p.xmas) { g.fillStyle = '#F2B63D'; g.font = '500 28px "DM Mono", monospace'; g.fillText('\u2744 Christmas bugs: ' + p.xmas + '/7', 80, 490); }
     g.fillStyle = '#A9B1AA'; g.font = '500 26px "DM Mono", monospace'; g.fillText('Free interview practice: tekisolves.github.io/labs', 80, 560);
     return c;
   }
@@ -253,7 +259,7 @@
       '<div><small>STREAK</small><b>' + p.streak + 'd</b></div><div><small>FIXED</small><b>' + p.cleared + '/' + p.total + '</b></div></div>' +
       Object.keys(LABS).map(function (k) {
         var l = p.labs[k];
-        return '<div class="ds-lab"><span>' + LABS[k].name + '</span><i style="--p:' + (l.done.length * 10) + '%"></i><small>' + l.done.length + '/10 · ' + l.senior + ' senior</small></div>';
+        return '<div class="ds-lab"><span>' + LABS[k].name + '</span><i style="--p:' + Math.round(l.done.length / LABS[k].total * 100) + '%"></i><small>' + l.done.length + '/' + LABS[k].total + ' · ' + l.senior + ' senior</small></div>';
       }).join('') +
       '<p class="ds-note">' + (bestHere ? 'Best times saved for ' + bestHere + ' bug' + (bestHere > 1 ? 's' : '') + ' here.' : 'Fix a bug to record your best time.') + '</p>' +
       '<div class="ds-row"><button type="button" class="ds-btn" data-act="share">Share my run</button><button type="button" class="ds-btn" data-act="save">Save code</button></div>' +

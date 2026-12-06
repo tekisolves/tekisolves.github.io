@@ -27,9 +27,13 @@
 
   /* ---------- pick the challenge (?c=<id>, default: first not yet cleared) ---------- */
   window.TekiTsLabChallenges = CHALLENGES.map(function (c) { return c.id; });   // used by the automated tests
+  // Christmas bugs open at 06:00 Irish time (UTC in December) on their day. Automated tests see them all.
+  function isOpen(c) { return !c.unlock || navigator.webdriver || Date.now() >= Date.parse(c.unlock + 'T06:00:00Z'); }
+  function opensOn(c) { return new Date(c.unlock + 'T12:00:00Z').toLocaleDateString('en-IE', { day: 'numeric', month: 'short' }); }
+  window.TekiLabOpen = CHALLENGES.filter(isOpen).map(function (c) { return c.id; });
   var wanted = new URLSearchParams(location.search).get('c');
-  var ch = CHALLENGES.filter(function (c) { return c.id === wanted; })[0] ||
-    CHALLENGES.filter(function (c) { return !state.done[c.id]; })[0] || CHALLENGES[0];
+  var ch = CHALLENGES.filter(function (c) { return c.id === wanted && isOpen(c); })[0] ||
+    CHALLENGES.filter(function (c) { return isOpen(c) && !state.done[c.id]; })[0] || CHALLENGES[0];
   var idx = CHALLENGES.indexOf(ch);
   // Shared with lab-hud.js (copy-paste rule) and lab-mascot.js (live feedback). Kept small on purpose.
   window.TekiLabApi = { id: ch.id,
@@ -53,13 +57,13 @@
     var box = $('labMap'); if (!box) return;
     box.innerHTML = '';
     CHALLENGES.forEach(function (c) {
-      var d = state.done[c.id], a = document.createElement('a');
-      a.href = '?c=' + c.id;
-      a.className = 'lab-node' + (c === ch ? ' current' : '') + (d ? ' done' : '') + (d && (d.senior || !c.senior) ? ' star' : '');
-      a.setAttribute('aria-label', c.num + ' ' + c.title + (d ? ', cleared' : ''));
+      var d = state.done[c.id], open = isOpen(c), a = document.createElement(open ? 'a' : 'span');
+      if (open) a.href = '?c=' + c.id;
+      a.className = 'lab-node' + (c.xmas ? ' xmas' : '') + (open ? '' : ' locked') + (c === ch ? ' current' : '') + (d ? ' done' : '') + (d && (d.senior || !c.senior) ? ' star' : '');
+      a.setAttribute('aria-label', c.num + ' ' + (open ? c.title + (d ? ', cleared' : '') : 'Christmas bug, opens ' + opensOn(c)));
       if (c === ch) a.setAttribute('aria-current', 'page');
       a.innerHTML = '<b></b><span></span>';
-      a.firstChild.textContent = c.num; a.lastChild.textContent = c.title.replace(/^The /, '');
+      a.firstChild.textContent = c.num; a.lastChild.textContent = open ? c.title.replace(/^The /, '') : 'Opens ' + opensOn(c);
       box.appendChild(a);
       if (c === ch) requestAnimationFrame(function () { box.scrollLeft = Math.max(0, a.offsetLeft - box.offsetLeft - 12); });
     });

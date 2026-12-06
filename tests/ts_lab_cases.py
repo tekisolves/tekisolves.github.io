@@ -391,4 +391,65 @@ type A = Unwrap<Promise<string>>;"""),
     ],
     "quiz": 1,
 },
+"xmas-gift-tags": {
+    "passes": [
+        ("JUNIOR FIX", """function tagGift(tag: `gift-${number}`): string {
+  return 'Tagged ' + tag;
+}
+const label = tagGift('gift-7');"""),
+        ("SENIOR BADGE", """type GiftTag = `gift-${number}`;
+function tagGift(tag: GiftTag): string {
+  return 'Tagged ' + tag;
+}
+const label = tagGift('gift-7');"""),
+    ],
+    "fails": [
+        ("prefix only", """function tagGift(tag: `gift-${string}`): string {
+  return 'Tagged ' + tag;
+}
+const label = tagGift('gift-7');"""),
+        ("runtime check only", """function tagGift(tag: string): string {
+  if (!/^gift-\\d+$/.test(tag)) throw new Error('bad tag');
+  return 'Tagged ' + tag;
+}
+const label = tagGift('gift-7');"""),
+    ],
+    "quiz": 1,
+},
+"xmas-sleigh-load": {
+    "passes": [
+        ("JUNIOR FIX", """function useSleighLoad() {
+  let count = 0;
+  const load = (gifts: number) => { count += gifts; return count; };
+  return [count, load] as const;
+}
+const [count, load] = useSleighLoad();
+const total: number = count;
+load(3);"""),
+        ("SENIOR BADGE", """function useSleighLoad(): [number, (gifts: number) => number] {
+  let count = 0;
+  const load = (gifts: number) => { count += gifts; return count; };
+  return [count, load];
+}
+const [count, load] = useSleighLoad();
+const total: number = count;
+load(3);"""),
+    ],
+    "fails": [
+        ("returns an object instead", """function useSleighLoad() {
+  let count = 0;
+  const load = (gifts: number) => { count += gifts; return count; };
+  return { count, load };
+}
+const { count, load } = useSleighLoad();
+const total: number = count;
+load(3);"""),
+        ("loose array type", """function useSleighLoad(): (number | ((gifts: number) => number))[] {
+  let count = 0;
+  const load = (gifts: number) => { count += gifts; return count; };
+  return [count, load];
+}"""),
+    ],
+    "quiz": 1,
+},
 }

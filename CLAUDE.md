@@ -64,7 +64,7 @@ Owner: Teki Solves. No personal name anywhere on the site or in posts (owner's r
 - `source/lab/lab-ds.js` + `lab-ds.css` turn each Lab into a one-screen, two-screen handheld (result, mission and checks on top; steps on the hinge; code and controls below). Follow `.github/LAB-UI-STANDARD.md` for any Lab change.
 - Title menu (Levels, Your run, Settings), phone full-screen play mode (✕ exits), keyboard-aware layout, settings `tk-ds-settings-v1`, run stats `tk-run-v1`.
 - Save code `?run=TEKI-...` holds XP and cleared ids only and merges, never overwrites. Share card is a 1200x630 canvas.
-- Plan for the 12 Bugs of Christmas: `.github/CHRISTMAS-BUGS-PLAN.md` (waiting for the owner's yes).
+- 7 Bugs of Christmas (19-25 Dec): `unlock`/`xmas` fields on a challenge lock it until 06:00 Irish time that day. Plan and list: `.github/CHRISTMAS-BUGS-PLAN.md`. Lab totals live in `LABS` in lab-ds.js (update when adding challenges).
 
 ## Analytics
 - Cloudflare Web Analytics on every page, plus the cookie-free engagement beacon (`source/beacon.js` + `.github/beacon/`, setup in its README). On only when the repo variable `BEACON_URL` is set. Results on the admin dashboard. GPC and DNT switch it off; the privacy policy describes it.
