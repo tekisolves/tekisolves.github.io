@@ -1,13 +1,13 @@
 // Teki Solves engagement beacon: a free Cloudflare Worker that stores anonymous page totals
 // in Workers Analytics Engine (free plan: 100k data points a day, kept 3 months).
 //
-// What one data point holds: page path, kind ("page" or a lab event), device class (phone/tablet/desktop),
+// What one data point holds: page path, kind ("page", a lab event, or a click to a store or the sign-up page), device class (phone/tablet/desktop),
 // seconds the page was actually visible, and how far down it was scrolled (0-100).
 // What it never holds: IP address, cookies, user agent, referrer, or any id that links visits together.
 // The admin dashboard reads the totals with the Analytics Engine SQL API.
 
 const ORIGINS = ['https://tekisolves.github.io'];          // add the custom domain here when it moves
-const KINDS = new Set(['page', 'lab-start', 'lab-pass', 'lab-fail', 'lab-hint']);
+const KINDS = new Set(['page', 'lab-start', 'lab-pass', 'lab-fail', 'lab-hint', 'buy-click', 'subscribe-click']);
 
 export default {
   async fetch(req, env) {

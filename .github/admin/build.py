@@ -106,6 +106,8 @@ def engagement():
         WHERE blob2 = 'page' AND {w} GROUP BY device ORDER BY views DESC FORMAT JSON""")
     lab = cf_sql(f"""SELECT blob4 AS item, blob2 AS kind, SUM(_sample_interval) AS n FROM teki_engagement
         WHERE blob2 LIKE 'lab-%' AND blob4 != '' AND {w} GROUP BY item, kind FORMAT JSON""")
+    clicks = cf_sql(f"""SELECT blob2 AS kind, blob4 AS item, blob1 AS path, SUM(_sample_interval) AS n FROM teki_engagement
+        WHERE blob2 IN ('buy-click', 'subscribe-click') AND {w} GROUP BY kind, item, path ORDER BY n DESC LIMIT 15 FORMAT JSON""")
     if pages is None:
         return "<p class='muted'>No engagement data yet. It appears once the beacon Worker is live and BEACON_URL is set (see .github/beacon/README.md).</p>"
     if not pages:
@@ -123,6 +125,10 @@ def engagement():
             st, ps = k.get("lab-start", 0), k.get("lab-pass", 0)
             out += f"<tr><td>{E(item)}</td><td>{st}</td><td>{ps}</td><td>{k.get('lab-hint', 0)}</td><td>{(100 * ps // st) if st else 0}%</td></tr>"
         out += "</table><p class='muted'>A low pass rate with many hints means the challenge is too hard or the hint is unclear.</p>"
+    if clicks:
+        out += "<table><tr><td class='muted'>Click</td><td class='muted'>Product</td><td class='muted'>From page</td><td class='muted'>Count</td></tr>"
+        out += "".join(f"<tr><td>{'Buy' if r['kind'] == 'buy-click' else 'Sign-up'}</td><td>{E(r['item'])}</td><td>{E(r['path'])}</td><td>{int(float(r['n']))}</td></tr>" for r in clicks)
+        out += "</table><p class='muted'>Compare buy clicks with Gumroad sales to see which pages actually sell.</p>"
     return out
 
 

@@ -66,6 +66,11 @@ Owner: Teki Solves. No personal name anywhere on the site or in posts (owner's r
 - Save code `?run=TEKI-...` holds XP and cleared ids only and merges, never overwrites. Share card is a 1200x630 canvas.
 - 7 Bugs of Christmas (19-25 Dec): `unlock`/`xmas` fields on a challenge lock it until 06:00 Irish time that day. Plan and list: `.github/CHRISTMAS-BUGS-PLAN.md`. Lab totals live in `LABS` in lab-ds.js (update when adding challenges).
 
+## Explore and earn (see `.github/GROWTH-PLAN.md`)
+- One page per open lab challenge, built from the lab files by `lab-src/export-challenges.cjs` (needs node). Christmas bugs get theirs on their day (blog-scheduler.yml redeploys).
+- Series get Previous / Next and "X of Y" (`.pager`). Every page ends with `next_missions()` cards. No dead ends.
+- `subscribe_strip()`: Bug of the week sign-up on Gumroad's subscribe page. Store and sign-up clicks are counted by the beacon.
+
 ## Analytics
 - Cloudflare Web Analytics on every page, plus the cookie-free engagement beacon (`source/beacon.js` + `.github/beacon/`, setup in its README). On only when the repo variable `BEACON_URL` is set. Results on the admin dashboard. GPC and DNT switch it off; the privacy policy describes it.
 - Home links are always `/` or `../`, never `index.html` (`clean_home_links()` in build.py), so analytics counts the homepage as one page.
