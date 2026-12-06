@@ -529,6 +529,225 @@
         'React retries the action automatically.'],
       answer: 1,
       explain: 'The optimistic value only lives while the action (transition) is pending. When it ends, React renders the real state again, so a failed vote simply disappears.' }
+  },
+
+  /* ---------- 7 Bugs of Christmas (React days). Each unlocks at 06:00 Irish time on its date. ---------- */
+  {
+    id: 'xmas-sleigh', num: 'X1', title: 'The Sleigh That Re-renders', component: 'Workshop', unlock: '2026-12-19', xmas: true,
+    topic: 'React.memo and stable props',
+    brief: 'The Sleigh is wrapped in memo so it only redraws when its route changes. The route never changes, yet every new elf makes the sleigh redraw. Stop the wasted renders.',
+    world: function (mode) {
+      var w = { renders: 0 };
+      w.track = function () {
+        w.renders += 1;
+        if (mode === 'preview') { var el = document.getElementById('labStat'); if (el) el.textContent = 'Sleigh renders: ' + w.renders; }
+      };
+      return { track: w.track, _w: w };
+    },
+    starter: lines([
+      'const Sleigh = memo(function Sleigh({ route }) {',
+      '  track();   // counts how often the sleigh redraws',
+      '  return <p className="label">Route: {route.from} to {route.to}</p>;',
+      '});',
+      '',
+      'function Workshop() {',
+      '  const [elves, setElves] = useState(0);',
+      '  const route = { from: \'North Pole\', to: \'Dublin\' };',
+      '',
+      '  return (',
+      '    <div className="panel">',
+      '      <span className="label">Elves on shift</span>',
+      '      <div className="big">{elves}</div>',
+      '      <button onClick={() => setElves(elves + 1)}>Add elf</button>',
+      '      <Sleigh route={route} />',
+      '    </div>',
+      '  );',
+      '}']),
+    hints: [
+      'memo compares the old and new props with ===. Is route the same object on every render of Workshop, or a brand new one?',
+      'A new object literal is made every render, so memo always sees a change. Keep one object: move route outside Workshop (it never changes), or wrap it in useMemo.'],
+    stat: function (w) { return 'Sleigh renders: ' + w._w.renders; },
+    checks: [
+      { label: 'Shows the route', run: function (t) { return /North Pole/.test(t.text('.panel')) && num(t.text('.big')) === 0; } },
+      { label: 'Add elf still counts', run: async function (t) { await t.click('Add elf'); return num(t.text('.big')) === 1; } },
+      { label: 'Sleigh drew once after 3 new elves', run: async function (t) { await t.click('Add elf'); await t.click('Add elf'); return num(t.text('.big')) === 3 && t.world._w.renders === 1; } }],
+    senior: function (c) { var r = c.search(/const\s+route\s*=\s*\{/), wk = c.search(/function\s+Workshop/); return r >= 0 && wk >= 0 && r < wk; },
+    seniorNote: 'The route never changes, so it lives outside the component: one object for the life of the app, nothing to memoise. Interviewers like it when you remove work instead of caching it.',
+    juniorNote: 'useMemo works. But the route never changes, so it can simply live outside Workshop as a constant. No hook needed. Try it for the Senior badge.',
+    quiz: { q: 'Why did memo not stop the sleigh from redrawing?',
+      options: ['memo only works on class components.',
+        'route was a new object on every render, so memo saw a different prop each time.',
+        'memo is switched off when state changes in a parent.'],
+      answer: 1,
+      explain: 'memo compares each prop with ===. Two objects with the same contents are still different objects, so a literal made during render breaks memo every time.' }
+  },
+  {
+    id: 'xmas-bell', num: 'X2', title: 'The Silent Bell', component: 'BellRinger', unlock: '2026-12-20', xmas: true,
+    topic: 'useRef vs useState',
+    brief: 'Ring the bell and nothing happens on screen, even though the count goes up behind the scenes. Make every ring show straight away.',
+    starter: lines([
+      'function BellRinger() {',
+      '  const rings = useRef(0);',
+      '',
+      '  function ring() {',
+      '    rings.current = rings.current + 1;',
+      '  }',
+      '',
+      '  return (',
+      '    <div className="panel">',
+      '      <span className="label">Bell rings</span>',
+      '      <div className="big">{rings.current}</div>',
+      '      <button onClick={ring}>Ring</button>',
+      '    </div>',
+      '  );',
+      '}']),
+    hints: [
+      'Changing rings.current updates the value, but does it tell React to draw the screen again?',
+      'A ref is for values the screen does not show. A value the screen shows belongs in state: const [rings, setRings] = useState(0).'],
+    checks: [
+      { label: 'Starts at 0', run: function (t) { return num(t.text('.big')) === 0; } },
+      { label: 'One ring shows 1', run: async function (t) { await t.click('Ring'); return num(t.text('.big')) === 1; } },
+      { label: 'Three rings show 3', run: async function (t) { await t.click('Ring'); await t.click('Ring'); return num(t.text('.big')) === 3; } }],
+    senior: function (c) { return !/useRef/.test(c) && updater('setRings').test(c); },
+    seniorNote: 'State for what the screen shows, and an updater so every ring builds on the latest count. That is the rule interviewers want: refs for values that should not trigger a render, state for everything else.',
+    juniorNote: 'It works. Two small upgrades: drop the ref completely, and use the updater form setRings(r => r + 1). Try it for the Senior badge.',
+    quiz: { q: 'When is useRef the right choice instead of useState?',
+      options: ['Whenever you want faster renders.',
+        'For values that must survive renders but should not redraw the screen, like a timer id or a DOM node.',
+        'For numbers. Strings and objects go in state.'],
+      answer: 1,
+      explain: 'Changing ref.current never triggers a render. That is perfect for timer ids, DOM nodes and previous values, and wrong for anything the user needs to see.' }
+  },
+  {
+    id: 'xmas-elf', num: 'X3', title: 'The Lost Elf', component: 'ElfWorkshop', unlock: '2026-12-21', xmas: true,
+    topic: 'Context providers',
+    brief: 'The workshop lights switch between festive and night, but the elf is stuck on "plain" and never hears about it. Get the elf the current lights.',
+    starter: lines([
+      'const LightsContext = createContext(\'plain\');',
+      '',
+      'function Elf() {',
+      '  const lights = useContext(LightsContext);',
+      '  return <div className="big">{lights}</div>;',
+      '}',
+      '',
+      'function ElfWorkshop() {',
+      '  const [lights, setLights] = useState(\'festive\');',
+      '  const flip = () => setLights(lights === \'festive\' ? \'night\' : \'festive\');',
+      '',
+      '  return (',
+      '    <div className="panel">',
+      '      <LightsContext.Provider value={lights}>',
+      '        <span className="label">Workshop lights</span>',
+      '      </LightsContext.Provider>',
+      '      <Elf />',
+      '      <button onClick={flip}>Switch lights</button>',
+      '    </div>',
+      '  );',
+      '}']),
+    hints: [
+      'useContext reads the nearest Provider above the component. Where is Elf compared to the Provider?',
+      'Elf sits outside the Provider, so it gets the default value "plain". Move Elf inside it (in React 19 you can write <LightsContext value={lights}> too).'],
+    checks: [
+      { label: 'Elf sees festive lights', run: function (t) { return t.text('.big') === 'festive'; } },
+      { label: 'Switching reaches the elf', run: async function (t) { await t.click('Switch lights'); return t.text('.big') === 'night'; } },
+      { label: 'And back again', run: async function (t) { await t.click('Switch lights'); return t.text('.big') === 'festive'; } }],
+    senior: function (c) { return /<LightsContext\s+value=/.test(c); },
+    seniorNote: 'You used the React 19 form, <LightsContext value={...}>, which replaces .Provider. Knowing what changed in React 19 is a strong signal in interviews.',
+    juniorNote: 'Fixed: the elf is inside the Provider now. In React 19 the context itself is the provider: <LightsContext value={lights}>. Try it for the Senior badge.',
+    quiz: { q: 'What does useContext return for a component with no matching Provider above it?',
+      options: ['undefined, always.',
+        'The default value passed to createContext.',
+        'It throws an error.'],
+      answer: 1,
+      explain: 'Without a Provider above it, useContext returns the default from createContext. No error, which is why this bug hides so well.' }
+  },
+  {
+    id: 'xmas-wishlist', num: 'X4', title: 'The Stale Wishlist', component: 'Grotto', unlock: '2026-12-22', xmas: true,
+    topic: 'Props vs state: no copying props into state',
+    brief: 'The counter says more gifts are coming, but the wishlist never grows past the first one. Make the list show every wish.',
+    starter: lines([
+      'function Wishlist({ wishes }) {',
+      '  const [items] = useState(wishes);',
+      '  return <ul>{items.map(w => <li key={w}>{w}</li>)}</ul>;',
+      '}',
+      '',
+      'function Grotto() {',
+      '  const [wishes, setWishes] = useState([\'Gift 1\']);',
+      '  const add = () => setWishes([...wishes, \'Gift \' + (wishes.length + 1)]);',
+      '',
+      '  return (',
+      '    <div className="panel">',
+      '      <span className="label">Wishes</span>',
+      '      <div className="big">{wishes.length}</div>',
+      '      <Wishlist wishes={wishes} />',
+      '      <button onClick={add}>Add wish</button>',
+      '    </div>',
+      '  );',
+      '}']),
+    hints: [
+      'useState(wishes) only uses wishes on the first render. What happens to items when the prop changes later?',
+      'Wishlist does not need its own copy at all. Map over the wishes prop directly.'],
+    checks: [
+      { label: 'Shows the first wish', run: function (t) { return t.all('li').length === 1 && num(t.text('.big')) === 1; } },
+      { label: 'A new wish appears', run: async function (t) { await t.click('Add wish'); return t.all('li').length === 2; } },
+      { label: 'List and count agree', run: async function (t) { await t.click('Add wish'); return t.all('li').length === 3 && num(t.text('.big')) === 3 && /Gift 3/.test(t.text('ul')); } }],
+    senior: function (c) { var m = c.match(/function\s+Wishlist[\s\S]*?\n\}/); return !!m && !/useState|useEffect/.test(m[0]); },
+    seniorNote: 'One source of truth: the list reads the prop directly, so it can never fall out of step. Interviewers call the bug you fixed "copying props into state".',
+    juniorNote: 'Syncing with an effect works, but it renders twice and can still drift. Simply use the prop: wishes.map(...). Try it for the Senior badge.',
+    quiz: { q: 'Why did the list stop at one wish?',
+      options: ['Keys must be numbers.',
+        'useState only used the prop as its starting value, so later changes to the prop were ignored.',
+        'Arrays cannot be passed as props.'],
+      answer: 1,
+      explain: 'The argument to useState is only read on the first render. After that the copy lives on its own, so the list kept showing the first wish.' }
+  },
+  {
+    id: 'xmas-boss', num: 'X7', title: 'The Final Boss', component: 'SantaHQ', unlock: '2026-12-25', xmas: true,
+    topic: 'useReducer: immutable updates and every action handled',
+    brief: 'Christmas Day. Sir Segfault has hidden two bugs in Santa\'s reducer: delivering does nothing on screen, and Reset crashes the whole HQ. Fix both.',
+    starter: lines([
+      'function reducer(state, action) {',
+      '  switch (action.type) {',
+      '    case \'wrap\':',
+      '      return { ...state, wrapped: state.wrapped + 1 };',
+      '    case \'deliver\':',
+      '      state.delivered = state.delivered + state.wrapped;',
+      '      state.wrapped = 0;',
+      '      return state;',
+      '  }',
+      '}',
+      '',
+      'function SantaHQ() {',
+      '  const [hq, dispatch] = useReducer(reducer, { wrapped: 0, delivered: 0 });',
+      '',
+      '  return (',
+      '    <div className="panel">',
+      '      <span className="label">Wrapped: {hq.wrapped}</span>',
+      '      <div className="big">{hq.delivered}</div>',
+      '      <button onClick={() => dispatch({ type: \'wrap\' })}>Wrap</button>',
+      '      <button onClick={() => dispatch({ type: \'deliver\' })}>Deliver</button>',
+      '      <button onClick={() => dispatch({ type: \'reset\' })}>Reset</button>',
+      '    </div>',
+      '  );',
+      '}']),
+    hints: [
+      'Two clues. Deliver changes the old state object and returns the same one, so React sees no change. And which case handles reset?',
+      'Return a new object for deliver: { delivered: state.delivered + state.wrapped, wrapped: 0 }. Add a reset case, and a default that returns state so an unknown action never returns undefined.'],
+    checks: [
+      { label: 'Wrapping counts', run: async function (t) { await t.click('Wrap'); await t.click('Wrap'); return /Wrapped: 2/.test(t.text('.label')); } },
+      { label: 'Delivering shows on screen', run: async function (t) { await t.click('Deliver'); return num(t.text('.big')) === 2 && /Wrapped: 0/.test(t.text('.label')); } },
+      { label: 'Reset clears everything, no crash', run: async function (t) { await t.click('Wrap'); await t.click('Reset'); return t.alive() && num(t.text('.big')) === 0 && /Wrapped: 0/.test(t.text('.label')); } },
+      { label: 'HQ still works after reset', run: async function (t) { await t.click('Wrap'); await t.click('Deliver'); return t.alive() && num(t.text('.big')) === 1; } }],
+    senior: function (c) { return /default\s*:/.test(c); },
+    seniorNote: 'New objects for every change and a default case, so no action can ever return undefined. Interviewers love the default: it shows you design for the action you forgot.',
+    juniorNote: 'Both bugs are fixed. Add a default case that returns state (or throws a clear error) so a future action can never return undefined. Try it for the Senior badge.',
+    quiz: { q: 'Why did Deliver change nothing on screen?',
+      options: ['useReducer ignores actions named deliver.',
+        'The reducer changed the old object and returned it, so React saw the same state and skipped the render.',
+        'Numbers in state must be strings.'],
+      answer: 1,
+      explain: 'React compares the old and new state with Object.is. Returning the same object, even after changing it, looks like "no change", so nothing redraws.' }
+
   }];
 
   /* ---------- saved progress (fails safely if storage is blocked) ---------- */
@@ -547,9 +766,13 @@
 
   /* ---------- pick the challenge (?c=<id>, default: first not yet cleared) ---------- */
   window.TekiLabChallenges = CHALLENGES.map(function (c) { return c.id; });   // used by the automated tests
+  // Christmas bugs open at 06:00 Irish time (UTC in December) on their day. Automated tests see them all.
+  function isOpen(c) { return !c.unlock || navigator.webdriver || Date.now() >= Date.parse(c.unlock + 'T06:00:00Z'); }
+  function opensOn(c) { return new Date(c.unlock + 'T12:00:00Z').toLocaleDateString('en-IE', { day: 'numeric', month: 'short' }); }
+  window.TekiLabOpen = CHALLENGES.filter(isOpen).map(function (c) { return c.id; });
   var wanted = new URLSearchParams(location.search).get('c');
-  var ch = CHALLENGES.filter(function (c) { return c.id === wanted; })[0] ||
-    CHALLENGES.filter(function (c) { return !state.done[c.id]; })[0] || CHALLENGES[0];
+  var ch = CHALLENGES.filter(function (c) { return c.id === wanted && isOpen(c); })[0] ||
+    CHALLENGES.filter(function (c) { return isOpen(c) && !state.done[c.id]; })[0] || CHALLENGES[0];
   var idx = CHALLENGES.indexOf(ch);
   // Shared with lab-hud.js (copy-paste rule) and lab-mascot.js (live feedback). Kept small on purpose.
   window.TekiLabApi = { id: ch.id,
@@ -573,13 +796,13 @@
     var box = $('labMap'); if (!box) return;
     box.innerHTML = '';
     CHALLENGES.forEach(function (c) {
-      var d = state.done[c.id], a = document.createElement('a');
-      a.href = '?c=' + c.id;
-      a.className = 'lab-node' + (c === ch ? ' current' : '') + (d ? ' done' : '') + (d && (d.senior || !c.senior) ? ' star' : '');
-      a.setAttribute('aria-label', c.num + ' ' + c.title + (d ? ', cleared' : ''));
+      var d = state.done[c.id], open = isOpen(c), a = document.createElement(open ? 'a' : 'span');
+      if (open) a.href = '?c=' + c.id;
+      a.className = 'lab-node' + (c.xmas ? ' xmas' : '') + (open ? '' : ' locked') + (c === ch ? ' current' : '') + (d ? ' done' : '') + (d && (d.senior || !c.senior) ? ' star' : '');
+      a.setAttribute('aria-label', c.num + ' ' + (open ? c.title + (d ? ', cleared' : '') : 'Christmas bug, opens ' + opensOn(c)));
       if (c === ch) a.setAttribute('aria-current', 'page');
       a.innerHTML = '<b></b><span></span>';
-      a.firstChild.textContent = c.num; a.lastChild.textContent = c.title.replace(/^The /, '');
+      a.firstChild.textContent = c.num; a.lastChild.textContent = open ? c.title.replace(/^The /, '') : 'Opens ' + opensOn(c);
       box.appendChild(a);
       if (c === ch) requestAnimationFrame(function () { box.scrollLeft = Math.max(0, a.offsetLeft - box.offsetLeft - 12); });   // keep the current mission in view
     });

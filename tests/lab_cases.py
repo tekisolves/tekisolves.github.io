@@ -325,4 +325,213 @@ CASES = {
     ],
     "quiz": 1,
 },
+"xmas-sleigh": {
+    "passes": [
+        ("JUNIOR FIX", """const Sleigh = memo(function Sleigh({ route }) {
+  track();
+  return <p className="label">Route: {route.from} to {route.to}</p>;
+});
+function Workshop() {
+  const [elves, setElves] = useState(0);
+  const route = useMemo(() => ({ from: 'North Pole', to: 'Dublin' }), []);
+  return (<div className="panel"><div className="big">{elves}</div>
+    <button onClick={() => setElves(elves + 1)}>Add elf</button><Sleigh route={route} /></div>);
+}"""),
+        ("SENIOR BADGE", """const Sleigh = memo(function Sleigh({ route }) {
+  track();
+  return <p className="label">Route: {route.from} to {route.to}</p>;
+});
+const route = { from: 'North Pole', to: 'Dublin' };
+function Workshop() {
+  const [elves, setElves] = useState(0);
+  return (<div className="panel"><div className="big">{elves}</div>
+    <button onClick={() => setElves(elves + 1)}>Add elf</button><Sleigh route={route} /></div>);
+}"""),
+    ],
+    "fails": [
+        ("memo removed", """function Sleigh({ route }) {
+  track();
+  return <p className="label">Route: {route.from} to {route.to}</p>;
+}
+const route = { from: 'North Pole', to: 'Dublin' };
+function Workshop() {
+  const [elves, setElves] = useState(0);
+  return (<div className="panel"><div className="big">{elves}</div>
+    <button onClick={() => setElves(elves + 1)}>Add elf</button><Sleigh route={route} /></div>);
+}"""),
+        ("useMemo with elves as a dependency", """const Sleigh = memo(function Sleigh({ route }) {
+  track();
+  return <p className="label">Route: {route.from} to {route.to}</p>;
+});
+function Workshop() {
+  const [elves, setElves] = useState(0);
+  const route = useMemo(() => ({ from: 'North Pole', to: 'Dublin' }), [elves]);
+  return (<div className="panel"><div className="big">{elves}</div>
+    <button onClick={() => setElves(elves + 1)}>Add elf</button><Sleigh route={route} /></div>);
+}"""),
+    ],
+    "quiz": 1,
+},
+"xmas-bell": {
+    "passes": [
+        ("JUNIOR FIX", """function BellRinger() {
+  const rings = useRef(0);
+  const [shown, setShown] = useState(0);
+  function ring() { rings.current = rings.current + 1; setShown(rings.current); }
+  return (<div className="panel"><div className="big">{shown}</div><button onClick={ring}>Ring</button></div>);
+}"""),
+        ("SENIOR BADGE", """function BellRinger() {
+  const [rings, setRings] = useState(0);
+  return (<div className="panel"><div className="big">{rings}</div><button onClick={() => setRings(r => r + 1)}>Ring</button></div>);
+}"""),
+    ],
+    "fails": [
+        ("still only a ref", """function BellRinger() {
+  const rings = useRef(0);
+  function ring() { rings.current += 1; }
+  return (<div className="panel"><div className="big">{rings.current}</div><button onClick={ring}>Ring</button></div>);
+}"""),
+        ("plain variable", """function BellRinger() {
+  let rings = 0;
+  function ring() { rings = rings + 1; }
+  return (<div className="panel"><div className="big">{rings}</div><button onClick={ring}>Ring</button></div>);
+}"""),
+    ],
+    "quiz": 1,
+},
+"xmas-elf": {
+    "passes": [
+        ("JUNIOR FIX", """const LightsContext = createContext('plain');
+function Elf() { const lights = useContext(LightsContext); return <div className="big">{lights}</div>; }
+function ElfWorkshop() {
+  const [lights, setLights] = useState('festive');
+  return (<div className="panel"><LightsContext.Provider value={lights}><Elf /></LightsContext.Provider>
+    <button onClick={() => setLights(lights === 'festive' ? 'night' : 'festive')}>Switch lights</button></div>);
+}"""),
+        ("SENIOR BADGE", """const LightsContext = createContext('plain');
+function Elf() { const lights = useContext(LightsContext); return <div className="big">{lights}</div>; }
+function ElfWorkshop() {
+  const [lights, setLights] = useState('festive');
+  return (<LightsContext value={lights}><div className="panel"><Elf />
+    <button onClick={() => setLights(lights === 'festive' ? 'night' : 'festive')}>Switch lights</button></div></LightsContext>);
+}"""),
+    ],
+    "fails": [
+        ("fixed value in the provider", """const LightsContext = createContext('plain');
+function Elf() { const lights = useContext(LightsContext); return <div className="big">{lights}</div>; }
+function ElfWorkshop() {
+  const [lights, setLights] = useState('festive');
+  return (<div className="panel"><LightsContext.Provider value="festive"><Elf /></LightsContext.Provider>
+    <button onClick={() => setLights(lights === 'festive' ? 'night' : 'festive')}>Switch lights</button></div>);
+}"""),
+        ("changed the default instead", """const LightsContext = createContext('festive');
+function Elf() { const lights = useContext(LightsContext); return <div className="big">{lights}</div>; }
+function ElfWorkshop() {
+  const [lights, setLights] = useState('festive');
+  return (<div className="panel"><Elf />
+    <button onClick={() => setLights(lights === 'festive' ? 'night' : 'festive')}>Switch lights</button></div>);
+}"""),
+    ],
+    "quiz": 1,
+},
+"xmas-wishlist": {
+    "passes": [
+        ("JUNIOR FIX", """function Wishlist({ wishes }) {
+  const [items, setItems] = useState(wishes);
+  useEffect(() => { setItems(wishes); }, [wishes]);
+  return <ul>{items.map(w => <li key={w}>{w}</li>)}</ul>;
+}
+function Grotto() {
+  const [wishes, setWishes] = useState(['Gift 1']);
+  return (<div className="panel"><div className="big">{wishes.length}</div><Wishlist wishes={wishes} />
+    <button onClick={() => setWishes([...wishes, 'Gift ' + (wishes.length + 1)])}>Add wish</button></div>);
+}"""),
+        ("SENIOR BADGE", """function Wishlist({ wishes }) {
+  return <ul>{wishes.map(w => <li key={w}>{w}</li>)}</ul>;
+}
+function Grotto() {
+  const [wishes, setWishes] = useState(['Gift 1']);
+  return (<div className="panel"><div className="big">{wishes.length}</div><Wishlist wishes={wishes} />
+    <button onClick={() => setWishes(w => [...w, 'Gift ' + (w.length + 1)])}>Add wish</button></div>);
+}"""),
+    ],
+    "fails": [
+        ("pushes into the prop", """function Wishlist({ wishes }) {
+  const [items] = useState(wishes);
+  return <ul>{items.map(w => <li key={w}>{w}</li>)}</ul>;
+}
+function Grotto() {
+  const [wishes, setWishes] = useState(['Gift 1']);
+  return (<div className="panel"><div className="big">{wishes.length}</div><Wishlist wishes={wishes} />
+    <button onClick={() => { wishes.push('Gift ' + (wishes.length + 1)); setWishes(wishes); }}>Add wish</button></div>);
+}"""),
+    ],
+    "quiz": 1,
+},
+"xmas-boss": {
+    "passes": [
+        ("JUNIOR FIX", """function reducer(state, action) {
+  switch (action.type) {
+    case 'wrap': return { ...state, wrapped: state.wrapped + 1 };
+    case 'deliver': return { delivered: state.delivered + state.wrapped, wrapped: 0 };
+    case 'reset': return { wrapped: 0, delivered: 0 };
+  }
+}
+function SantaHQ() {
+  const [hq, dispatch] = useReducer(reducer, { wrapped: 0, delivered: 0 });
+  return (<div className="panel"><span className="label">Wrapped: {hq.wrapped}</span><div className="big">{hq.delivered}</div>
+    <button onClick={() => dispatch({ type: 'wrap' })}>Wrap</button>
+    <button onClick={() => dispatch({ type: 'deliver' })}>Deliver</button>
+    <button onClick={() => dispatch({ type: 'reset' })}>Reset</button></div>);
+}"""),
+        ("SENIOR BADGE", """const START = { wrapped: 0, delivered: 0 };
+function reducer(state, action) {
+  switch (action.type) {
+    case 'wrap': return { ...state, wrapped: state.wrapped + 1 };
+    case 'deliver': return { delivered: state.delivered + state.wrapped, wrapped: 0 };
+    case 'reset': return START;
+    default: return state;
+  }
+}
+function SantaHQ() {
+  const [hq, dispatch] = useReducer(reducer, START);
+  return (<div className="panel"><span className="label">Wrapped: {hq.wrapped}</span><div className="big">{hq.delivered}</div>
+    <button onClick={() => dispatch({ type: 'wrap' })}>Wrap</button>
+    <button onClick={() => dispatch({ type: 'deliver' })}>Deliver</button>
+    <button onClick={() => dispatch({ type: 'reset' })}>Reset</button></div>);
+}"""),
+    ],
+    "fails": [
+        ("default hides the missing reset", """function reducer(state, action) {
+  switch (action.type) {
+    case 'wrap': return { ...state, wrapped: state.wrapped + 1 };
+    case 'deliver': return { delivered: state.delivered + state.wrapped, wrapped: 0 };
+    default: return state;
+  }
+}
+function SantaHQ() {
+  const [hq, dispatch] = useReducer(reducer, { wrapped: 0, delivered: 0 });
+  return (<div className="panel"><span className="label">Wrapped: {hq.wrapped}</span><div className="big">{hq.delivered}</div>
+    <button onClick={() => dispatch({ type: 'wrap' })}>Wrap</button>
+    <button onClick={() => dispatch({ type: 'deliver' })}>Deliver</button>
+    <button onClick={() => dispatch({ type: 'reset' })}>Reset</button></div>);
+}"""),
+        ("reset added, deliver still mutates", """function reducer(state, action) {
+  switch (action.type) {
+    case 'wrap': return { ...state, wrapped: state.wrapped + 1 };
+    case 'deliver': state.delivered += state.wrapped; state.wrapped = 0; return state;
+    case 'reset': return { wrapped: 0, delivered: 0 };
+    default: return state;
+  }
+}
+function SantaHQ() {
+  const [hq, dispatch] = useReducer(reducer, { wrapped: 0, delivered: 0 });
+  return (<div className="panel"><span className="label">Wrapped: {hq.wrapped}</span><div className="big">{hq.delivered}</div>
+    <button onClick={() => dispatch({ type: 'wrap' })}>Wrap</button>
+    <button onClick={() => dispatch({ type: 'deliver' })}>Deliver</button>
+    <button onClick={() => dispatch({ type: 'reset' })}>Reset</button></div>);
+}"""),
+    ],
+    "quiz": 1,
+},
 }

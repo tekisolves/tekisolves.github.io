@@ -298,3 +298,8 @@
 @keyframes tkjitter{10%,50%,90%{transform:translateX(-2px)}30%,70%{transform:translateX(2px)}}
 @media (prefers-reduced-motion:reduce){.lab-mascot-poke,.lab-nemesis-poke,.lab-mascot-poke::before,.lab-nemesis-poke::before{transition:none}
   .lab-mascot-poke:hover,.lab-mascot-poke.tk-floaty,.lab-nemesis-poke:hover,.lab-nemesis-poke.tk-floaty{translate:none}}
+/* Christmas bugs: gold ribbon on the map, locked ones wait for their day */
+.lab-node.xmas{border-style:dashed;border-color:rgba(246,196,69,.55)}
+.lab-node.xmas b::before{content:'\2744  ';color:var(--sun)}
+.lab-node.locked{opacity:.6;cursor:default}
+.lab-node.locked b::after{content:' \1F512'}

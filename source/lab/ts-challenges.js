@@ -394,5 +394,82 @@
         'It forces T to be a Promise.'],
       answer: 1,
       explain: 'infer declares a type variable inside the condition. If T matches Promise<something>, U becomes that something and is available in the true branch. Nothing happens at runtime.' }
+  },
+
+  /* ---------- 7 Bugs of Christmas (TypeScript days). Each unlocks at 06:00 Irish time on its date. ---------- */
+  {
+    id: 'xmas-gift-tags', num: 'X5', title: 'The Gift Tag Typos', unlock: '2026-12-23', xmas: true,
+    topic: 'Template literal types',
+    brief: 'Every gift tag must look like gift-<number>, for example gift-42. Right now tagGift("gfit-8") compiles and a present goes missing. Make the compiler reject any tag that is not gift- followed by a number.',
+    starter: lines([
+      '// Every gift tag looks like gift-<number>, for example gift-42.',
+      'function tagGift(tag: string): string {',
+      '  return \'Tagged \' + tag;',
+      '}',
+      '',
+      'const label = tagGift(\'gift-7\');']),
+    rules: ['any', 'cast', 'ignore'],
+    show: ['tagGift'],
+    typeTests: [
+      { label: 'Accepts gift-7', expect: 'ok', code: 'tagGift(\'gift-7\');' },
+      { label: 'Rejects the typo gfit-8', expect: 'error', code: 'tagGift(\'gfit-8\');' },
+      { label: 'Rejects gift-abc', expect: 'error', code: 'tagGift(\'gift-abc\');' },
+      { label: 'Rejects a plain string', expect: 'error', code: 'const s: string = \'gift-1\';\ntagGift(s);' },
+      { label: 'Accepts a built tag', expect: 'ok', code: 'const n: number = 12;\ntagGift(`gift-${n}`);' }],
+    runtime: [
+      { label: 'Still tags the gift', js: 'return tagGift("gift-7") === "Tagged gift-7";' }],
+    demo: 'console.log(tagGift("gift-7"));',
+    hints: [
+      'string accepts any text at all. TypeScript can describe the shape of a string, the same way a template literal builds one.',
+      'type GiftTag = `gift-${number}`; then tag: GiftTag. ${number} only matches digits, so "gift-abc" fails.'],
+    senior: /type\s+[A-Za-z_$][\w$]*\s*=\s*`[^`]*\$\{\s*number\s*\}/.source,
+    seniorNote: 'A named template literal type: one place to change the rule, and every function that takes a tag shares it. This is how typed routes, CSS units and event names are built.',
+    juniorNote: 'It works. Give the pattern a name, type GiftTag = `gift-${number}`, so other functions can reuse it. Try it for the Senior badge.',
+    quiz: { q: 'What does the type `gift-${number}` accept?',
+      options: ['Any string that starts with gift.',
+        'Strings like gift-7 or gift-42: the text gift- followed by something that reads as a number.',
+        'Only the number part, as a number.'],
+      answer: 1,
+      explain: 'Template literal types describe a pattern. ${number} matches text that parses as a number, so gift-7 passes and gift-abc or gfit-8 are rejected at compile time.' }
+  },
+  {
+    id: 'xmas-sleigh-load', num: 'X6', title: 'The Tangled Sleigh Load', unlock: '2026-12-24', xmas: true,
+    topic: 'Tuples vs arrays',
+    brief: 'useSleighLoad returns the load and a function to add gifts, like useState does. But after destructuring, count is "number or function" and load cannot be called. Make each slot keep its own type.',
+    starter: lines([
+      'function useSleighLoad() {',
+      '  let count = 0;',
+      '  const load = (gifts: number) => { count += gifts; return count; };',
+      '  return [count, load];',
+      '}',
+      '',
+      'const [count, load] = useSleighLoad();',
+      'const total: number = count;',
+      'load(3);']),
+    rules: ['any', 'cast', 'ignore'],
+    show: ['count', 'load'],
+    typeTests: [
+      { label: 'First slot is a number', expect: 'ok', code: 'const [a] = useSleighLoad();\nconst n: number = a;' },
+      { label: 'Second slot is callable', expect: 'ok', code: 'const [, add] = useSleighLoad();\nconst m: number = add(2);' },
+      { label: 'Rejects add("3")', expect: 'error', code: 'const [, add2] = useSleighLoad();\nadd2(\'3\');' },
+      { label: 'Rejects calling the count', expect: 'error', code: 'const [c] = useSleighLoad();\nc(1);' }],
+    runtime: [
+      { label: 'Returns the count and a loader', js: 'var r = useSleighLoad(); return r[0] === 0 && typeof r[1] === "function" && r[1](3) === 3;' }],
+    demo: lines([
+      'const [start, add] = useSleighLoad();',
+      'console.log(start, add(5));']),
+    hints: [
+      'Hover the return value: TypeScript reads [count, load] as an array where every item could be a number or a function. You want a fixed-length list with a type for each slot.',
+      'That is a tuple. Annotate the return type, (): [number, (gifts: number) => number], or end with return [count, load] as const.'],
+    senior: /\)\s*:\s*(readonly\s+)?\[\s*number\s*,/.source,
+    seniorNote: 'An explicit tuple return type documents the contract and catches mistakes inside the function too. It is exactly how useState is typed.',
+    juniorNote: 'as const works. Writing the return type, (): [number, (gifts: number) => number], states the contract and checks the inside of the function as well. Try it for the Senior badge.',
+    quiz: { q: 'Why did TypeScript treat [count, load] as (number | function)[]?',
+      options: ['Arrays can only hold one type.',
+        'Array literals are inferred as arrays, not tuples, so every slot gets the union of all the item types.',
+        'Destructuring always loses types.'],
+      answer: 1,
+      explain: 'TypeScript assumes an array literal can grow, so it infers T[] with T as the union of the items. A tuple type or as const keeps the length and the type of each position.' }
+
   }];
 });
