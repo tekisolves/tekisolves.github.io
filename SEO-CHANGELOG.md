@@ -2,6 +2,17 @@
 
 Newest first. Updated automatically after every deploy.
 
+## 2026-12-06 11:47 UTC: Site polish: phone cookie bar, shooting stars, floating lab characters, no splash on labs (#51)
+
+- Phones: cookie banner is a thin bar so the Labs hub Start buttons stay visible
+- Lab pages and the Labs hub skip the first-visit splash (campaign clicks land on the bug)
+- Remove the shadow under the 3D logo diamond
+- 2 to 3 subtle shooting stars in the home hero, lab heroes, 404 and footer
+- Byte and Sir Segfault float on hover, focus or tap, react to moods with body moves, and follow the mouse with their eyes
+- Reduced motion respected throughout
+- Areas changed: Design and layout, Documentation, Page templates and SEO tags
+- SEO check after deploy: 17 pages checked, 0 critical problems, 2 minor warnings
+
 ## 2026-12-05 18:01 UTC: Log the useMemo TikTok in Metricool (PR #50)
 
 - (no details in the commit message)
