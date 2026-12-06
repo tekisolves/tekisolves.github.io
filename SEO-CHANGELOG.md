@@ -2,6 +2,12 @@
 
 Newest first. Updated automatically after every deploy.
 
+## 2026-12-06 20:30 UTC: Explore and earn: a page per challenge, no dead ends, Bug of the week (PR #54)
+
+- (no details in the commit message)
+- Areas changed: Automation (build, deploy, checks), Design and layout, Documentation, Page templates and SEO tags
+- SEO check after deploy: 37 pages checked, 0 critical problems, 0 minor warnings
+
 ## 2026-12-06 20:14 UTC: Labs: the 7 Bugs of Christmas (19-25 Dec) (PR #53)
 
 - (no details in the commit message)
