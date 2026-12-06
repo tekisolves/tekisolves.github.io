@@ -2,6 +2,12 @@
 
 Newest first. Updated automatically after every deploy.
 
+## 2026-12-06 19:13 UTC: Labs: one-screen game console, Your run, cookie-free engagement beacon (PR #52)
+
+- (no details in the commit message)
+- Areas changed: Automation (build, deploy, checks), Documentation, Page templates and SEO tags
+- SEO check after deploy: 17 pages checked, 0 critical problems, 2 minor warnings
+
 ## 2026-12-06 11:47 UTC: Site polish: phone cookie bar, shooting stars, floating lab characters, no splash on labs (#51)
 
 - Phones: cookie banner is a thin bar so the Labs hub Start buttons stay visible
