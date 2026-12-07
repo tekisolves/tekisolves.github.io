@@ -1246,6 +1246,10 @@ for f in ("style.css", "script.js", "beacon.js", "site.webmanifest"):
     shutil.copy(os.path.join(HERE, f), OUT)
 shutil.copytree(os.path.join(HERE, "assets"), os.path.join(OUT, "assets"))
 shutil.copytree(os.path.join(HERE, "lab"), os.path.join(OUT, "lab"))   # React Lab scripts and styles
+# Private client pages (proposal decks): copied as-is to /p/, noindex, kept out of the sitemap and IndexNow.
+# Unlisted only: the files are public in this repo, so keep them to what the client may see.
+if os.path.isdir(os.path.join(HERE, "clients")):
+    shutil.copytree(os.path.join(HERE, "clients"), os.path.join(OUT, "p"))
 
 pages = {"index.html": home(), "products.html": products_page(), "about.html": about(), "contact.html": contact(), "404.html": not_found()}
 for src, title in (("privacy-policy.html", "Privacy Policy"), ("cookie-policy.html", "Cookie Policy")):
@@ -1293,7 +1297,7 @@ for f in os.listdir(HERE):   # IndexNow key file (public by design), used by the
 public = sorted(os.path.relpath(os.path.join(r, f), OUT).replace(os.sep, "/")   # includes copied legal pages and the blog
                 for r, _, fs in os.walk(OUT) for f in fs if f.endswith(".html") and f != "404.html")
 drafts = {f'blog/{p["slug"]}/index.html' for p in posts if p["draft"] or p.get("scheduled")}
-public = [n for n in public if n not in drafts]
+public = [n for n in public if n not in drafts and not n.startswith("p/")]   # client pages stay unlisted
 if SITE_URL:
     today = datetime.date.today().isoformat()
     lastmod = {f'blog/{p["slug"]}/index.html': p["updated"] for p in posts}
