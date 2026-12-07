@@ -7,6 +7,7 @@ Owner: Teki Solves. No personal name anywhere on the site or in posts (owner's r
 - Build locally: `cd source && TEKI_EMAIL=test@example.com python3 build.py`. The real email comes from a repo secret, never hard-code it.
 - Products live in `source/products.json`. Images live in `source/assets/`.
 - Blog posts are Markdown in `source/blog/<slug>.md` with a front-matter header (see the top of the blog section in build.py). Posts marked `draft: true` are never published. Preview drafts with `BLOG_DRAFTS=1`.
+- Private client pages (proposal decks) live in `source/clients/<slug>/` and are copied as-is to `/p/<slug>/`. They're noindex, out of the sitemap and IndexNow, and skipped by the SEO check. Use an unguessable slug. The repo is public, so only put in what the client may see (no speaker notes or internal tactics).
 - Pages in sub-folders get their links rewritten by `relocate()`, so always write links relative to the site root (e.g. `retro-arsenal.html`, `assets/...`).
 
 ## Checks before any PR

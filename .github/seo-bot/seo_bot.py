@@ -122,6 +122,7 @@ def cmd_check(args):
     texts = {}   # indexable pages: title, description, visible text (for the duplicate-content rule)
     for name in pages:
         if "/demo/" in name: continue   # small standalone demos (noindex), not site pages
+        if name.startswith("p/"): continue   # private client pages (noindex by design, unlisted)
         raw = open(os.path.join(args.dist, name), encoding="utf-8").read()
         if 'content="noindex' not in raw and name != "404.html":
             pp = Page(); pp.feed(raw)
