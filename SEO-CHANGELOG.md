@@ -2,6 +2,12 @@
 
 Newest first. Updated automatically after every deploy.
 
+## 2026-12-07 21:14 UTC: Unlisted client page: Blue Mar proposal deck (PR #56)
+
+- (no details in the commit message)
+- Areas changed: Documentation, Page templates and SEO tags, SEO bot rules
+- SEO check after deploy: 38 pages checked, 0 critical problems, 0 minor warnings
+
 ## 2026-12-06 21:03 UTC: Products: The Interview Bundle (€55) (PR #55)
 
 - (no details in the commit message)
