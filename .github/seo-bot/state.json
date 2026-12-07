@@ -1,8 +1,9 @@
 {
  "last_site_problem": "",
- "last_digest": "2026-11-30",
+ "last_digest": "2026-12-07",
  "seen": [
   "005e1606f508d0f7",
+  "00853f968a98a9c1",
   "00ea7d2f65bdbbac",
   "00f2211fd990e50c",
   "0175e15aeec5cf34",
@@ -29,6 +30,7 @@
   "0efc6760eddaaafc",
   "0f1c7bc12e5ff16d",
   "0f5d9e57fb53f0d8",
+  "11562069621f18e2",
   "1161521c34d22ebd",
   "1209c6d627db73c0",
   "1270fbadf5386ddc",
@@ -41,6 +43,7 @@
   "191f32c672eeeefa",
   "1a4428c44167026b",
   "1a8934f275ca68f6",
+  "1b88f61976748697",
   "1c7d9fbf73ceb1e9",
   "1d3cd322086d2130",
   "23caada118a5e990",
@@ -86,6 +89,7 @@
   "423351727665f7df",
   "435522c844eabe11",
   "43836cf9ddd82bca",
+  "43a16b8a281b3cff",
   "44921261bcd35e9c",
   "44e2256114c9c96b",
   "454a8b4ec0ed3623",
@@ -96,6 +100,7 @@
   "487fdd4de97d2534",
   "49d70cd6159fa609",
   "4c1517cecc9b678c",
+  "4cfb9ee28ee4525b",
   "4d16480a2f2e739a",
   "4e341491f67c4e06",
   "4e494b3824e45452",
@@ -106,12 +111,14 @@
   "54f6547f1493161c",
   "551b208878813c04",
   "5639b438971353ab",
+  "56e95bc2b315f38c",
   "5760770603fa1da8",
   "57727e49ba4b616c",
   "579659ca6e774e31",
   "58841729ef1ec64a",
   "58db9e557a8563e8",
   "58e94db42f5812a9",
+  "59b37cdededde2b2",
   "5b3d61a8a37a01b0",
   "5dc1c47a23fdf82f",
   "5de7b166d1722490",
@@ -129,6 +136,7 @@
   "66da0ca5799e2668",
   "676505c8fc1a225a",
   "6809e130eeca6eed",
+  "686941d12340a15e",
   "69b153a7cbea3486",
   "69dec2bb14c75f72",
   "6c60ac1e840e69c2",
@@ -148,6 +156,7 @@
   "78c82999196779fc",
   "7b15673682b5b746",
   "7eb4bbd7441bf48e",
+  "7f6d221e8562dc9a",
   "7f945d0ca4b0c0f5",
   "7fdb321643aad0e5",
   "813d0b486411574a",
@@ -158,13 +167,16 @@
   "86c709326ea8b58f",
   "871c0c5ac25c8c2a",
   "87c6acafe7da4154",
+  "8a1fc2bae4589db9",
   "8bbc1d74f25ba151",
   "8c0b788209286975",
   "8d440fa77eaea502",
+  "8ec0416dad3af279",
   "8ed0ac11ec947519",
   "8f3e343005a511eb",
   "938f50fd54874fbe",
   "9409ca07ef42125a",
+  "9410199a053da352",
   "9488f281ccf569d1",
   "96899463ef477348",
   "97c99ecfefd97e94",
@@ -175,12 +187,14 @@
   "9b6b3deebaff6e7f",
   "9c6b6d1c75a58b69",
   "9d26158247b2b402",
+  "9ebe721e0dbb850b",
   "9fc03a0ec090c9b6",
   "a07352b8b7092a83",
   "a09d2c630edc0513",
   "a215ddbe2b34fada",
   "a23be0886a6e1d92",
   "a2ef326476cbb86d",
+  "a35c61232887bded",
   "a4408a523f78fa9d",
   "a4453230760fe3e4",
   "a50db59fbf1f9135",
@@ -189,6 +203,7 @@
   "a6ec80ec8d5ee114",
   "a71dbf9b0567e13a",
   "a745a5f5ac03ca98",
+  "a7fc2325b000f003",
   "a820c27c6b7423fb",
   "a9e1fcf52d6bb13b",
   "ab99fb914effffe2",
@@ -210,6 +225,7 @@
   "bdae3d1a57d6c9ff",
   "bea4d2a5cc747f52",
   "bfcf52e79acd8987",
+  "bfcf811d97ab921d",
   "c0dab2f9f48dfe09",
   "c20976c4e9235e3d",
   "c27806993f1240df",
@@ -220,6 +236,7 @@
   "c61134235e4139fc",
   "c6ac4a244a428512",
   "c6c681dc7cf81876",
+  "cad868f559956bb8",
   "cb21ce5c86ee0634",
   "cb30dd3f8654f411",
   "cbf8a30994bf6a03",
@@ -237,6 +254,7 @@
   "d5fd3471eb9d5fe8",
   "d6203ca4ff952523",
   "d6a2d981dcd35805",
+  "d6e33707a312a359",
   "d75207888fabd80a",
   "d881fadbd009c3f1",
   "d8d1b91fe1027fb3",
@@ -254,6 +272,7 @@
   "deaf6962673af576",
   "df324697861ab5f2",
   "e02370d0428b73b3",
+  "e0b30240261af9fc",
   "e0ce5e62f37a0b06",
   "e0fe5b77e8f6fad5",
   "e108e6ce25ea6fb0",
@@ -272,6 +291,7 @@
   "ed26eed14d7e1416",
   "ed41902f1dc1142b",
   "ed8378a3ca2e3ffb",
+  "edcd23b1ac77df96",
   "ee5e81ca1217b2de",
   "eea0fcfeda399286",
   "f1f20528724f6561",
@@ -279,6 +299,7 @@
   "f2be4a17ad951bc9",
   "f35c0d42aa04eae2",
   "f38eebe141342b7c",
+  "f3a03ba18ce25d45",
   "f3e0c77b7860f25a",
   "f4427ee00a07b729",
   "f4a358d3d08573cd",
@@ -298,12 +319,14 @@
   "fd10dfaebccd5f48",
   "fd788bf3aad2d051",
   "fde953ff36721e5d",
-  "fdf32fd47c468872"
+  "fdf32fd47c468872",
+  "fedfe8bed408ac10"
  ],
- "last_run": "2026-12-06T16:21+00:00",
+ "last_run": "2026-12-07T20:45+00:00",
  "doc_headings": {
   "https://developers.google.com/search/updates": [
    "December 2026",
+   "Ported still-relevant guidance from 2006 blog posts",
    "Added button label options and a new button attribute to the favorites documentation",
    "Bringing the aggregator and supplier features to AI Mode and AI Overviews",
    "Bringing the ecosystem carousel to AI Mode",
@@ -590,20 +613,47 @@
    "Tools"
   ]
  },
- "doc_news": [
-  "December 2026 (Google Search documentation updates: https://developers.google.com/search/updates)",
-  "Added tips for using new generative AI reporting in Search Console (Google Search documentation updates: https://developers.google.com/search/updates)",
-  "Updated preferred sources and Search profile documentation for favorites (Google Search documentation updates: https://developers.google.com/search/updates)",
-  "Added information about the googsrc=ai-uk URL parameter (Google Search documentation updates: https://developers.google.com/search/updates)",
-  "Bringing the ecosystem carousel to AI Mode (Google Search documentation updates: https://developers.google.com/search/updates)",
-  "Consolidated the AI features documentation into the AI optimization guide (Google Search documentation updates: https://developers.google.com/search/updates)",
-  "Expanded the aggregator and supplier units to include South Africa (Google Search documentation updates: https://developers.google.com/search/updates)",
-  "Added button label options and a new button attribute to the favorites documentation (Google Search documentation updates: https://developers.google.com/search/updates)",
-  "Bringing the aggregator and supplier features to AI Mode and AI Overviews (Google Search documentation updates: https://developers.google.com/search/updates)"
- ],
+ "doc_news": [],
  "sent": {
-  "urls": [],
-  "texts": {},
-  "fps": []
+  "urls": [
+   "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights",
+   "https://developers.google.com/search/blog/2026/12/the-ai-search-conversation"
+  ],
+  "texts": {
+   "story": [
+    "How to be heard within the AI search conversation",
+    "Deeper insights into your Search generative AI and property group performance in Search Console"
+   ],
+   "topic": [
+    "GA4 Data For ChatGPT Ads: What OpenAI Imports From Your Property via @sejournal, @MattGSouthern | OpenAI Tests More Visual ChatGPT Ads With Call-To-Action"
+   ],
+   "doc": [
+    "December 2026 (Google Search documentation updates: https://developers.google.com/search/updates)"
+   ],
+   "advice": [
+    "Run PageSpeed Insights on the newest blog post on a phone and fix the biggest item it names.",
+    "Check the Phaser demo pages load under 2.5 s on mobile; lazy-load anything below the fold.",
+    "Self-host the Google Fonts so text paints without waiting on another server."
+   ],
+   "idea": [
+    "Myth vs fact: what structured data really changes for Phaser 4 game dev",
+    "A 5-minute core updates checklist for the React Lab"
+   ],
+   "opener": [
+    "Here's what moved in search this week, minus anything you've already seen."
+   ]
+  },
+  "fps": [
+   "87ad6ac24fc514e4",
+   "9246787b85402e86",
+   "92c2940ab93fe8bb",
+   "a552b4af621a1ee5",
+   "ab439f00a4017ef7",
+   "c8a89c3e9b8e68c0",
+   "d231d16a6a65d427",
+   "ec8b2d01c7934749",
+   "fbae721ecc813836",
+   "fded45c8f922c4d3"
+  ]
  }
 }
