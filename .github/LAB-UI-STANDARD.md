@@ -16,7 +16,7 @@ The Labs are a game, a lesson and a web page at once. No single guideline covers
 - While the phone keyboard is open, the top screen folds away so the code has room.
 
 ## 2. Start fast, learn by playing
-- The title screen shows once per session. Press start is the biggest thing on it. Campaign links (`?c=`) skip it and land on the bug.
+- Land on the bug, never on a menu (changed 9 Dec 2026: with a title screen first, visitors left within 20 seconds and none started a bug). The menu (Levels, Your run, Settings) is one tap away, and its button glows on a first visit.
 - No account, no sign-up. Progress saves in the browser.
 - Byte teaches in context (mentor role, process praise). Mistakes are clues, never shame.
 

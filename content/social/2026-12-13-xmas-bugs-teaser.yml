@@ -1,0 +1,28 @@
+# Fix-the-bug campaign: teaser for the 7 Bugs of Christmas (19-25 Dec).
+id: 2026-12-13-xmas-bugs-teaser
+date: 2026-12-13T12:00
+link: https://tekisolves.github.io/labs/
+honest: The seven titles and dates are the real Christmas challenges in the free labs. Each unlocks at 06:00 Irish time on its day, and every one passed its automated tests before launch.
+
+media:
+  - src: source/assets/social/2026-12-13-xmas-bugs-teaser/card.jpg
+    alt: "Card titled The 7 Bugs of Christmas. A new React or TypeScript interview bug unlocks every morning at 6am, 19 to 25 December: The Sleigh That Re-renders, The Silent Bell, The Lost Elf, The Stale Wishlist, two TypeScript bugs, and The Final Boss. Clear all 7 for a gold badge. Free, no sign-up."
+
+posts:
+  instagram:
+    text: |
+      One new interview bug every morning, 19 to 25 December.
+
+      The 7 Bugs of Christmas: five React bugs and two TypeScript bugs, each one a question interviewers really ask. They unlock at 6am, and you fix them right in your browser.
+
+      Clear all 7 for a gold badge. Free, no sign-up. Link in bio.
+
+      #reactjs #typescript #codinginterview #webdev #frontend
+  facebook:
+    date: 2026-12-13T12:30
+    text: |
+      Something for the week before Christmas: one new interview bug every morning, 19 to 25 December.
+
+      Five React bugs and two TypeScript bugs, each based on a question interviewers really ask. They unlock at 6am, you fix the code in your browser, and the checks tell you when you've got it.
+
+      If you mentor developers or run a coding group, it makes a nice daily warm-up. It's free, with no sign-up, and the labs are linked in the Page intro.

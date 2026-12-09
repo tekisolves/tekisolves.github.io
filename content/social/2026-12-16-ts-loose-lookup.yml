@@ -1,0 +1,32 @@
+# Fix-the-bug campaign, week 2 (TypeScript Lab).
+id: 2026-12-16-ts-loose-lookup
+date: 2026-12-16T18:30
+link: https://tekisolves.github.io/typescript-interview-lab/?c=loose-lookup
+honest: The code is challenge 03 in the free TypeScript Lab (the Ship type and read signature split over lines to fit, two example calls added). The K extends keyof T fix passes all of the lab's checks.
+
+media:
+  - src: source/assets/social/2026-12-16-ts-loose-lookup/hud.jpg
+    alt: "Bug Hunt 03 card. Colour-coded TypeScript: read takes Record of string to unknown and a string key and returns unknown, so read(ship, 'nmae') compiles and read(ship, 'speed') is unknown. A target bracket marks lines 4 to 6. Caption: any string is a key, every result is unknown."
+
+posts:
+  instagram:
+    text: |
+      Why does a typo compile?
+
+      read takes any string as a key and returns unknown, so read(ship, 'nmae') compiles and the speed comes back untyped.
+
+      Fix: make it generic. read<T, K extends keyof T>(obj: T, key: K): T[K]. Now typos fail to compile and every result has its real type.
+
+      Challenge 03 in the free TypeScript Lab. Link in bio.
+
+      #typescript #javascript #webdev #codinginterview #frontend
+  facebook:
+    date: 2026-12-16T19:30
+    text: |
+      Why does read(ship, 'nmae') compile, typo and all?
+
+      The function takes any string as a key and returns unknown, so TypeScript can't help: wrong keys pass, and right keys give you nothing useful.
+
+      The interview answer is generics: read<T, K extends keyof T>(obj: T, key: K): T[K]. K must be a real key of the object, and T[K] is the exact type of that property. It's the same pattern behind typed form libraries and lodash.get.
+
+      Try it in our free TypeScript Lab, linked in the Page intro. It runs the real compiler in your browser.
