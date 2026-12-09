@@ -114,6 +114,16 @@
     "due": "2026-12-12T11:00:00+00:00",
     "queued": "2026-12-05T16:34:19+00:00"
   },
+  "2026-12-13-xmas-bugs-teaser:facebook": {
+    "buffer_id": "6b199a1caf1bf3a80fb4ab1b",
+    "due": "2026-12-13T12:30:00+00:00",
+    "queued": "2026-12-09T18:12:42+00:00"
+  },
+  "2026-12-13-xmas-bugs-teaser:instagram": {
+    "buffer_id": "6b199a1cc66f35512b164da0",
+    "due": "2026-12-13T12:00:00+00:00",
+    "queued": "2026-12-09T18:12:42+00:00"
+  },
   "2026-12-14-ts-forced-unwrap:facebook": {
     "buffer_id": "6b171e40509b37cfc281db41",
     "due": "2026-12-14T19:30:00+00:00",
