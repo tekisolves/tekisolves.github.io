@@ -50,7 +50,7 @@
     $('labXp').textContent = state.xp + ' XP';
     $('labXpBar').style.width = (r.next ? Math.round((state.xp - r.from) / (r.to - r.from) * 100) : 100) + '%';
     $('labNext').textContent = r.next ? (r.to - state.xp) + ' XP to ' + r.next : 'Top rank';
-    $('labCleared').textContent = Object.keys(state.done).length + ' / ' + CHALLENGES.length + ' cleared';
+    $('labCleared').textContent = Object.keys(state.done).length + ' / ' + CHALLENGES.filter(isOpen).length + ' cleared';   // locked Christmas bugs don't count yet
     map();
   }
   function map() {

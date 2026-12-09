@@ -311,6 +311,8 @@
   applySettings();
   document.body.classList.add('ds-on');
   // Title screen once per visit, unless you came straight to a bug (campaign links use ?c=) or a test is running.
-  var seen = false; try { seen = !!sessionStorage.getItem('tk-ds-started'); } catch (e) {}
-  if (!seen && !AUTOMATED && !new URLSearchParams(location.search).get('c')) openMenu(true);
+  // Land straight on the bug (9 Dec 2026): the tracker showed first-time visitors leaving the title screen within
+  // 20 seconds without typing. The menu stays one tap away; on a first visit its button glows once to say so.
+  var seen = false; try { seen = !!localStorage.getItem('tk-ds-seen'); localStorage.setItem('tk-ds-seen', '1'); } catch (e) {}
+  if (!seen && !AUTOMATED) { menuBtn.classList.add('ds-glow'); setTimeout(function () { menuBtn.classList.remove('ds-glow'); }, 6000); }
 })();

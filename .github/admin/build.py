@@ -2,7 +2,7 @@
 """Builds the private Teki Solves admin dashboard: one page with everything that needs the owner.
 
 Runs in GitHub Actions (admin.yml) and is deployed straight to Cloudflare Pages, which sits
-behind Cloudflare Access (only tekisolutions2@gmail.com can open it). Nothing here is
+encrypted with the owner's passphrase (AES-256, unlocked in the browser). Nothing here is
 committed or published on the public site, and no secrets go into the page.
 
 Local preview:  python3 .github/admin/build.py --seo /tmp/seo.txt   (writes admin-dist/index.html)
@@ -193,7 +193,7 @@ def build(seo_path, out_dir):
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>Teki Solves admin</title><style>{CSS}</style></head><body><main>
-<h1>Teki Solves admin</h1><p class="sub">Updated {now:%a %d %b %Y, %H:%M} (Irish time). Private: Cloudflare Access, your Google account only.</p>
+<h1>Teki Solves admin</h1><p class="sub">Updated {now:%a %d %b %Y, %H:%M} (Irish time). Private: locked with your passphrase (AES-256).</p>
 <h2>Needs you</h2>{''.join(actions)}
 <h2>Next 14 days</h2><div class="card"><table>{cal_rows}</table></div>
 <h2>Blog</h2><div class="card"><table>{blog_rows}</table></div>

@@ -11,7 +11,7 @@ First run: "fix the bug", 7-20 Dec 2026, React Lab then TypeScript Lab. Repeat i
 - Use the bug-tracker HUD in `.github/social/hud/`: colour-coded code, a reticle that locks onto the bug, SPOT, WHY, FIX, PASS steps, XP and a badge. Calm pacing (about 3 seconds per step, no flashing).
 - Code, fixes and check names must be the lab's own, and each fix must pass `tests/lab_cases.py` or `tests/ts_lab_cases.py`. The `honest:` line says it is an animated walkthrough.
 - Clips are 1080x1920, 24fps, about 19 seconds. Cards are 1080x1350.
-- Cast (the owner's idea, 5 Dec 2026): the lab's own characters star in the art. Sir Segfault (the bug) taunts in the corner with his line for that challenge (`TAUNT` in `source/lab/lab-nemesis.js`), panics during the fix and flips onto his back on the pass. Byte (the mascot) sits on the side panel and gives the WHY and FIX. Set `taunt` and `win` in a clip spec, and `chars` in a card spec.
+- Cast: off. The owner stopped featuring Byte and Sir Segfault in posts and product art on 6 Dec 2026, because the characters aren't finished. `hud.html` hides them unless a spec sets `"cast": true`, and cards only draw them if a spec lists `chars`. Don't turn them back on until he says so.
 
 ## Memes (what the owner actually laughs at, 5 Dec 2026)
 - First try (our characters acting out TikTok trends with explained captions) was rejected as corny. What works: a real, classic meme image people already know, a joke you get in one second, very few words, and never explaining the joke.
@@ -35,6 +35,12 @@ First run: "fix the bug", 7-20 Dec 2026, React Lab then TypeScript Lab. Repeat i
 3. After the merge: check the "Social posts" run, schedule Metricool, and give the owner the X texts.
 4. Mid-campaign (Friday): lab visits, Gumroad views and sales by source. Keep what works.
 5. After: write the results here and update the next campaign.
+
+## What the data says (9 Dec 2026)
+- Visitors are developers preparing for interviews, mostly on desktop (about 84%), from Ireland and the US. The labs are the top pages.
+- Facebook is the only social channel sending visits (all to /labs/). Instagram reels get views but no clicks. dev.to sent nothing yet, despite 1,600 followers.
+- Best post so far: the Triple Tap reel (179 views); 58% swiped away in the first 3 seconds, so show the broken result first.
+- Mentoring angle (from a career coach, 6 Dec): pitch the labs to mentors, bootcamps, societies and careers teams as something people practise with.
 
 ## Results log
 - Fix the bug, week 1 (7-13 Dec 2026, React Lab): results due Fri 11 Dec.

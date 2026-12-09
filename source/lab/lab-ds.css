@@ -209,3 +209,8 @@ body.ds-calm .ds *,body.ds-calm .ds{animation:none!important;transition:none!imp
   .ds-bottom #labRun{flex:1 1 auto}
   .ds-bottom .lab-keys button{min-height:40px;min-width:40px}
 }
+
+/* First visit: the menu button glows a few times so people know Levels and Settings are there */
+@keyframes ds-glow{0%,100%{box-shadow:0 0 0 0 rgba(178,221,49,0)}50%{box-shadow:0 0 0 6px rgba(178,221,49,.35)}}
+.ds-glow{animation:ds-glow 1.6s ease-in-out 3}
+@media (prefers-reduced-motion:reduce){.ds-glow{animation:none;outline:2px solid var(--lime)}}
