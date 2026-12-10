@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Share previews and posting demo · Teki Solves</title>
+<meta name="description" content="A short interactive demo of better link previews and a monthly posting plan for villas.">
+<meta property="og:title" content="Share previews and posting demo · Teki Solves">
+<meta property="og:description" content="A short interactive demo of better link previews and a monthly posting plan for villas.">
+<meta property="og:image" content="https://tekisolves.github.io/assets/guardian-1200.webp">
+<link rel="icon" href="../../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#101311;--surface:#1A201C;--fg:#F4F3ED;--muted:#A9B1AA;--line:#2A312C;--lime:#B2DD31;--sun:#F2B63D;
+ --paper:#F6F1E3;--paper2:#EDE6D0;--ink:#1F3D2F;--inkm:#4A5E50;--wa:#25D366;--wabg:#E9E2D8;
+ --sans:'Manrope',system-ui,sans-serif;--display:'Space Grotesk',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif;--mono:'DM Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--fg);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{width:min(calc(100% - 2.5rem),1040px);margin-inline:auto}
+header.top{border-bottom:1px solid var(--line);padding:1rem 0}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.brand{font:500 .72rem/1 var(--mono);letter-spacing:.18em;text-decoration:none}
+.tag{font:500 .68rem/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--night);background:var(--sun);padding:.35rem .6rem;border-radius:99px}
+.hero{padding:3.5rem 0 2rem}
+.eyebrow{font:500 .7rem/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.04em;line-height:1.02;margin:0}
+h1{font-size:clamp(2.2rem,7vw,4.2rem);margin:.6rem 0 1rem}
+h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--lime)}
+h2{font-size:clamp(1.6rem,4.5vw,2.4rem)}
+.lede{color:var(--muted);max-width:40rem;font-size:1.05rem}
+.note{border:1px dashed var(--line);border-radius:14px;padding:.9rem 1rem;color:var(--muted);font-size:.88rem;margin-top:1.4rem;max-width:40rem}
+section.demo{padding:2.6rem 0;border-top:1px solid var(--line)}
+.grid{display:grid;gap:1.6rem;align-items:center;grid-template-columns:1fr}
+@media(min-width:860px){.grid{grid-template-columns:1fr 1fr}}
+.why{color:var(--muted)}
+.why b{color:var(--fg)}
+.step{font:500 .7rem var(--mono);color:var(--lime);letter-spacing:.14em}
+/* phone */
+.phone{width:min(100%,340px);margin-inline:auto;background:#0B0D0C;border:1px solid var(--line);border-radius:34px;padding:12px;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.screen{border-radius:24px;overflow:hidden;background:var(--paper);color:var(--ink);min-height:420px;position:relative}
+.vbar{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1rem;border-bottom:1px solid rgba(31,61,47,.15)}
+.vlogo{font-family:var(--serif);font-size:1.25rem;font-style:italic}
+.vhero{height:150px;background:radial-gradient(120% 90% at 80% 10%,#F2B63D 0,#E58B4B 38%,#2F5A49 75%,#1F3D2F 100%);position:relative}
+.vhero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(180deg,transparent,rgba(31,61,47,.55))}
+.vhero span{position:absolute;left:1rem;bottom:.7rem;color:#fff;font:600 1.05rem var(--display);z-index:1}
+.vbody{padding:1rem}
+.btn{display:inline-flex;align-items:center;gap:.45rem;border:0;border-radius:99px;padding:.65rem 1rem;font:600 .86rem var(--sans);cursor:pointer;text-decoration:none}
+.btn.ink{background:var(--ink);color:var(--paper)}
+.btn.wa{background:var(--wa);color:#08321A}
+.btn.ghost{background:transparent;border:1px solid rgba(31,61,47,.3);color:var(--ink)}
+.btn.lime{background:var(--lime);color:var(--night)}
+.btn:focus-visible,.seg button:focus-visible,select:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:.5rem}
+.small{font-size:.78rem;color:var(--inkm)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:3px;margin-bottom:1rem}
+.seg button{border:0;background:none;color:var(--muted);padding:.4rem .9rem;border-radius:99px;font:500 .78rem var(--mono)}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--night)}
+.screen .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)!important}
+/* whatsapp chat */
+.chat{background:var(--wabg);min-height:420px;padding:1rem .8rem;display:flex;flex-direction:column;gap:.5rem}
+.chathead{background:#075E54;color:#fff;padding:.75rem 1rem;font-weight:600;font-size:.9rem}
+.bub{max-width:86%;background:#fff;border-radius:10px;padding:.5rem .65rem;font-size:.84rem;box-shadow:0 1px 0 rgba(0,0,0,.08);white-space:pre-line}
+.bub.me{align-self:flex-end;background:#D9FDD3}
+.bub .t{display:block;text-align:right;font-size:.66rem;color:#667;margin-top:.15rem}
+.card{border-radius:8px;overflow:hidden;background:#F0F2F5;margin:-.15rem -.25rem .4rem}
+.card .img{height:120px;background:radial-gradient(120% 90% at 80% 10%,#F2B63D 0,#E58B4B 38%,#2F5A49 75%,#1F3D2F 100%)}
+.card .txt{padding:.5rem .6rem}
+.card b{display:block;font-size:.84rem}
+.card small{color:#556;font-size:.74rem}
+.card.bad .img{display:none}
+/* reviews */
+.rev{background:#fff;border-radius:14px;padding:.9rem;margin:.6rem 0;border:1px solid rgba(31,61,47,.1)}
+.stars{color:#C98A1B;letter-spacing:.1em;font-size:.85rem}
+.rev p{margin:.35rem 0 .2rem;font-size:.86rem}
+.sample{display:inline-block;font:500 .62rem var(--mono);letter-spacing:.1em;text-transform:uppercase;background:var(--sun);color:var(--night);padding:.15rem .4rem;border-radius:4px}
+.flow{list-style:none;padding:0;margin:0;display:grid;gap:.55rem}
+.flow li{display:flex;gap:.7rem;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem;font-size:.9rem}
+.flow li b{font:500 .7rem var(--mono);color:var(--lime);min-width:3.2rem;padding-top:.15rem}
+label{display:block;font-size:.76rem;color:var(--inkm);margin:.6rem 0 .2rem}
+select,input[type=date]{width:100%;padding:.55rem .6rem;border-radius:10px;border:1px solid rgba(31,61,47,.25);background:#fff;font:inherit;color:var(--ink)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:.8rem}
+.cal div{background:#fff;border-radius:8px;min-height:62px;padding:.3rem;font-size:.64rem;color:var(--inkm);border:1px solid rgba(31,61,47,.1)}
+.cal div b{display:block;color:var(--ink);font-size:.7rem}
+.cal i{display:block;margin-top:.2rem;font-style:normal;border-radius:4px;padding:.1rem .2rem;color:#fff;font-size:.6rem}
+.ig{background:#C13584}.fb{background:#1877F2}.gb{background:#2F5A49}
+.end{padding:3rem 0 4rem;border-top:1px solid var(--line)}
+footer{color:var(--muted);font-size:.8rem;padding:1.5rem 0 3rem;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:no-preference){.bub,.rev{animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">TEKI SOLVES</a><span class="tag">Demo · sample content</span></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<p class="eyebrow">A demo for you · 2 ideas</p>
+<h1>Look sharp <em>everywhere you're shared.</em></h1>
+<p class="lede">Two ideas, shown on a sample villa site: link previews that show your name instead of a generic word, and a month of villa posts planned in one sitting.</p>
+<p class="note">Everything on this page uses an invented villa brand, Casa Lumen, with sample content. We haven't copied anything from your website. It's here only to show how each idea works.</p>
+</div></section>
+
+<section class="demo"><div class="wrap grid">
+<div>
+<p class="step">01</p>
+<h2>How your link looks <em>when it's shared</em></h2>
+<p class="why">Most villa enquiries start with someone sending a link to the people they're travelling with. The preview card is the first thing they see. <b>A homepage title like “Home” is what people see in the chat.</b> The fix is a few lines in the page's code (Open Graph tags), so every share shows your name, a short line and a photo.</p>
+<div class="seg" role="group" aria-label="Preview"><button data-set="og:before" aria-pressed="true">Before</button><button data-set="og:after" aria-pressed="false">After</button></div>
+</div>
+<div class="phone"><div class="screen chat" style="padding:0">
+<div class="chathead">Bali trip 🌴 (4)</div>
+<div class="chat">
+<div class="bub">Found us a place for March, look 👇<span class="t">18:02</span></div>
+<div class="bub me" data-show="og:before"><div class="card bad"><div class="img"></div><div class="txt"><b>Home</b><small>casalumen-demo.com</small></div></div>casalumen-demo.com<span class="t">18:03</span></div>
+<div class="bub me" data-show="og:after" hidden><div class="card"><div class="img"></div><div class="txt"><b>Casa Lumen · Private pool villas in Bali</b><small>Four-bedroom villas, staffed, minutes from the beach.</small></div></div>casalumen-demo.com<span class="t">18:03</span></div>
+<div class="bub">Ooh 😍 book it<span class="t">18:04</span></div>
+</div></div></div>
+</div></section>
+
+<section class="demo"><div class="wrap grid">
+<div>
+<p class="step">02</p>
+<h2>A month of posts, <em>planned in one sitting</em></h2>
+<p class="why">Each villa gets a steady rhythm of posts across Instagram, Facebook and Google, scheduled ahead with free or low-cost tools. <b>You approve the plan once a month</b>; publishing happens on its own. Nothing goes out without your sign-off.</p>
+</div>
+<div class="phone"><div class="screen">
+<div class="vbar"><span class="vlogo">Casa Lumen</span><span class="small">January plan</span></div>
+<div class="cal" aria-label="Sample posting calendar">
+<div><b>Mon</b><i class="ig">Villa reel</i></div><div><b>Tue</b></div><div><b>Wed</b><i class="gb">Google post</i></div><div><b>Thu</b><i class="fb">Guest tip</i></div><div><b>Fri</b><i class="ig">Pool story</i></div><div><b>Sat</b></div><div><b>Sun</b><i class="ig">Sunset</i></div>
+<div><b>Mon</b><i class="ig">Chef reel</i></div><div><b>Tue</b></div><div><b>Wed</b><i class="gb">Offer</i></div><div><b>Thu</b><i class="fb">Area guide</i></div><div><b>Fri</b><i class="ig">Room tour</i></div><div><b>Sat</b></div><div><b>Sun</b><i class="ig">Review</i></div>
+</div>
+<p class="small" style="padding:0 1rem 1rem"><span class="sample">Sample plan</span> Approved 28 Dec · 12 posts scheduled</p>
+</div></div>
+</div></section>
+
+<section class="end"><div class="wrap">
+<p class="eyebrow">What happens next</p>
+<h2>Built on <em>your</em> site, in your style.</h2>
+<p class="lede">This demo uses a made-up villa brand on purpose. If it's useful, we'd build the same thing on your own website with your own branding, and walk you through it on a short call. No obligation either way.</p>
+<p class="lede" style="color:var(--fg)">Interested? Just reply to my message.</p>
+</div></section>
+</main>
+<footer><div class="wrap">
+Concept demo by Teki Solves. "Casa Lumen", its villas, reviews, dates and messages are invented for illustration and don't belong to any real business. Nothing you type here is sent or stored, and this page uses no tracking.
+</div></footer>
+<script>
+// Toggle groups: buttons with data-set="group:value" switch elements with data-show="group:value".
+document.querySelectorAll('[data-set]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var g=b.dataset.set.split(':')[0];
+    document.querySelectorAll('[data-set^="'+g+':"]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    document.querySelectorAll('[data-show^="'+g+':"]').forEach(function(el){el.hidden=el.dataset.show!==b.dataset.set});
+  });
+});
+</script>
+</body>
+</html>
