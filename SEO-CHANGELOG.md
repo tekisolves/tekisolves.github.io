@@ -2,6 +2,11 @@
 
 Newest first. Updated automatically after every deploy.
 
+## 2026-12-10 14:39 UTC: Private villa demo pages for outreach (PR #58)
+
+- (no details in the commit message)
+- SEO check after deploy: 42 pages checked, 0 critical problems, 0 minor warnings
+
 ## 2026-12-09 18:12 UTC: Labs land on the bug; posts without the lab characters; fill 13 and 16 Dec (PR #57)
 
 - (no details in the commit message)
