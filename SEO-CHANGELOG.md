@@ -2,6 +2,12 @@
 
 Newest first. Updated automatically after every deploy.
 
+## 2026-12-11 11:27 UTC: Services page: Never lose a high-value enquiry (PR #60)
+
+- (no details in the commit message)
+- Areas changed: Design and layout, Documentation, Images, Page templates and SEO tags
+- SEO check after deploy: 44 pages checked, 0 critical problems, 0 minor warnings
+
 ## 2026-12-11 10:53 UTC: Private wedding venue demo page for outreach (PR #59)
 
 - (no details in the commit message)
