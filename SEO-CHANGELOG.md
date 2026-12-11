@@ -2,6 +2,11 @@
 
 Newest first. Updated automatically after every deploy.
 
+## 2026-12-11 10:53 UTC: Private wedding venue demo page for outreach (PR #59)
+
+- (no details in the commit message)
+- SEO check after deploy: 43 pages checked, 0 critical problems, 0 minor warnings
+
 ## 2026-12-10 14:39 UTC: Private villa demo pages for outreach (PR #58)
 
 - (no details in the commit message)
