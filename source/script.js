@@ -131,6 +131,12 @@
     const successMessage = $('successMessage');
     const msg = form.message, count = $('c-msg');
     const formOpenedAt = Date.now();
+    // Arriving from the Services page (?topic=health-check): pick that topic and ask for the website.
+    if (new URLSearchParams(location.search).get('topic') === 'health-check') {
+      const r = form.querySelector('input[name="trackInterest"][value="Enquiry Health Check"]');
+      if (r) r.checked = true;
+      msg.placeholder = 'Your website address, and what you sell (for example: weddings, villa stays, tours).';
+    }
     const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 
     // one rule per field, checked on blur and again on submit
@@ -251,7 +257,7 @@
       hero.addEventListener('pointerenter', () => hero.style.setProperty('--spot', '1'));
     }
     if ('IntersectionObserver' in window) {
-      const scenes = document.querySelectorAll('.ldia-wrap, .c3');
+      const scenes = document.querySelectorAll('.ldia-wrap, .c3, .orb-stage');
       const io3 = new IntersectionObserver(entries => {
         entries.forEach(en => { en.target.dataset.inview = en.isIntersecting ? '1' : ''; en.target.classList.toggle('is-paused', !en.isIntersecting || document.hidden); });
       }, { threshold: 0 });
