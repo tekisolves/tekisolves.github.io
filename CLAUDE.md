@@ -72,6 +72,11 @@ Owner: Teki Solves. No personal name anywhere on the site or in posts (owner's r
 - Series get Previous / Next and "X of Y" (`.pager`). Every page ends with `next_missions()` cards. No dead ends.
 - `subscribe_strip()`: Bug of the week sign-up on Gumroad's subscribe page. Store and sign-up clicks are counted by the beacon.
 
+## Services page (services.html)
+- "Never lose a high-value enquiry": free Enquiry Health Check, WhatsApp Enquiry Kit €750, Instant First Reply €450, Enquiry Tracking €350, Enquiry Rescue bundle €1,350. Data in `SERVICES`, `BUNDLE` and `LEAKS` in build.py.
+- Every number on it comes from our own checks (logged in the Outreach Tracker, Signals tab) or a linked source. Never name the businesses we checked. No client results until a client has really had them.
+- Morphs use same-page view transitions (`document.startViewTransition`, plain state change without it); the enquiry orbit is CSS 3D, paused off-screen and still for reduced motion.
+
 ## Analytics
 - Cloudflare Web Analytics on every page, plus the cookie-free engagement beacon (`source/beacon.js` + `.github/beacon/`, setup in its README). On only when the repo variable `BEACON_URL` is set. Results on the admin dashboard. GPC and DNT switch it off; the privacy policy describes it.
 - Home links are always `/` or `../`, never `index.html` (`clean_home_links()` in build.py), so analytics counts the homepage as one page.

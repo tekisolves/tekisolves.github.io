@@ -126,6 +126,7 @@ LAB_CHALLENGES = {l["key"]: len(lab_challenges(l["key"])) for l in LABS}   # ope
 
 # Each item is (href, label), or a group: {"href", "label", "children": [(href, label, blurb)]}.
 NAV = [
+    ("services.html", "Services"),
     ("products.html", "Products"),
     {"href": "labs/", "label": "Labs", "children": [(l["href"], l["name"], l["tagline"]) for l in LABS]},
     ("blog/", "Blog"),
@@ -221,7 +222,7 @@ def shell(path, title, desc, body, current="", robots="index, follow", og_image=
     <div><a class="brand" href="index.html" aria-label="Teki Solves home"><span class="brand-mark"><img src="assets/logo-diamond.png" alt="Teki Solves logo" width="26" height="26"></span><span class="brand-text">TEKI / SOLVES</span></a>
     <p class="mono gold-metal" style="margin-top:1rem;font-size:.72rem;letter-spacing:.14em">KEEP IT SIMPLE, PROBLEM SOLVED.</p></div>
     {social_links()}
-    <div class="footer-links"><a href="products.html">Products</a><a href="labs/">Labs</a><a href="react-interview-lab/">React Lab</a><a href="typescript-interview-lab/">TypeScript Lab</a><a href="blog/">Blog</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy-policy.html">Privacy Policy</a><a href="cookie-policy.html">Cookie Policy</a><a href="{ITCH_PROFILE}" target="_blank" rel="noopener">Teki Solves on itch.io</a><button class="footer-link cookie-settings-trigger" type="button">Cookie Settings</button></div>
+    <div class="footer-links"><a href="services.html">Services</a><a href="products.html">Products</a><a href="labs/">Labs</a><a href="react-interview-lab/">React Lab</a><a href="typescript-interview-lab/">TypeScript Lab</a><a href="blog/">Blog</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy-policy.html">Privacy Policy</a><a href="cookie-policy.html">Cookie Policy</a><a href="{ITCH_PROFILE}" target="_blank" rel="noopener">Teki Solves on itch.io</a><button class="footer-link cookie-settings-trigger" type="button">Cookie Settings</button></div>
     <div class="footer-meta"><a href="mailto:{EMAIL}" style="text-decoration:none">{EMAIL}</a><span>© 2026 Teki Solves</span></div>
   </div>
 </footer>
@@ -726,6 +727,7 @@ def contact():
         <div class="field"><label for="f-biz">Business or project name <small>(optional)</small></label><input id="f-biz" name="businessName" type="text" autocomplete="organization" maxlength="160"></div>
         <fieldset class="field topics"><legend>What is this about?</legend>
           <div class="topic-row">
+            <label class="topic"><input type="radio" name="trackInterest" value="Enquiry Health Check"><span>A free health check</span></label>
             <label class="topic"><input type="radio" name="trackInterest" value="Digital Products"><span>A product</span></label>
             <label class="topic"><input type="radio" name="trackInterest" value="Product idea or request"><span>An idea or request</span></label>
             <label class="topic"><input type="radio" name="trackInterest" value="Not sure" checked><span>Something else</span></label>
@@ -749,6 +751,310 @@ def contact():
   </div>
 </section>
 ''' + next_missions(LAB_MISSIONS + [("products.html", "Shop", "Products", "Game assets and interview guides.")], "While you wait"), current="contact.html")
+
+# ---------- services: "Never lose a high-value enquiry" (built from our own site checks, Dec 2026) ----------
+# Prices: competitive with agency onboarding, above marketplace gigs (see Operations Log, 11 Dec 2026).
+SERVICES = [
+    {"id": "check", "kicker": "Start here", "name": "Enquiry Health Check", "price": "Free",
+     "short": "We test every way a customer can reach you, by hand, on a phone and a laptop.",
+     "items": ["Phone, email and WhatsApp links tapped and checked", "Every language version of your site opened",
+               "Share previews checked on WhatsApp and Facebook", "Enquiry form sent with a test message, with your permission",
+               "A short written report with what we found, in plain language"],
+     "time": "Within 2 working days", "note": "No obligation. If nothing is broken, we'll tell you."},
+    {"id": "kit", "kicker": "Most chosen", "name": "WhatsApp Enquiry Kit", "price": "€750",
+     "short": "A WhatsApp button that collects the details first, so every enquiry arrives ready to answer.",
+     "items": ["Smart WhatsApp button that asks for dates, guests and what they need", "WhatsApp Business profile set up: hours, greeting, away message, quick replies",
+               "Every broken phone, email and share link on your site fixed", "Tested on iPhone, Android and desktop before handover",
+               "30 days of support after handover"],
+     "time": "About 5 working days", "note": "One-off price. The WhatsApp Business app itself is free."},
+    {"id": "reply", "kicker": "Add-on", "name": "Instant First Reply", "price": "€450",
+     "short": "A warm reply within minutes, day or night, then you take over.",
+     "items": ["First reply with your brochure and the next step, in your words", "One gentle follow-up if they go quiet, never more",
+               "Works on WhatsApp and email", "You approve every message before it goes live",
+               "Nothing is sent to anyone who asked you to stop"],
+     "time": "About 3 working days", "note": "Pairs with the WhatsApp Enquiry Kit."},
+    {"id": "track", "kicker": "Add-on", "name": "Enquiry Tracking", "price": "€350",
+     "short": "See where every enquiry came from: Instagram, Google, a listing site or word of mouth.",
+     "items": ["Tagged links for your bio, ads and listings", "Each enquiry logged with its source in a simple sheet you own",
+               "A monthly one-page summary you can read in two minutes", "Set up to respect privacy law: only what you need, kept safely"],
+     "time": "About 3 working days", "note": "You own the data. No monthly fee from us."},
+]
+BUNDLE = {"name": "Enquiry Rescue", "price": "€1,350", "was": "€1,550",
+          "line": "The Kit, Instant First Reply and Enquiry Tracking together. Everything you need to stop losing enquiries."}
+
+# Leaks we actually found on real sites (9 to 11 Dec 2026). Businesses are never named.
+LEAKS = [
+    ("01", "The email link that can't send", 'mailto:&lt;strong&gt;hello@…&lt;/strong&gt;', "mailto:hello@…",
+     "The address behind the link had formatting code inside it, so most email apps refuse it."),
+    ("02", "The phone number that won't dial", "tel:27 83 …", "tel:+27 83 …",
+     "One missing “+” and the call fails. A “00” prefix fails from the US and Canada."),
+    ("03", "The English site that shows an error", "/en/ → Error 402", "/en/ → your venue",
+     "A lapsed translation plugin took every English page offline, and English browsers were sent straight to it."),
+    ("04", "The share that says “Home”", "og:title = Home", "og:title = Your Venue · Weddings",
+     "When couples forward your link, the preview is the first thing the partner sees."),
+    ("05", "No quick way to ask", "email only", "wa.me/…?text=…",
+     "Guests abroad want to send one quick message first. A form or an email address feels like homework."),
+]
+
+def services_page():
+    cards = "".join(f'''<article class="svc-card{' is-hot' if s['id']=='kit' else ''} reveal" data-svc="{s['id']}" style="view-transition-name:svc-{s['id']}">
+  <span class="svc-kick">{esc(s['kicker'])}</span>
+  <h3>{esc(s['name'])}</h3>
+  <p class="svc-price"><b>{esc(s['price'])}</b>{'' if s['price']=='Free' else '<small>one-off</small>'}</p>
+  <p class="svc-short">{esc(s['short'])}</p>
+  <button class="svc-open" type="button" aria-expanded="false" aria-controls="svcPanel" data-open="{s['id']}">What's included <span aria-hidden="true">→</span></button>
+</article>''' for s in SERVICES)
+    panels = json.dumps({s["id"]: s for s in SERVICES}, ensure_ascii=False)
+    leaks = "".join(f'''<button class="leak reveal" type="button" aria-pressed="false" data-leak="{n}">
+  <span class="leak-n">LEAK {n}</span><b>{esc(t)}</b>
+  <code class="leak-code" style="view-transition-name:leak-{n}"><span class="was">{bad}</span><span class="now">{good}</span></code>
+  <span class="leak-why">{esc(why)}</span><span class="leak-hint" aria-hidden="true"><span class="was">Tap to fix</span><span class="now">Fixed ✓</span></span>
+</button>''' for n, t, bad, good, why in LEAKS)
+    orbit = "".join(f'<span class="orb-chip{" bad" if bad else ""}" style="--a:{i*72}deg" data-fix="{fix}"><span class="orb-face"><i></i><b>{lab}</b><em>{st}</em></span></span>'
+                    for i, (lab, st, fix, bad) in enumerate([("WhatsApp", "missing", "button live", True), ("Email", "can’t send", "fixed", True),
+                                                            ("Call", "won’t dial", "+ added", True), ("Form", "working", "working", False), ("Share", "says “Home”", "preview fixed", True)]))
+    schema = json.dumps({"@context": "https://schema.org", "@type": "Service", "name": "Enquiry Rescue",
+        "serviceType": "Website enquiry and WhatsApp setup for venues, villas and tour operators",
+        "provider": {"@type": "Organization", "name": "Teki Solves", "url": SITE_URL + "/"}, "areaServed": "Worldwide",
+        "offers": [{"@type": "Offer", "name": s["name"], "price": s["price"].replace("€", "").replace(",", "").replace("Free", "0"), "priceCurrency": "EUR"} for s in SERVICES]}, ensure_ascii=False)
+    body = '''
+<section class="hero svc-hero">
+  <span class="haze" aria-hidden="true"><i></i><i></i><i></i></span>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Services • Venues, villas, tours and property</span>
+      <h1>Never lose a <span>high-value enquiry.</span></h1>
+      <p>When one enquiry is worth thousands, every broken link, slow reply and missing WhatsApp button costs real money. We find the leaks on your website and fix them, with clear, fixed prices.</p>
+      <p class="tagline">Keep it simple, problem solved.</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="contact.html?topic=health-check">Get a free health check</a><a class="link-arrow" href="#prices">See prices</a></div>
+    </div>
+    <div class="hero-art svc-art tilt3d">
+      <div class="orb-stage" aria-hidden="true">
+        <div class="orb-core">''' + diamond3d().replace('ldia-wrap', 'ldia-wrap svc-dia') + '''</div>
+        <div class="orb-tilt"><div class="orb-ring">''' + orbit + '''</div></div>
+        <span class="orb-scan"></span>
+      </div>
+      <div class="orb-hud" id="orbHud" style="view-transition-name:orb-hud" aria-live="polite">
+        <span class="hud-k">// SAMPLE SITE</span>
+        <b class="hud-t">4 of 5 ways in are leaking</b>
+        <span class="hud-s">Run the check to see them fixed.</span>
+        <button class="btn btn-primary btn-sm" id="orbRun" type="button">Run the check</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band band-cream" aria-labelledby="leaks-h">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="eyebrow">What we keep finding</span><h2 id="leaks-h">Five leaks, all found on real sites this month.</h2>
+    <p>Between 9 and 11 December 2026 we checked over 40 hospitality and property websites by hand, in a real browser. These are the problems we found most. Tap one to see the fix.</p></div>
+    <div class="leaks">''' + leaks + '''</div>
+    <p class="svc-small">We never name the businesses we check. Every example above is real, and every one is a small fix.</p>
+  </div>
+</section>
+
+<section class="band svc-numbers" aria-labelledby="num-h">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="eyebrow">Our own numbers</span><h2 id="num-h">We measure before we sell.</h2>
+    <p class="lede">Before we offer anything to a type of business, we check ten of them. Sometimes the answer is: you don't need us.</p></div>
+    <div class="nums">
+      <div class="num reveal"><span class="num-big" data-count="8">8</span><span class="num-of">/10</span><p>wedding venues we checked had no WhatsApp route for couples.</p></div>
+      <div class="num reveal d1"><span class="num-big" data-count="7">7</span><span class="num-of">/10</span><p>had no enquiry form on their wedding page, only an email address or a phone number.</p></div>
+      <div class="num reveal d2"><span class="num-big" data-count="8">8</span><span class="num-of">/10</span><p>safari operators already had WhatsApp. So we don't pitch them. Honest beats busy.</p></div>
+    </div>
+    <p class="svc-small" style="margin-top:1.6rem">Source: our own checks, 11 December 2026, main and wedding pages, real browser.</p>
+  </div>
+</section>
+
+<section class="band band-cream" aria-labelledby="why-h">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="eyebrow">Why it matters</span><h2 id="why-h">Enquiries go cold fast.</h2>
+    <p>The research is old and the habit hasn't changed: most businesses reply too slowly, on channels their customers don't use.</p></div>
+    <div class="facts">
+      <a class="fact reveal" href="https://hbr.org/2011/03/the-short-life-of-online-sales-leads" target="_blank" rel="noopener"><b>37%</b><p>of 2,241 US companies replied to a web enquiry within an hour. The average reply took 42 hours.</p><span>Harvard Business Review, 2011 ↗</span></a>
+      <a class="fact reveal d1" href="https://techcrunch.com/2023/06/27/whatsapp-business-crosses-200m-maus-introduces-personlized-messages-feature/" target="_blank" rel="noopener"><b>200M+</b><p>people use the WhatsApp Business app each month, up from 50 million in 2020. WhatsApp itself passed 3 billion.</p><span>Meta, via TechCrunch ↗</span></a>
+      <a class="fact reveal d2" href="https://www.airbnb.com/help/article/1857" target="_blank" rel="noopener"><b>15.5%</b><p>is the service fee most Airbnb hosts now pay on every booking. Every direct booking keeps that.</p><span>Airbnb Help Centre ↗</span></a>
+      <a class="fact reveal d3" href="https://business.google.com/us/think/consumer-insights/navigating-purchase-behavior-and-decision-making/" target="_blank" rel="noopener"><b>Now</b><p>“The longer you have to wait for a product, the weaker the proposition becomes.” Google calls it the power of now.</p><span>Think with Google ↗</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="prices" aria-labelledby="prices-h">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="eyebrow">Services and prices</span><h2 id="prices-h">Fixed prices. No monthly fees from us.</h2>
+    <p class="lede">Start with the free check. If we find nothing worth fixing, we'll say so.</p></div>
+    <div class="svc-grid">''' + cards + '''</div>
+    <div class="svc-bundle reveal"><div><span class="svc-kick">Bundle · save €200</span><h3>''' + BUNDLE["name"] + '''</h3><p>''' + esc(BUNDLE["line"]) + '''</p></div>
+      <p class="svc-price"><s>''' + BUNDLE["was"] + '''</s><b>''' + BUNDLE["price"] + '''</b><small>one-off</small></p></div>
+    <p class="svc-small">Prices in euro, per website. Half to start, half at handover. Any third-party costs, such as paid WhatsApp messaging, are passed on at cost and agreed first.</p>
+    <div class="svc-panel" id="svcPanel" role="dialog" aria-modal="false" aria-labelledby="svcPanelTitle" hidden>
+      <button class="svc-close" type="button" aria-label="Close">×</button>
+      <span class="svc-kick" data-k></span><h3 id="svcPanelTitle" data-n></h3>
+      <p class="svc-price"><b data-p></b></p>
+      <ul class="list" data-i></ul>
+      <p class="svc-meta"><span data-t></span> · <span data-no></span></p>
+      <a class="btn btn-primary btn-sm" href="contact.html?topic=health-check">Start with a free check</a>
+    </div>
+  </div>
+</section>
+
+<section class="band band-cream" aria-labelledby="demo-h">
+  <div class="wrap cols">
+    <div class="reveal stack"><span class="eyebrow">Try it</span><h2 id="demo-h">An enquiry that arrives complete.</h2>
+      <p>This is the button we build, on a made-up venue. Pick a date and a guest count and watch the message write itself. Nothing is sent anywhere.</p>
+      <p style="margin-top:1rem"><a class="link-arrow" href="p/demo-c43d52/" style="color:var(--ink)">Full wedding demo</a> &nbsp; <a class="link-arrow" href="p/demo-536434/" style="color:var(--ink)">Villa demo</a></p></div>
+    <div class="svc-try reveal d1">
+      <div class="try-bar"><span>Quinta Lumen · sample</span><span>Weddings</span></div>
+      <div class="try-body">
+        <label for="tDate">Wedding date</label><input id="tDate" type="date" value="2027-09-18">
+        <label for="tGuests">Guests</label><select id="tGuests"><option>Under 50</option><option selected>50 to 100</option><option>100 to 150</option><option>150+</option></select>
+        <button class="btn btn-wa" id="tGo" type="button">Ask about our date</button>
+        <div class="try-msg" id="tMsg" style="view-transition-name:try-msg" hidden></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="guardian svc-guardian" aria-labelledby="solver-h">
+  <div class="guardian-art"><img src="assets/guardian.webp" srcset="assets/guardian-1200.webp 1200w, assets/guardian.webp 1920w" sizes="100vw" alt="The Teki Solves guardian, an armoured figure standing under a full moon" width="1920" height="1080" loading="lazy" decoding="async"><span class="guardian-scan" aria-hidden="true"></span></div>
+  <div class="wrap guardian-copy reveal">
+    <span class="eyebrow" style="color:var(--lime)">How we check</span>
+    <h2 id="solver-h">Every path, by hand.</h2>
+    <p>No automated scores and no scare tactics. We tap every link on a phone and a laptop, open every language and read what your customer would see. If a tool says something is broken, we confirm it ourselves before we tell you.</p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="eyebrow">How it works</span><h2 id="how-h">Four steps, no surprises.</h2></div>
+    <ol class="svc-steps">
+      <li class="reveal"><b>01</b><h3>Free check</h3><p>Send your website. Within 2 working days you get a short report in plain language.</p></li>
+      <li class="reveal d1"><b>02</b><h3>Agree in writing</h3><p>A fixed price and a simple agreement. If we handle customer data, a data processing agreement too.</p></li>
+      <li class="reveal d2"><b>03</b><h3>We build it</h3><p>Usually 3 to 5 working days. We test on iPhone, Android and desktop before you see it.</p></li>
+      <li class="reveal d3"><b>04</b><h3>Hand over</h3><p>You own every account and every file. 30 days of support, then help whenever you need it.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band band-cream" aria-labelledby="promise-h">
+  <div class="wrap cols">
+    <div class="reveal stack"><span class="eyebrow">Our promises</span><h2 id="promise-h">Honest work, on your terms.</h2></div>
+    <div class="prose reveal d1">
+      <ul class="list">
+        <li>No fake reviews, no invented testimonials, ever.</li>
+        <li>We never pose as a customer. Test enquiries only with your permission.</li>
+        <li>No lock-in. Your accounts, your data, your files.</li>
+        <li>Automatic messages never pressure anyone, and stop the moment someone asks.</li>
+        <li>We say no when you don't need us.</li>
+      </ul>
+      <p class="pull" style="margin-top:1.6rem">Less leaking. More booking.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="faq-h">
+  <div class="wrap cols">
+    <div class="reveal stack"><span class="eyebrow">Questions</span><h2 id="faq-h">Good to know.</h2></div>
+    <div class="reveal d1">
+      <details class="faq"><summary>Who is this for?</summary><p>Businesses where one enquiry is worth a lot and the sale happens in a conversation: wedding venues, villa and holiday rentals, tour and safari operators, retreats, charters and boutique property agents.</p></details>
+      <details class="faq"><summary>Do I need the paid WhatsApp API?</summary><p>Usually not. The free WhatsApp Business app covers greeting messages, away messages and quick replies for most small teams. If you need more, we explain the costs before anything is set up.</p></details>
+      <details class="faq"><summary>Will it change how my website looks?</summary><p>We match your existing design. The button and links fit in; your site keeps its look.</p></details>
+      <details class="faq"><summary>What if my site is on Wix, Squarespace or WordPress?</summary><p>All fine. We work with what you have and only need the access the job requires.</p></details>
+      <details class="faq"><summary>What does the free check include?</summary><p>Every way a customer can reach you, tested by hand, and a short written report. No obligation, and no follow-up pressure.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band band-cream" aria-labelledby="go-h">
+  <div class="wrap">
+    <div class="cta-card reveal">
+      <h2 id="go-h">Find out what your website is leaking.</h2>
+      <p>Send us your website address. A free, honest check, back within 2 working days.</p>
+      <p class="tagline">Keep it simple, problem solved.</p>
+      <div class="cta-actions"><a class="btn btn-primary" href="contact.html?topic=health-check">Get a free health check</a><a class="link-arrow" href="mailto:__EMAIL__?subject=Free%20Enquiry%20Health%20Check">Or email us</a></div>
+    </div>
+  </div>
+</section>
+<script>
+/* Services page: orbit health check (morph), leak cards (morph), service panels (card-to-panel morph), try-it demo.
+   View transitions where supported; plain state changes otherwise. Reduced motion: no animation. */
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function morph(fn) { if (!reduce && document.startViewTransition) document.startViewTransition(fn); else fn(); }
+
+  // Hero: run the health check on the sample site.
+  var run = document.getElementById('orbRun'), stage = document.querySelector('.orb-stage'), hud = document.getElementById('orbHud');
+  if (run) run.addEventListener('click', function () {
+    var fixed = stage.classList.contains('is-fixed');
+    morph(function () {
+      stage.classList.toggle('is-fixed', !fixed); hud.classList.toggle('is-fixed', !fixed);
+      hud.querySelector('.hud-k').textContent = fixed ? '// SAMPLE SITE' : '// SAMPLE SITE · AFTER';
+      hud.querySelector('.hud-t').textContent = fixed ? '4 of 5 ways in are leaking' : 'All 5 ways in are open';
+      hud.querySelector('.hud-s').textContent = fixed ? 'Run the check to see them fixed.' : 'WhatsApp live, links fixed, previews named.';
+      run.textContent = fixed ? 'Run the check' : 'Show before';
+      stage.querySelectorAll('.orb-chip').forEach(function (c) {
+        var em = c.querySelector('em'); if (!c.dataset.was) c.dataset.was = em.textContent;
+        em.textContent = fixed ? c.dataset.was : c.dataset.fix;
+      });
+    });
+  });
+
+  // Leak cards: tap to see the fix.
+  document.querySelectorAll('.leak').forEach(function (b) {
+    b.addEventListener('click', function () { morph(function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); }); });
+  });
+
+  // Number counters (count up once when seen).
+  var nums = document.querySelectorAll('[data-count]');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) {
+      if (!e.isIntersecting) return; io.unobserve(e.target);
+      var t = +e.target.dataset.count, i = 0; e.target.textContent = '0';
+      var id = setInterval(function () { e.target.textContent = ++i; if (i >= t) clearInterval(id); }, 90);
+    }); }, { threshold: .6 });
+    nums.forEach(function (n) { io.observe(n); });
+  }
+
+  // Service cards morph into the detail panel.
+  var data = __PANELS__, panel = document.getElementById('svcPanel'), openCard = null, opener = null;
+  function fill(s) {
+    panel.querySelector('[data-k]').textContent = s.kicker; panel.querySelector('[data-n]').textContent = s.name;
+    panel.querySelector('[data-p]').textContent = s.price + (s.price === 'Free' ? '' : ' one-off');
+    var ul = panel.querySelector('[data-i]'); ul.textContent = '';
+    s.items.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+    panel.querySelector('[data-t]').textContent = s.time; panel.querySelector('[data-no]').textContent = s.note;
+  }
+  function close() {
+    if (!openCard) return; var c = openCard, o = opener;
+    morph(function () { panel.hidden = true; panel.style.viewTransitionName = ''; c.style.visibility = ''; c.style.viewTransitionName = 'svc-' + c.dataset.svc; o.setAttribute('aria-expanded', 'false'); });
+    openCard = null; o.focus();
+  }
+  document.querySelectorAll('.svc-open').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var card = b.closest('.svc-card'); if (openCard === card) return close(); if (openCard) close();
+      fill(data[b.dataset.open]); opener = b;
+      morph(function () { card.style.viewTransitionName = 'none'; card.style.visibility = 'hidden'; panel.style.viewTransitionName = 'svc-' + card.dataset.svc; panel.hidden = false; b.setAttribute('aria-expanded', 'true'); });
+      openCard = card; setTimeout(function () { panel.querySelector('.svc-close').focus(); }, reduce ? 0 : 420);
+    });
+  });
+  panel.querySelector('.svc-close').addEventListener('click', close);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+
+  // Try-it: the message writes itself (nothing is sent).
+  var go = document.getElementById('tGo');
+  if (go) go.addEventListener('click', function () {
+    var d = new Date(document.getElementById('tDate').value + 'T12:00:00');
+    var ds = isNaN(d) ? 'our date' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    var m = document.getElementById('tMsg');
+    morph(function () { m.textContent = 'Hi Quinta Lumen! We\\u2019re planning our wedding for ' + ds + ', ' + document.getElementById('tGuests').value.toLowerCase() + ' guests. Is the date available?'; m.hidden = false; });
+  });
+})();
+</script>'''
+    body = body.replace("__EMAIL__", EMAIL).replace("__PANELS__", panels)
+    return shell("services.html", "Enquiry Rescue for Venues, Villas & Tours | Teki Solves",
+        "Fix the leaks that lose high-value enquiries: broken links, missing WhatsApp, slow replies. Free health check, then fixed prices from €350.",
+        body, current="services.html", og_image="assets/og-services.png", head_extra=f'<script type="application/ld+json">{schema}</script>')
+
 
 def legal(src, out, current_title):
     s = open(os.path.join(LEGACY, src), encoding="utf-8").read()
@@ -1251,7 +1557,7 @@ shutil.copytree(os.path.join(HERE, "lab"), os.path.join(OUT, "lab"))   # React L
 if os.path.isdir(os.path.join(HERE, "clients")):
     shutil.copytree(os.path.join(HERE, "clients"), os.path.join(OUT, "p"))
 
-pages = {"index.html": home(), "products.html": products_page(), "about.html": about(), "contact.html": contact(), "404.html": not_found()}
+pages = {"index.html": home(), "products.html": products_page(), "about.html": about(), "contact.html": contact(), "services.html": services_page(), "404.html": not_found()}
 for src, title in (("privacy-policy.html", "Privacy Policy"), ("cookie-policy.html", "Cookie Policy")):
     if os.path.exists(os.path.join(LEGACY, src)):
         pages[src] = legal(src, src, title)
