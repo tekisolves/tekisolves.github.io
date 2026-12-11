@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Wedding enquiries demo · Teki Solves</title>
+<meta name="description" content="A short interactive demo of a WhatsApp wedding enquiry button and an instant first reply.">
+<meta property="og:title" content="Wedding enquiries demo · Teki Solves">
+<meta property="og:description" content="A short interactive demo of a WhatsApp wedding enquiry button and an instant first reply.">
+<meta property="og:image" content="https://tekisolves.github.io/assets/guardian-1200.webp">
+<link rel="icon" href="../../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#101311;--surface:#1A201C;--fg:#F4F3ED;--muted:#A9B1AA;--line:#2A312C;--lime:#B2DD31;--sun:#F2B63D;
+ --paper:#F6F1E3;--paper2:#EDE6D0;--ink:#1F3D2F;--inkm:#4A5E50;--wa:#25D366;--wabg:#E9E2D8;
+ --sans:'Manrope',system-ui,sans-serif;--display:'Space Grotesk',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif;--mono:'DM Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--fg);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{width:min(calc(100% - 2.5rem),1040px);margin-inline:auto}
+header.top{border-bottom:1px solid var(--line);padding:1rem 0}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.brand{font:500 .72rem/1 var(--mono);letter-spacing:.18em;text-decoration:none}
+.tag{font:500 .68rem/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--night);background:var(--sun);padding:.35rem .6rem;border-radius:99px}
+.hero{padding:3.5rem 0 2rem}
+.eyebrow{font:500 .7rem/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.04em;line-height:1.02;margin:0}
+h1{font-size:clamp(2.2rem,7vw,4.2rem);margin:.6rem 0 1rem}
+h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--lime)}
+h2{font-size:clamp(1.6rem,4.5vw,2.4rem)}
+.lede{color:var(--muted);max-width:40rem;font-size:1.05rem}
+.note{border:1px dashed var(--line);border-radius:14px;padding:.9rem 1rem;color:var(--muted);font-size:.88rem;margin-top:1.4rem;max-width:40rem}
+section.demo{padding:2.6rem 0;border-top:1px solid var(--line)}
+.grid{display:grid;gap:1.6rem;align-items:center;grid-template-columns:1fr}
+@media(min-width:860px){.grid{grid-template-columns:1fr 1fr}}
+.why{color:var(--muted)}
+.why b{color:var(--fg)}
+.step{font:500 .7rem var(--mono);color:var(--lime);letter-spacing:.14em}
+/* phone */
+.phone{width:min(100%,340px);margin-inline:auto;background:#0B0D0C;border:1px solid var(--line);border-radius:34px;padding:12px;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.screen{border-radius:24px;overflow:hidden;background:var(--paper);color:var(--ink);min-height:420px;position:relative}
+.vbar{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1rem;border-bottom:1px solid rgba(31,61,47,.15)}
+.vlogo{font-family:var(--serif);font-size:1.25rem;font-style:italic}
+.vhero{height:150px;background:radial-gradient(120% 90% at 80% 10%,#F2B63D 0,#E58B4B 38%,#2F5A49 75%,#1F3D2F 100%);position:relative}
+.vhero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(180deg,transparent,rgba(31,61,47,.55))}
+.vhero span{position:absolute;left:1rem;bottom:.7rem;color:#fff;font:600 1.05rem var(--display);z-index:1}
+.vbody{padding:1rem}
+.btn{display:inline-flex;align-items:center;gap:.45rem;border:0;border-radius:99px;padding:.65rem 1rem;font:600 .86rem var(--sans);cursor:pointer;text-decoration:none}
+.btn.ink{background:var(--ink);color:var(--paper)}
+.btn.wa{background:var(--wa);color:#08321A}
+.btn.ghost{background:transparent;border:1px solid rgba(31,61,47,.3);color:var(--ink)}
+.btn.lime{background:var(--lime);color:var(--night)}
+.btn:focus-visible,.seg button:focus-visible,select:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:.5rem}
+.small{font-size:.78rem;color:var(--inkm)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:3px;margin-bottom:1rem}
+.seg button{border:0;background:none;color:var(--muted);padding:.4rem .9rem;border-radius:99px;font:500 .78rem var(--mono)}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--night)}
+.screen .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)!important}
+/* whatsapp chat */
+.chat{background:var(--wabg);min-height:420px;padding:1rem .8rem;display:flex;flex-direction:column;gap:.5rem}
+.chathead{background:#075E54;color:#fff;padding:.75rem 1rem;font-weight:600;font-size:.9rem}
+.bub{max-width:86%;background:#fff;border-radius:10px;padding:.5rem .65rem;font-size:.84rem;box-shadow:0 1px 0 rgba(0,0,0,.08);white-space:pre-line}
+.bub.me{align-self:flex-end;background:#D9FDD3}
+.bub .t{display:block;text-align:right;font-size:.66rem;color:#667;margin-top:.15rem}
+.card{border-radius:8px;overflow:hidden;background:#F0F2F5;margin:-.15rem -.25rem .4rem}
+.card .img{height:120px;background:radial-gradient(120% 90% at 80% 10%,#F2B63D 0,#E58B4B 38%,#2F5A49 75%,#1F3D2F 100%)}
+.card .txt{padding:.5rem .6rem}
+.card b{display:block;font-size:.84rem}
+.card small{color:#556;font-size:.74rem}
+.card.bad .img{display:none}
+/* reviews */
+.rev{background:#fff;border-radius:14px;padding:.9rem;margin:.6rem 0;border:1px solid rgba(31,61,47,.1)}
+.stars{color:#C98A1B;letter-spacing:.1em;font-size:.85rem}
+.rev p{margin:.35rem 0 .2rem;font-size:.86rem}
+.sample{display:inline-block;font:500 .62rem var(--mono);letter-spacing:.1em;text-transform:uppercase;background:var(--sun);color:var(--night);padding:.15rem .4rem;border-radius:4px}
+.flow{list-style:none;padding:0;margin:0;display:grid;gap:.55rem}
+.flow li{display:flex;gap:.7rem;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem;font-size:.9rem}
+.flow li b{font:500 .7rem var(--mono);color:var(--lime);min-width:3.2rem;padding-top:.15rem}
+label{display:block;font-size:.76rem;color:var(--inkm);margin:.6rem 0 .2rem}
+select,input[type=date]{width:100%;padding:.55rem .6rem;border-radius:10px;border:1px solid rgba(31,61,47,.25);background:#fff;font:inherit;color:var(--ink)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:.8rem}
+.cal div{background:#fff;border-radius:8px;min-height:62px;padding:.3rem;font-size:.64rem;color:var(--inkm);border:1px solid rgba(31,61,47,.1)}
+.cal div b{display:block;color:var(--ink);font-size:.7rem}
+.cal i{display:block;margin-top:.2rem;font-style:normal;border-radius:4px;padding:.1rem .2rem;color:#fff;font-size:.6rem}
+.ig{background:#C13584}.fb{background:#1877F2}.gb{background:#2F5A49}
+.end{padding:3rem 0 4rem;border-top:1px solid var(--line)}
+footer{color:var(--muted);font-size:.8rem;padding:1.5rem 0 3rem;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:no-preference){.bub,.rev{animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">TEKI SOLVES</a><span class="tag">Demo · sample content</span></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<p class="eyebrow">A demo for you · 2 ideas</p>
+<h1>Never lose a <em>wedding enquiry.</em></h1>
+<p class="lede">Two small changes, shown on a sample venue site: a WhatsApp button that collects the wedding details first, and a warm first reply that goes out within minutes.</p>
+<p class="note">Everything on this page uses an invented wedding venue, Quinta Lumen, with sample content. We haven't copied anything from your website. It's here only to show how each idea works.</p>
+</div></section>
+
+<section class="demo"><div class="wrap grid">
+<div>
+<p class="step">01</p>
+<h2>A wedding enquiry that <em>arrives complete</em></h2>
+<p class="why">Couples planning from abroad often want a quick chat before a long email. This button asks for the date, guest numbers and type of ceremony first, then opens WhatsApp with a ready-made message. <b>You get a full enquiry you can quote on, not "hi, are you free in June?"</b></p>
+<p class="why" style="font-size:.85rem">Try it. Nothing is sent anywhere.</p>
+</div>
+<div class="phone"><div class="screen">
+<div class="vbar"><span class="vlogo">Quinta Lumen</span><span class="small">Weddings</span></div>
+<div class="vbody">
+<label for="wd">Wedding date</label><input type="date" id="wd" value="2027-09-18">
+<label for="wg">Guests</label><select id="wg"><option>Under 50</option><option selected>50 to 100</option><option>100 to 150</option><option>150+</option></select>
+<label for="wc">Ceremony</label><select id="wc"><option>Civil, on the estate</option><option>Symbolic</option><option>Church nearby</option><option>Not sure yet</option></select>
+<label for="wf">Where are you based?</label><select id="wf"><option>Ireland or UK</option><option>Elsewhere in Europe</option><option>USA or Canada</option><option>Somewhere else</option></select>
+<p><button class="btn wa" id="wgo" type="button">💬 Ask about our date</button></p>
+<div class="bub me" id="wmsg" hidden></div>
+<p class="small" id="whint" hidden>On your site this opens WhatsApp to your number with the message above, ready to send.</p>
+</div></div></div>
+</div></section>
+<script>
+document.getElementById('wgo').addEventListener('click',function(){
+  var d=new Date(document.getElementById('wd').value+'T12:00:00');
+  var ds=isNaN(d)?'our date':d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  var m=document.getElementById('wmsg');
+  m.textContent='Hi Quinta Lumen! We\u2019re planning our wedding for '+ds+', '+document.getElementById('wg').value.toLowerCase()+' guests, '+document.getElementById('wc').value.toLowerCase()+'. We\u2019re based in '+document.getElementById('wf').value+'. Is the date available?';
+  m.hidden=false;document.getElementById('whint').hidden=false;
+});
+</script>
+
+<section class="demo"><div class="wrap grid">
+<div>
+<p class="step">02</p>
+<h2>A warm reply <em>within minutes</em>, even at midnight</h2>
+<p class="why">Couples usually enquire at several venues at once, often in the evening and from another time zone. An instant, personal-sounding first reply keeps you in the running until you can answer properly. <b>It sends your brochure and the next step, then you take over.</b> Nothing is decided for you.</p>
+<ol class="flow">
+<li><b>23:14</b>Enquiry arrives from the button.</li>
+<li><b>23:14</b>Automatic reply: thanks, brochure link, "we'll confirm your date by tomorrow lunchtime".</li>
+<li><b>09:00</b>You reply in person with availability.</li>
+<li><b>Day 5</b>One gentle follow-up if they've gone quiet. Never more.</li>
+</ol>
+</div>
+<div class="phone"><div class="screen chat" style="padding:0">
+<div class="chathead">Quinta Lumen Weddings</div>
+<div class="chat">
+<div class="bub me">Hi! We're planning for 18 September 2027, 50 to 100 guests. Is the date available?<span class="t">23:14</span></div>
+<div class="bub">Hi both, congratulations! 🥂 Thank you for thinking of us. Here's our wedding brochure with prices: quintalumen.example/brochure. We'll check 18 September and confirm by tomorrow lunchtime.<span class="t">23:14</span></div>
+<div class="bub">Good morning! Great news, 18 September 2027 is free. Would a video tour this week suit you?<span class="t">09:02</span></div>
+</div></div></div>
+</div></section>
+
+<section class="end"><div class="wrap">
+<p class="eyebrow">What happens next</p>
+<h2>Built on <em>your</em> site, in your style.</h2>
+<p class="lede">This demo uses a made-up wedding venue on purpose. If it's useful, we'd build the same thing on your own website with your own branding, and walk you through it on a short call. No obligation either way.</p>
+<p class="lede" style="color:var(--fg)">Interested? Just reply to my message.</p>
+</div></section>
+</main>
+<footer><div class="wrap">
+Concept demo by Teki Solves. "Quinta Lumen", its weddings, reviews, dates and messages are invented for illustration and don't belong to any real business. Nothing you type here is sent or stored, and this page uses no tracking.
+</div></footer>
+<script>
+// Toggle groups: buttons with data-set="group:value" switch elements with data-show="group:value".
+document.querySelectorAll('[data-set]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var g=b.dataset.set.split(':')[0];
+    document.querySelectorAll('[data-set^="'+g+':"]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    document.querySelectorAll('[data-show^="'+g+':"]').forEach(function(el){el.hidden=el.dataset.show!==b.dataset.set});
+  });
+});
+</script>
+</body>
+</html>
