@@ -997,13 +997,13 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,figcaption,blockquote,.np,.np-meta{overflow-w
 .band-cream .svc-small{color:var(--ink-muted)}
 
 /* numbers */
-.nums{display:grid;gap:1.2rem;margin-top:2.2rem}
+.nums{display:grid;gap:1.4rem;margin-top:2.2rem}
 @media(min-width:800px){.nums{grid-template-columns:repeat(3,1fr)}}
-.num{padding:1.5rem;border:1px solid var(--line);border-top:2px solid var(--lime);border-radius:8px;background:var(--surface)}
+.svc-numbers .num{padding:1.5rem;border:1px solid var(--line);border-top:2px solid var(--lime);border-radius:8px;background:var(--surface)}
 .num-big{font:700 clamp(3.4rem,9vw,5rem)/1 var(--display);letter-spacing:-.05em;color:var(--lime)}
 .num-of{font:500 1.1rem var(--mono);color:var(--muted);margin-left:.2rem}
-.num p{margin:.7rem 0 0;color:var(--muted)}
-.num:last-child .num-big{color:var(--gold)}
+.svc-numbers .num p{margin:.7rem 0 0;color:var(--muted)}
+.svc-numbers .num:last-child .num-big{color:var(--gold)}
 
 /* research facts */
 .facts{display:grid;gap:1rem;margin-top:2.2rem}
@@ -1064,3 +1064,39 @@ h1,h2,h3,h4,p,li,dd,dt,td,th,label,figcaption,blockquote,.np,.np-meta{overflow-w
   .leak,.fact{transition:none}
 }
 .svc-hero .hero-actions{display:flex;flex-wrap:wrap;gap:1.2rem 1.6rem;align-items:center}
+
+/* ---------- Breathing room (11 Dec 2026): more space between and inside sections, same structure.
+   Lab pages are left alone (they follow .github/LAB-UI-STANDARD.md). ---------- */
+body{line-height:1.68}
+.lede{line-height:1.7}
+main:not(:has(.lab-hero)) .band{padding-block:clamp(4.5rem,10vw,8rem)}
+.section-head{gap:1.35rem}
+.section-head + *{margin-top:3rem}
+.hero{padding:4.5rem 0 5.25rem}
+@media(min-width:900px){.hero{padding:6.75rem 0 7.5rem}.hero-grid{gap:4.5rem}}
+.page-hero{padding:5rem 0 4.5rem}
+.page-hero .lede{margin-top:1.4rem}
+.cols{gap:3.5rem}
+@media(min-width:900px){.cols{column-gap:5.5rem}}
+.prose{gap:1.4rem}
+.principles,.product-grid,.mission-row{gap:1.6rem}
+.principle{padding:1.9rem}
+.cta-card{gap:1.8rem}
+.leaks,.facts,.svc-grid,.svc-steps{gap:1.5rem}
+.leak,.fact,.svc-card,.svc-steps li,.svc-numbers .num{padding:1.8rem}
+.svc-card,.leak,.fact{gap:.85rem}
+.svc-bundle{margin-top:1.5rem;padding:1.9rem}
+.svc-small{margin-top:1.8rem}
+.hero-copy p + p{margin-top:1.1rem}
+
+/* ---------- Morph between pages (like the presentation): shared elements glide into place instead of a hard cut.
+   One element per name per page. Off for reduced motion (the @view-transition rule above). ---------- */
+.site-header{view-transition-name:site-header}
+.site-header .brand-mark{view-transition-name:tk-brand}
+main h1{view-transition-name:page-title}
+.hero-art{view-transition-name:hero-art}
+.crumbs{view-transition-name:crumbs}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
+::view-transition-group(page-title),::view-transition-group(hero-art),::view-transition-group(tk-brand),::view-transition-group(crumbs){animation-duration:.85s;animation-timing-function:var(--ease)}
+::view-transition-old(page-title),::view-transition-new(page-title){height:100%;width:auto;object-fit:contain;object-position:left top}
+::view-transition-group(orb-hud),::view-transition-group(try-msg),::view-transition-group(svc-check),::view-transition-group(svc-kit),::view-transition-group(svc-reply),::view-transition-group(svc-track),::view-transition-group(leak-01),::view-transition-group(leak-02),::view-transition-group(leak-03),::view-transition-group(leak-04),::view-transition-group(leak-05){animation-duration:.75s;animation-timing-function:var(--ease)}
