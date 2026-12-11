@@ -2,6 +2,12 @@
 
 Newest first. Updated automatically after every deploy.
 
+## 2026-12-11 11:48 UTC: More breathing room and a presentation-style morph between pages (PR #61)
+
+- (no details in the commit message)
+- Areas changed: Design and layout
+- SEO check after deploy: 44 pages checked, 0 critical problems, 0 minor warnings
+
 ## 2026-12-11 11:27 UTC: Services page: Never lose a high-value enquiry (PR #60)
 
 - (no details in the commit message)
