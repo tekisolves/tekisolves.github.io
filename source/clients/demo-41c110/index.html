@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>One-tap contact for venues · Teki Solves demo</title>
+<meta name="description" content="A sample venue page turning plain-text contact details into one-tap buttons and a three-question enquiry.">
+<meta property="og:title" content="One-tap contact for venues · Teki Solves demo">
+<meta property="og:description" content="A sample venue page turning plain-text contact details into one-tap buttons and a three-question enquiry.">
+<meta property="og:image" content="https://tekisolves.github.io/assets/guardian-1200.webp">
+<link rel="icon" href="../../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#101311;--surface:#1A201C;--fg:#F4F3ED;--muted:#A9B1AA;--line:#2A312C;--lime:#B2DD31;--sun:#F2B63D;
+ --paper:#F6F1E3;--paper2:#EDE6D0;--ink:#1F3D2F;--inkm:#4A5E50;--wa:#25D366;--wabg:#E9E2D8;
+ --sans:'Manrope',system-ui,sans-serif;--display:'Space Grotesk',system-ui,sans-serif;--serif:'Instrument Serif',Georgia,serif;--mono:'DM Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--fg);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{width:min(calc(100% - 2.5rem),1040px);margin-inline:auto}
+header.top{border-bottom:1px solid var(--line);padding:1rem 0}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.brand{font:500 .72rem/1 var(--mono);letter-spacing:.18em;text-decoration:none}
+.tag{font:500 .68rem/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--night);background:var(--sun);padding:.35rem .6rem;border-radius:99px}
+.hero{padding:3.5rem 0 2rem}
+.eyebrow{font:500 .7rem/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.04em;line-height:1.02;margin:0}
+h1{font-size:clamp(2.2rem,7vw,4.2rem);margin:.6rem 0 1rem}
+h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--lime)}
+h2{font-size:clamp(1.6rem,4.5vw,2.4rem)}
+.lede{color:var(--muted);max-width:40rem;font-size:1.05rem}
+.note{border:1px dashed var(--line);border-radius:14px;padding:.9rem 1rem;color:var(--muted);font-size:.88rem;margin-top:1.4rem;max-width:40rem}
+section.demo{padding:2.6rem 0;border-top:1px solid var(--line)}
+.grid{display:grid;gap:1.6rem;align-items:center;grid-template-columns:1fr}
+@media(min-width:860px){.grid{grid-template-columns:1fr 1fr}}
+.why{color:var(--muted)}
+.why b{color:var(--fg)}
+.step{font:500 .7rem var(--mono);color:var(--lime);letter-spacing:.14em}
+/* phone */
+.phone{width:min(100%,340px);margin-inline:auto;background:#0B0D0C;border:1px solid var(--line);border-radius:34px;padding:12px;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.screen{border-radius:24px;overflow:hidden;background:var(--paper);color:var(--ink);min-height:420px;position:relative}
+.vbar{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1rem;border-bottom:1px solid rgba(31,61,47,.15)}
+.vlogo{font-family:var(--serif);font-size:1.25rem;font-style:italic}
+.vhero{height:150px;background:radial-gradient(120% 90% at 80% 10%,#F2B63D 0,#E58B4B 38%,#2F5A49 75%,#1F3D2F 100%);position:relative}
+.vhero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(180deg,transparent,rgba(31,61,47,.55))}
+.vhero span{position:absolute;left:1rem;bottom:.7rem;color:#fff;font:600 1.05rem var(--display);z-index:1}
+.vbody{padding:1rem}
+.btn{display:inline-flex;align-items:center;gap:.45rem;border:0;border-radius:99px;padding:.65rem 1rem;font:600 .86rem var(--sans);cursor:pointer;text-decoration:none}
+.btn.ink{background:var(--ink);color:var(--paper)}
+.btn.wa{background:var(--wa);color:#08321A}
+.btn.ghost{background:transparent;border:1px solid rgba(31,61,47,.3);color:var(--ink)}
+.btn.lime{background:var(--lime);color:var(--night)}
+.btn:focus-visible,.seg button:focus-visible,select:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:.5rem}
+.small{font-size:.78rem;color:var(--inkm)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:3px;margin-bottom:1rem}
+.seg button{border:0;background:none;color:var(--muted);padding:.4rem .9rem;border-radius:99px;font:500 .78rem var(--mono)}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--night)}
+.screen .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)!important}
+/* whatsapp chat */
+.chat{background:var(--wabg);min-height:420px;padding:1rem .8rem;display:flex;flex-direction:column;gap:.5rem}
+.chathead{background:#075E54;color:#fff;padding:.75rem 1rem;font-weight:600;font-size:.9rem}
+.bub{max-width:86%;background:#fff;border-radius:10px;padding:.5rem .65rem;font-size:.84rem;box-shadow:0 1px 0 rgba(0,0,0,.08);white-space:pre-line}
+.bub.me{align-self:flex-end;background:#D9FDD3}
+.bub .t{display:block;text-align:right;font-size:.66rem;color:#667;margin-top:.15rem}
+.card{border-radius:8px;overflow:hidden;background:#F0F2F5;margin:-.15rem -.25rem .4rem}
+.card .img{height:120px;background:radial-gradient(120% 90% at 80% 10%,#F2B63D 0,#E58B4B 38%,#2F5A49 75%,#1F3D2F 100%)}
+.card .txt{padding:.5rem .6rem}
+.card b{display:block;font-size:.84rem}
+.card small{color:#556;font-size:.74rem}
+.card.bad .img{display:none}
+/* reviews */
+.rev{background:#fff;border-radius:14px;padding:.9rem;margin:.6rem 0;border:1px solid rgba(31,61,47,.1)}
+.stars{color:#C98A1B;letter-spacing:.1em;font-size:.85rem}
+.rev p{margin:.35rem 0 .2rem;font-size:.86rem}
+.sample{display:inline-block;font:500 .62rem var(--mono);letter-spacing:.1em;text-transform:uppercase;background:var(--sun);color:var(--night);padding:.15rem .4rem;border-radius:4px}
+.flow{list-style:none;padding:0;margin:0;display:grid;gap:.55rem}
+.flow li{display:flex;gap:.7rem;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem;font-size:.9rem}
+.flow li b{font:500 .7rem var(--mono);color:var(--lime);min-width:3.2rem;padding-top:.15rem}
+label{display:block;font-size:.76rem;color:var(--inkm);margin:.6rem 0 .2rem}
+select,input[type=date]{width:100%;padding:.55rem .6rem;border-radius:10px;border:1px solid rgba(31,61,47,.25);background:#fff;font:inherit;color:var(--ink)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:.8rem}
+.cal div{background:#fff;border-radius:8px;min-height:62px;padding:.3rem;font-size:.64rem;color:var(--inkm);border:1px solid rgba(31,61,47,.1)}
+.cal div b{display:block;color:var(--ink);font-size:.7rem}
+.cal i{display:block;margin-top:.2rem;font-style:normal;border-radius:4px;padding:.1rem .2rem;color:#fff;font-size:.6rem}
+.ig{background:#C13584}.fb{background:#1877F2}.gb{background:#2F5A49}
+.end{padding:3rem 0 4rem;border-top:1px solid var(--line)}
+footer{color:var(--muted);font-size:.8rem;padding:1.5rem 0 3rem;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:no-preference){.bub,.rev{animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+
+/* leak demos */
+.who{display:flex;gap:.4rem;flex-wrap:wrap;margin:.2rem 0 1rem}
+.who button{border:1px solid var(--line);background:none;color:var(--muted);padding:.4rem .75rem;border-radius:99px;font:500 .76rem var(--mono);cursor:pointer}
+.who button[aria-pressed="true"]{background:var(--fg);color:var(--night)}
+.vbody{padding:1rem}
+.vbody h3{font-size:1.15rem;margin:.2rem 0 .6rem;color:var(--ink)}
+.vbody p{font-size:.84rem;color:var(--inkm);margin:.3rem 0}
+.btnrow{display:grid;gap:.5rem;margin-top:.8rem}
+.vbtn{display:block;width:100%;text-align:center;border:0;border-radius:12px;padding:.75rem;font:600 .9rem var(--sans);cursor:pointer;background:var(--ink);color:var(--paper)}
+.vbtn.wa{background:var(--wa);color:#08361E}
+.vbtn.ghost{background:#fff;color:var(--ink);border:1px solid rgba(31,61,47,.2)}
+.plain{background:#fff;border-radius:12px;padding:.8rem;font-size:.84rem;color:var(--ink);border:1px solid rgba(31,61,47,.12);line-height:1.7}
+.result{margin-top:.8rem;border-radius:12px;padding:.8rem;font-size:.84rem;min-height:3.2rem}
+.result.bad{background:#FBE3E1;color:#7A1F17}
+.result.good{background:#DDF3E4;color:#0D4B2A}
+.result.idle{background:#fff;color:var(--inkm);border:1px dashed rgba(31,61,47,.25)}
+.dial{font:500 .78rem var(--mono);display:block;margin-top:.2rem;opacity:.85}
+.mini label{color:var(--inkm)}
+.mini input,.mini select{width:100%;padding:.55rem .6rem;border-radius:10px;border:1px solid rgba(31,61,47,.25);background:#fff;font:inherit;color:var(--ink)}
+.listing{background:#fff;border-radius:14px;overflow:hidden;border:1px solid rgba(31,61,47,.12)}
+.listing .img{height:110px;background:radial-gradient(120% 90% at 80% 10%,#F2B63D 0,#E58B4B 38%,#2F5A49 75%,#1F3D2F 100%)}
+.listing .txt{padding:.7rem .8rem}
+.listing small{color:var(--inkm)}
+.e404{text-align:center;padding:2.4rem 1rem;background:#fff;border-radius:14px;color:#3b4a54}
+.e404 b{display:block;font-size:2.2rem;color:#111b21}
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.2rem}
+.tool label{color:var(--muted)}
+.tool input,.tool select{width:100%;padding:.65rem .7rem;border-radius:10px;border:1px solid var(--line);background:var(--night);color:var(--fg);font:inherit}
+.tool .out{margin-top:1rem;font:500 .85rem var(--mono);word-break:break-all;background:var(--night);border:1px solid var(--line);border-radius:10px;padding:.8rem;color:var(--lime)}
+.tool .out.err{color:#F2B63D}
+.tool button{margin-top:.8rem;border:0;border-radius:10px;padding:.6rem 1rem;font:600 .85rem var(--sans);background:var(--lime);color:var(--night);cursor:pointer}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="/">TEKI SOLVES</a><span class="tag">Demo · sample content</span></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<p class="eyebrow">A demo for you · getting in touch</p>
+<h1>From copy-and-paste to <em>one tap.</em></h1>
+<p class="lede">When phone numbers and email addresses are written as plain text, and there's no form, a couple on a phone has to copy everything out by hand. Many give up. Compare the two versions, then try the short enquiry.</p>
+<p class="note">Everything on this page uses an invented venue, Domaine Oriel, with sample content. We haven't copied anything from your website. It's here only to show how the fix works.</p>
+</div></section>
+
+<section class="demo"><div class="wrap grid">
+<div>
+<p class="step">1 · CONTACT DETAILS</p>
+<h2>Same details, <em>one tap.</em></h2>
+<div class="seg" role="group" aria-label="Version"><button data-set="c:before" aria-pressed="true">Before</button><button data-set="c:after" aria-pressed="false">After</button></div>
+<p class="why"><b>Before:</b> text the couple must select, copy, switch apps and paste, on a small screen, often in a second language.</p>
+<p class="why"><b>After:</b> call, email and WhatsApp as real buttons, with the number in international form so it works from abroad.</p>
+</div>
+<div class="phone"><div class="screen">
+<div class="vbar"><span class="vlogo">Domaine Oriel</span><small>Contact</small></div>
+<div class="vbody">
+<div data-show="c:before"><div class="plain">Contact<br>Téléphone : 06 39 98 56 78<br>Mail : bonjour@domaineoriel.example<br><small style="color:#8a8">Plain text. Nothing here can be tapped.</small></div></div>
+<div data-show="c:after" hidden><div class="btnrow"><button class="vbtn" data-act="call">Call +33 6 39 98 56 78</button><button class="vbtn ghost" data-act="mail">Email us</button><button class="vbtn wa" data-act="wa">Message on WhatsApp</button></div><div class="result idle" id="tapres">Tap a button.</div></div>
+</div></div></div>
+</div></section>
+
+<section class="demo"><div class="wrap grid">
+<div>
+<p class="step">2 · A SHORT ENQUIRY</p>
+<h2>Three questions, <em>then send.</em></h2>
+<p class="why">Instead of a blank email, the couple answers the three things you need to reply properly: the date, the number of guests and where they're coming from. It goes straight to your WhatsApp or inbox, already written.</p>
+<p class="why"><b>Try it.</b> Pick some answers and press the button to see the message you'd receive.</p>
+</div>
+<div class="phone"><div class="screen"><div class="vbody mini">
+<h3>Check your date</h3>
+<label for="dt">Wedding date (or season)</label><select id="dt"><option>Spring 2027</option><option selected>Summer 2027</option><option>Autumn 2027</option><option>2028</option></select>
+<label for="gs">Guests</label><select id="gs"><option>Under 50</option><option selected>50 to 100</option><option>100 to 150</option><option>150+</option></select>
+<label for="ct">Travelling from</label><select id="ct"><option selected>UK</option><option>Ireland</option><option>USA</option><option>Australia</option><option>France</option><option>Elsewhere</option></select>
+<div class="btnrow"><button class="vbtn wa" id="send">Send on WhatsApp</button></div>
+<div class="result idle" id="msg">Your message will appear here.</div>
+</div></div></div>
+</div></section>
+
+<section class="end"><div class="wrap">
+<p class="eyebrow">What happens next</p>
+<h2>Built on <em>your</em> site, in your style.</h2>
+<p class="lede">This demo uses a made-up venue on purpose. If it's useful, we'd make the same fix on your own website and listings, test it on your phone with you, and walk you through it on a short call. No obligation either way.</p>
+<p class="lede" style="color:var(--fg)">Interested? Just reply to my message. Prices are on <a href="/services.html">tekisolves.github.io/services.html</a>.</p>
+</div></section>
+</main>
+<footer><div class="wrap">
+Concept demo by Teki Solves. "Domaine Oriel", its pages, numbers and messages are invented for illustration and don't belong to any real business. Phone numbers use ranges reserved for fiction. Nothing you type here is sent or stored, and this page uses no tracking.
+</div></footer>
+<script>
+document.querySelectorAll('[data-set]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var g=b.dataset.set.split(':')[0];
+    document.querySelectorAll('[data-set^="'+g+':"]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    document.querySelectorAll('[data-show^="'+g+':"]').forEach(function(el){el.hidden=el.dataset.show!==b.dataset.set});
+  });
+});
+
+var acts={call:'Your phone opens the dialler with +33 6 39 98 56 78, ready to call.',mail:'Your email app opens a new message to bonjour@domaineoriel.example with the subject "Wedding enquiry".',wa:'WhatsApp opens a chat with Domaine Oriel.'};
+document.querySelectorAll('[data-act]').forEach(function(b){b.addEventListener('click',function(){var r=document.getElementById('tapres');r.className='result good';r.textContent=acts[b.dataset.act];})});
+document.getElementById('send').addEventListener('click',function(){
+  var r=document.getElementById('msg');r.className='result good';
+  r.textContent='"Hi Domaine Oriel! We\'re planning a wedding for '+document.getElementById('dt').value.toLowerCase()+', around '+document.getElementById('gs').value.toLowerCase()+' guests, travelling from '+({UK:'the UK',USA:'the USA'}[document.getElementById('ct').value]||document.getElementById('ct').value)+'. Is the venue available?"';
+});
+</script>
+</body>
+</html>
