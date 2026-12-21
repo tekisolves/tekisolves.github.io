@@ -1,6 +1,6 @@
 {
  "last_site_problem": "",
- "last_digest": "2026-12-07",
+ "last_digest": "2026-12-21",
  "seen": [
   "005e1606f508d0f7",
   "00853f968a98a9c1",
@@ -95,6 +95,7 @@
   "2cdc01cd8d0fa9dd",
   "2d2a6ce6dba24b1d",
   "2d33d5622d024e03",
+  "2d5b6e118e0d2b99",
   "2da7a317766be9ac",
   "2dce487194f4540b",
   "2e2069b16340a251",
@@ -112,6 +113,7 @@
   "3055ef507d1eb3f6",
   "305bd67893b96a53",
   "3163201cbb5ff1ca",
+  "3212d6920320e7d3",
   "327ca352edda922f",
   "333fe18ed7089754",
   "341c9bb413588248",
@@ -130,6 +132,7 @@
   "3a0c41df5feb40af",
   "3a486ca6d5b46a31",
   "3a764d170c213068",
+  "3ab5b39ddaa4f82e",
   "3b6159edc4cf574d",
   "3b88d33c96751ff3",
   "3c11285feb00ce90",
@@ -162,6 +165,7 @@
   "4824120fed84cbb0",
   "48681fab7524849b",
   "487fdd4de97d2534",
+  "49234a0bb7143909",
   "49d70cd6159fa609",
   "4a7cc5c955bf7391",
   "4c1517cecc9b678c",
@@ -198,6 +202,7 @@
   "590790aef05773a4",
   "5918622e61baeb00",
   "59b37cdededde2b2",
+  "5a3f98415018641d",
   "5b3d61a8a37a01b0",
   "5b8a5ae0e55297ec",
   "5ba4567a17eca2b8",
@@ -275,6 +280,7 @@
   "7f945d0ca4b0c0f5",
   "7fac114b5721495f",
   "7fdb321643aad0e5",
+  "7feada2b5c3d768b",
   "813d0b486411574a",
   "816a851259d2350f",
   "81f5a0dc74fff10d",
@@ -291,6 +297,7 @@
   "875b891bb25869f4",
   "877c3ca9fec49fb7",
   "87c6acafe7da4154",
+  "8845e17a2b3c961c",
   "88703a4b3f565a21",
   "887190d3154a754f",
   "89300fe7c25918a0",
@@ -363,6 +370,7 @@
   "ab99fb914effffe2",
   "abcfacd2e9538ede",
   "aeff092d11592812",
+  "af7dff453337689d",
   "b02ec45be6492280",
   "b030f3149e4bdbd2",
   "b0e01533f605cbb2",
@@ -374,6 +382,7 @@
   "b504029669bcfbe3",
   "b592b14bc8c22528",
   "b59f9663bb3f44b4",
+  "b695dfcaf1d1f302",
   "b6a96135906748c2",
   "b6f435e89f93c8c4",
   "b7a1ee06b02c64ca",
@@ -390,6 +399,7 @@
   "c06a74be39eb2f5e",
   "c0dab2f9f48dfe09",
   "c13dd439710105f5",
+  "c17c21940a940c15",
   "c20976c4e9235e3d",
   "c27806993f1240df",
   "c32a5d84787e1e59",
@@ -408,6 +418,8 @@
   "c6ac4a244a428512",
   "c6c681dc7cf81876",
   "c7a529303082fa9d",
+  "c92a8c4aa6637664",
+  "c96dd1f37d222076",
   "c9d789fda49048f7",
   "cad868f559956bb8",
   "cb21ce5c86ee0634",
@@ -490,6 +502,7 @@
   "ed8378a3ca2e3ffb",
   "edcd23b1ac77df96",
   "ee0147cfb6b242e6",
+  "ee45906fc67bf50e",
   "ee5e81ca1217b2de",
   "ee69b9f1612439cb",
   "eea0fcfeda399286",
@@ -511,6 +524,7 @@
   "f58afb9368986b33",
   "f5c38affc8efed63",
   "f602d8c0a6d5821c",
+  "f624fa46a8654067",
   "f6348dfb5d65c5d5",
   "f67f7d43b28ed824",
   "f74ed1812d2eb613",
@@ -538,7 +552,7 @@
   "ff396bd65330aa94",
   "ffc4b4186bc1137f"
  ],
- "last_run": "2026-12-20T13:16+00:00",
+ "last_run": "2026-12-21T16:50+00:00",
  "doc_headings": {
   "https://developers.google.com/search/updates": [
    "December 2026",
@@ -831,12 +845,13 @@
    "Tools"
   ]
  },
- "doc_news": [
-  "Updated guidance on allowing Googlebot to fetch explicit video files (Google Search documentation updates: https://developers.google.com/search/updates)",
-  "Updated UGC Fresh Data Program eligibility criteria for forum and Q&A platforms (Google Search documentation updates: https://developers.google.com/search/updates)"
- ],
+ "doc_news": [],
  "sent": {
   "urls": [
+   "https://developer.chrome.com/blog/cws-updates-dec-2026?hl=en",
+   "https://developer.chrome.com/blog/debug-extensions-puppeteer-devtools-agents?hl=en",
+   "https://developer.chrome.com/blog/new-in-webgpu-157-160?hl=en",
+   "https://developer.chrome.com/blog/view-transitions-mock?hl=en",
    "https://developers.google.com/search/blog/2026/12/search-generative-ai-insights",
    "https://developers.google.com/search/blog/2026/12/the-ai-search-conversation",
    "https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X",
@@ -849,10 +864,16 @@
     "Deeper insights into your Search generative AI and property group performance in Search Console",
     "UPDATE: December 2026 spam update",
     "UPDATE: January 2027 core update",
-    "RESOLVED: December 2026 core update"
+    "RESOLVED: December 2026 core update",
+    "Polyfill view transitions with view-transitions-mock",
+    "Chrome Web Store updates: API v2 expansion, dark mode, Editors' choice, and more",
+    "What's new in WebGPU (Chrome 157-160)",
+    "Debug Chrome extensions end to end with Puppeteer and Chrome DevTools for agents"
    ],
    "topic": [
-    "GA4 Data For ChatGPT Ads: What OpenAI Imports From Your Property via @sejournal, @MattGSouthern | OpenAI Tests More Visual ChatGPT Ads With Call-To-Action"
+    "GA4 Data For ChatGPT Ads: What OpenAI Imports From Your Property via @sejournal, @MattGSouthern | OpenAI Tests More Visual ChatGPT Ads With Call-To-Action",
+    "Google Announces January Core Update With December\u2019s Still Rolling Out via @sejournal, @MattGSouthern | Google\u2019s December 2026 Core Update Finishes Rolling Out via @sejournal, @MattGSouthern | RESOLVED: December 2026 core update | Search News Buzz Video Recap: Google December Core Update Surprise, Preannounced January Core Update, Google Hits Scrapers On Page Four...",
+    "Martin Splitt Has Left Google After More Than Eight Years via @sejournal, @MattGSouthern | Martin Splitt Leaves Google After 8 Years After Not Feeling At Home Anymore"
    ],
    "doc": [
     "December 2026 (Google Search documentation updates: https://developers.google.com/search/updates)"
@@ -860,14 +881,20 @@
    "advice": [
     "Run PageSpeed Insights on the newest blog post on a phone and fix the biggest item it names.",
     "Check the Phaser demo pages load under 2.5 s on mobile; lazy-load anything below the fold.",
-    "Self-host the Google Fonts so text paints without waiting on another server."
+    "Self-host the Google Fonts so text paints without waiting on another server.",
+    "Open each post with a two-sentence direct answer, so AI summaries quote you and link back.",
+    "Add a short 'Key takeaways' list near the top of the longest post.",
+    "Make sure every code block has a one-line plain-English caption saying what it does."
    ],
    "idea": [
     "Myth vs fact: what structured data really changes for Phaser 4 game dev",
-    "A 5-minute core updates checklist for the React Lab"
+    "A 5-minute core updates checklist for the React Lab",
+    "A 5-minute AI Overviews checklist for the TypeScript Lab",
+    "Retro Arsenal sprites question of the week, answered with core updates in mind"
    ],
    "opener": [
-    "Here's what moved in search this week, minus anything you've already seen."
+    "Here's what moved in search this week, minus anything you've already seen.",
+    "Fresh this week only. Old news stays out."
    ],
    "crit": [
     "external link broken (522): https://tekisolves.itch.io",
@@ -875,7 +902,14 @@
    ]
   },
   "fps": [
+   "0545067c43df6f33",
+   "14d15023b72f9b28",
+   "1ec6780aff742a37",
+   "2f27ca5a8175809b",
    "383c2dd5864dad69",
+   "3e0f08ff6e312d95",
+   "4a8a838a201aef7c",
+   "757807b392ba439a",
    "7e4fe4c392eb4bb9",
    "84d52114f0c74436",
    "87ad6ac24fc514e4",
@@ -884,10 +918,15 @@
    "9e66ac19ea071f16",
    "a552b4af621a1ee5",
    "ab439f00a4017ef7",
+   "bca2e3d3bf0a1b97",
    "bf943e96e0ba65ec",
    "c8a89c3e9b8e68c0",
    "d231d16a6a65d427",
+   "d623515418cc03aa",
+   "dc0ad21b9ea9b55b",
+   "e8e30efac71b9239",
    "ec8b2d01c7934749",
+   "f2c60340afda80da",
    "fbae721ecc813836",
    "fded45c8f922c4d3"
   ]
