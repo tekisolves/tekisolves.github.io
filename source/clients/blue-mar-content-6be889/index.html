@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Blue Mar · Your content plan from Teki Solves</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Same lookbook as the Blue Mar plans: objects glide from page to page (View Transitions, like PowerPoint Morph).
+   The three post cards on Week 1 morph into Week 2's. */
+:root{--night:#101311;--surface:#1A201C;--fg:#F4F3ED;--muted:#A9B1AA;--line:#2A312C;--lime:#B2DD31;--sun:#F2B63D;--gold:#C9A45A;
+  --paper:#F6F1E3;--paper2:#EDE6D0;--ink:#1F3D2F;--inkm:#4A5E50;--inkl:rgba(31,61,47,.18);--coral:#D2603F;--wa:#25D366;--ease:cubic-bezier(.7,0,.2,1)}
+*{box-sizing:border-box;margin:0;min-width:0}
+html,body{background:#0B0D0C}
+body{font:400 16px/1.55 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+h1,h2,h3{font-family:"Space Grotesk",Manrope,sans-serif;font-weight:600;letter-spacing:-.045em;line-height:1.02;text-wrap:balance}
+em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.label{font-size:17px;font-weight:600;display:flex;align-items:center;gap:12px}
+.label::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);flex:none}
+.light .label::before{background:var(--ink)}
+.mute{color:var(--inkm)}.dark .mute{color:var(--muted)}
+.mono{font-family:"DM Mono",monospace}
+
+.viewport{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}
+.stage{position:relative;width:1600px;height:900px;transform:scale(var(--k,1));flex:none;overflow:hidden}
+.slide{position:absolute;inset:0;display:none;padding:80px 104px 72px}
+.slide.on{display:grid}
+.slide.light{background:var(--paper);color:var(--ink)}
+.slide.dark{background:var(--night);color:var(--fg)}
+.slide.dark::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.mark{position:absolute;left:104px;bottom:40px;display:flex;align-items:center;gap:10px;font:600 14px "Space Grotesk";letter-spacing:-.01em;view-transition-name:mark}
+.mark img{width:22px;height:22px}
+.on .in{animation:rise .9s var(--ease) both;animation-delay:calc(.3s + var(--d,0) * 70ms)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+::view-transition-group(*){animation-duration:1.05s;animation-timing-function:var(--ease)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.6s}
+.vt-title{view-transition-name:title}.vt-villa{view-transition-name:villa}.vt-rule{view-transition-name:rule}.vt-phone{view-transition-name:phone}
+.rule{width:56px;height:2px;background:var(--lime)}
+.line-art{position:absolute;pointer-events:none}
+.line-art path,.line-art circle{fill:none;stroke:var(--gold);stroke-width:1.3;stroke-linecap:round}
+.on .line-art path{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.6s .4s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+h2{font-size:58px;margin-top:22px;max-width:1080px}
+.eg{font-size:13px}
+
+/* The step rail: the four big cards from page 2 shrink into it and follow her through the plan */
+.rail{position:absolute;right:104px;top:30px;display:flex;gap:8px}
+.chip{font:600 13px "Space Grotesk";letter-spacing:-.01em;padding:8px 14px;border-radius:30px;border:1px solid var(--inkl);color:var(--inkm);display:flex;gap:8px;align-items:center}
+.dark .chip{border-color:var(--line);color:var(--muted)}
+.chip i{font:500 11px "DM Mono";font-style:normal;opacity:.7}
+.chip.now{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.dark .chip.now{background:var(--lime);color:var(--night);border-color:var(--lime)}
+.chip.done{border-color:var(--sun)}
+
+/* Mock-ups */
+.phone{width:300px;height:610px;border-radius:42px;background:#0f1110;padding:11px;box-shadow:0 40px 80px -40px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06)}
+.phone .scr{height:100%;border-radius:32px;overflow:hidden;background:#fff;display:flex;flex-direction:column;color:#1b1f1c;font-size:13px}
+.phone .bar{display:flex;align-items:center;gap:9px;padding:15px 13px 9px}
+.av{width:32px;height:32px;border-radius:50%;background:#0c1122 url(media/bmlogo.png) center/68% no-repeat;flex:none}
+.phone .post{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.phone .cap{padding:9px 13px;line-height:1.4}
+.phone .wbtn{display:flex;justify-content:space-between;align-items:center;padding:11px 13px;background:#f2f2f0;font-weight:700;border-bottom:1px solid #e6e6e3}
+.phone .wbtn span{display:flex;gap:7px;align-items:center}
+.tag{font:500 11px "DM Mono",monospace;letter-spacing:.02em;color:#7a7f7b}
+.waico{width:16px;height:16px;border-radius:50%;background:var(--wa);display:inline-grid;place-items:center;color:#fff;font-size:10px;flex:none}
+.card{background:#fff;color:#1b1f1c;border-radius:18px;box-shadow:0 30px 60px -30px rgba(31,61,47,.45),0 0 0 1px rgba(31,61,47,.08);font-size:14px}
+.chat{padding:16px}
+.chat .hd{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:10px}
+.msg{padding:9px 12px;border-radius:12px;margin:7px 0;max-width:86%;line-height:1.4}
+.msg.them{background:#DCF6C6;margin-left:auto}.msg.us{background:#F1F1EE}
+.msg small{display:block;font-size:10.5px;color:#7a7f7b;margin-top:3px;text-align:right}
+.lbl{display:inline-block;font:500 11px "DM Mono";padding:3px 8px;border-radius:12px;margin-right:4px}
+
+/* 1 · Title */
+.s1{grid-template-columns:minmax(0,1fr) 560px;column-gap:80px;align-items:center}
+.s1 h1{font-size:92px;margin:26px 0 30px}
+.s1 h1 em{font-size:104px}
+.s1 .villa{width:560px;height:700px;border-radius:280px 280px 24px 24px;object-fit:cover;object-position:40% 50%}
+.s1 .sun{position:absolute;left:720px;top:96px;width:120px;height:120px}
+
+/* 2 · The simple rules */
+.s2{grid-template-rows:auto auto 1fr}
+.s2 .villa{position:absolute;right:104px;top:80px;width:128px;height:128px;border-radius:50%;object-fit:cover}
+.rules{align-self:center;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-bottom:46px}
+.rl{border-radius:22px;padding:26px;background:#FBF8EF;border:1px solid var(--inkl)}
+.rl i{display:block;font:400 56px/1 "Instrument Serif",serif;color:var(--ink);margin-bottom:16px}
+.rl b{display:block;font:600 21px "Space Grotesk";letter-spacing:-.02em;margin-bottom:8px}
+.rl span{font-size:15.5px;color:var(--inkm);line-height:1.5}
+.rl code{font:500 13px "DM Mono";background:var(--paper2);padding:2px 6px;border-radius:6px;color:var(--ink)}
+
+/* 3–4 · The weeks */
+.wk{grid-template-rows:auto auto 1fr}
+.posts{align-self:center;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-bottom:46px}
+.pc{display:grid;grid-template-columns:190px minmax(0,1fr);gap:20px;border-radius:22px;padding:18px;background:var(--surface);border:1px solid var(--line)}
+.light .pc{background:#FBF8EF;border-color:var(--inkl)}
+.th{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:#ddd;align-self:start}
+.th.v{aspect-ratio:9/16}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th .ov{position:absolute;left:8px;right:8px;bottom:10px;text-align:center;font:600 12px/1.3 Manrope;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.th .pl{position:absolute;inset:0;display:grid;place-items:center}
+.th .pl i{width:42px;height:42px;border-radius:50%;background:rgba(16,19,17,.55);display:grid;place-items:center;color:#fff;font-style:normal;font-size:15px;padding-left:3px}
+.th .dur{position:absolute;right:6px;top:6px;font:500 10px "DM Mono";color:#fff;background:rgba(0,0,0,.45);padding:2px 6px;border-radius:6px}
+.cover{background:#F6EFE5;display:flex;flex-direction:column}
+.cover .ph{flex:1;background:repeating-linear-gradient(135deg,#e7ddcd 0 10px,#efe7da 10px 20px);display:grid;place-items:center;font:500 10px "DM Mono";color:#8A6D38;text-align:center;padding:6px}
+.cover .tx{padding:10px;display:flex;gap:8px;align-items:center;color:#1b1f1c}
+.cover .tx img{width:30px}
+.cover .tx small{display:block;font:500 7px "DM Mono";letter-spacing:.08em;color:#8A6D38}
+.cover .tx b{font:400 15px/1.05 "Instrument Serif",Georgia,serif}
+.cover.note .ph{background:#0c1122;color:#C9AD74;font:400 17px/1.15 "Instrument Serif",Georgia,serif;padding:12px;text-align:left;place-items:end start}
+.winter{background:linear-gradient(180deg,#9fb6c8 0%,#d9cdb8 52%,#5d7f93 53%,#2f4f62 100%)}
+.xmas img{filter:brightness(.6) saturate(.8)}
+.pc .d{font:500 12px "DM Mono";color:var(--lime);letter-spacing:.02em}
+.light .pc .d{color:var(--ink)}
+.pc h3{font-size:23px;letter-spacing:-.02em;margin:6px 0 10px;line-height:1.15}
+.pc p{font-size:15px;line-height:1.45;color:var(--muted);margin-top:7px}
+.light .pc p{color:var(--inkm)}
+.pc p b{color:var(--fg);font-weight:600}.light .pc p b{color:var(--ink)}
+.pc .need{margin-top:10px;font-size:13px;padding:6px 10px;border-radius:10px;background:rgba(178,221,49,.12);color:var(--fg)}
+.light .pc .need{background:rgba(31,61,47,.08);color:var(--ink)}
+.wk .hint2{position:absolute;right:104px;top:92px;font-size:15px;text-align:right}
+.wk .hint2 b{display:block;font:400 44px/1 "Instrument Serif",serif;font-style:italic}
+
+/* 5 · The edge */
+.s5{grid-template-rows:auto auto 1fr}
+.edge{align-self:center;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 22px;margin-bottom:46px}
+.eg6{border-top:2px solid var(--sun);padding-top:14px}
+.eg6 i{font:500 13px "DM Mono";font-style:normal;color:var(--lime)}
+.eg6 b{display:block;font:600 21px "Space Grotesk";letter-spacing:-.02em;margin:4px 0 6px}
+.eg6 span{font-size:15.5px;color:var(--muted);line-height:1.5}
+.eg6 small{display:block;margin-top:6px;font-size:12px;color:var(--muted);opacity:.8}
+
+/* 6 · Profile */
+.s6{grid-template-columns:minmax(0,1fr) 420px;column-gap:72px;align-items:center}
+.s6 ol{list-style:none;padding:0;margin-top:30px;display:grid;gap:18px}
+.s6 li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;font-size:17px;line-height:1.5;color:var(--inkm)}
+.s6 li i{width:40px;height:40px;border-radius:50%;border:1px solid var(--inkl);display:grid;place-items:center;font:500 14px "DM Mono";font-style:normal;color:var(--ink)}
+.s6 li b{display:block;font:600 19px "Space Grotesk";letter-spacing:-.02em;color:var(--ink)}
+.prof{background:#fff;border-radius:28px;padding:22px;box-shadow:0 30px 60px -30px rgba(31,61,47,.45),0 0 0 1px rgba(31,61,47,.08);color:#1b1f1c;font-size:13px}
+.prof .top{display:flex;gap:14px;align-items:center}
+.prof .bigav{width:74px;height:74px;border-radius:50%;background:#0c1122 url(media/bmlogo.png) center/66% no-repeat;flex:none}
+.prof .bio{margin-top:12px;line-height:1.45}
+.prof .btn{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.prof .btn span{background:#efefef;border-radius:8px;padding:7px;text-align:center;font-weight:600}
+.hl{display:flex;gap:14px;margin:16px 0 14px}
+.hl div{text-align:center;font-size:11px;width:60px}
+.hl div i{display:block;width:56px;height:56px;border-radius:50%;border:1px solid #ddd;margin:0 auto 5px;background:#F6EFE5;display:grid;place-items:center;font:400 13px "Instrument Serif",serif;font-style:italic;color:#8A6D38}
+.grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.grid9 div{aspect-ratio:4/5;background:#ddd;position:relative;overflow:hidden}
+.grid9 img{width:100%;height:100%;object-fit:cover}
+.grid9 .pin::after{content:"Pinned";position:absolute;right:4px;top:4px;font:500 8px "DM Mono";color:#fff;background:rgba(0,0,0,.55);padding:2px 4px;border-radius:4px}
+
+/* 7 · Close */
+.s7{grid-template-columns:minmax(0,1fr) 440px;column-gap:72px;align-items:center}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:34px}
+.split div{border-top:1px solid var(--line);padding-top:16px}
+.split h3{font-size:22px;letter-spacing:-.02em;color:var(--lime);margin-bottom:10px}
+.split p{font-size:17px;color:var(--muted);line-height:1.6}
+.s7 .next{margin-top:30px;font-size:18px;border-top:1px solid var(--line);padding-top:20px;max-width:700px}
+.s7 .art{width:440px;height:600px;border-radius:220px 220px 24px 24px;overflow:hidden}
+.s7 .art img{width:100%;height:100%;object-fit:cover;object-position:57% 28%}
+</style>
+</head>
+<body>
+<div class="viewport" id="viewport"><div class="stage" id="stage">
+
+<section class="slide dark s1">
+  <div>
+    <p class="label in">Your content plan · 22 December to 4 January</p>
+    <h1 class="vt-title">Two weeks of posts, <em>planned.</em></h1>
+    <div class="rule vt-rule"></div>
+    <p class="in mute" style="--d:3;font-size:22px;margin-top:28px;max-width:560px">Prepared for Estefany. What goes up each day, what you need to film or send, and how it gives Blue Mar the edge.</p>
+  </div>
+  <img class="villa vt-villa" src="media/pool2.jpg" alt="The pool at a Blue Mar villa in Ses Torres, Ibiza">
+  <svg class="line-art sun" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="22"/><path d="M60 14v14M60 92v14M14 60h14M92 60h14M27 27l10 10M83 83l10 10M93 27L83 37M37 83L27 93"/></svg>
+  <div class="mark"><img src="media/mark.png" alt="">Teki Solves</div>
+</section>
+
+<section class="slide light s2">
+  <img class="villa vt-villa" src="media/pool2.jpg" alt="">
+  <p class="label in">The simple rules</p>
+  <h2 class="vt-title">Four habits that keep you <em>seen.</em></h2>
+  <div class="rules">
+    <div class="rl in" style="--d:1"><i>3</i><b>Posts a week</b><span>Steady beats busy. Three good posts every week, at about 7pm Spanish time, when your buyers scroll.</span></div>
+    <div class="rl in" style="--d:2"><i>2 or 3</i><b>Stories a day</b><span>Quick, real moments: a viewing, a coffee, a sunset. With a poll or question twice a week.</span></div>
+    <div class="rl in" style="--d:3"><i>Aa</i><b>Words buyers search</b><span>Every caption names the place and the home, like <code>5-bedroom villa in San José, Ibiza</code>.</span></div>
+    <div class="rl in" style="--d:4"><i>#5</i><b>Five hashtags at most</b><span>Instagram’s limit. Specific ones, like <code>#IbizaVillas</code> <code>#SanJoseIbiza</code> <code>#IbizaRealEstate</code>.</span></div>
+  </div>
+  <div class="mark"><img src="media/mark.png" alt="">Teki Solves</div>
+</section>
+
+<section class="slide dark wk">
+  <p class="label in">Week 1 · Christmas week</p>
+  <h2 class="vt-title">A new home, <em>a warm hello,</em> a new look.</h2>
+  <p class="hint2 mute in" style="--d:2"><b>3 posts</b>every one at 7pm</p>
+  <div class="posts">
+    <div class="pc in" style="--d:1;view-transition-name:c1">
+      <div class="th cover"><div class="ph">your Can Rota photo</div><div class="tx"><img src="media/bmlogo.png" alt=""><div><small>FOR SALE IN IBIZA</small><b>Can Rota</b></div></div></div>
+      <div><span class="d">TUE 22 DEC</span><h3>Can Rota: a place to slow down</h3><p><b>Photo post with music.</b> Swipe through the best rooms, facts at the end.</p><p><b>Story:</b> poll, “Pool or terrace?”</p><div class="need">You: your favourite photos</div></div></div>
+    <div class="pc in" style="--d:2;view-transition-name:c2">
+      <div class="th v xmas"><img src="media/palm.jpg" alt="Example frame for a short Christmas video"><span class="dur">0:15</span><div class="pl"><i>▶</i></div><p class="ov">Merry Christmas from Ibiza</p></div>
+      <div><span class="d">THU 24 DEC</span><h3>Merry Christmas from Ibiza</h3><p><b>You on camera, 15 seconds.</b> A quiet winter beach, a warm wish from you.</p><p><b>Story:</b> a little of your day</p><div class="need">You: one short video</div></div></div>
+    <div class="pc in" style="--d:3;view-transition-name:c3">
+      <div class="th"><img src="media/post1.jpg" alt="The Ses Torres post cover in the new Blue Mar style"></div>
+      <div><span class="d">MON 28 DEC</span><h3>Ses Torres, home of the week</h3><p><b>Photo post, already made.</b> The new look you’ve seen.</p><p><b>Story:</b> “Which room would you wake up in?”</p><div class="need">You: confirm price and bedrooms</div></div></div>
+  </div>
+  <div class="mark"><img src="media/mark.png" alt="">Teki Solves</div>
+</section>
+
+<section class="slide light wk">
+  <p class="label in">Week 2 · New Year</p>
+  <h2 class="vt-title">Inside a home, <em>Ibiza in winter,</em> and a post worth saving.</h2>
+  <p class="hint2 mute in" style="--d:2"><b>3 posts</b>every one at 7pm</p>
+  <div class="posts">
+    <div class="pc in" style="--d:1;view-transition-name:c1">
+      <div class="th v"><img src="media/living.jpg" alt="Example frame for a walk-through video"><span class="dur">1:00</span><div class="pl"><i>▶</i></div><p class="ov">Come inside with me</p></div>
+      <div><span class="d">WED 30 DEC</span><h3>Can Rota: come inside with me</h3><p><b>You on camera, about 60 seconds.</b> Room by room, in your words.</p><p><b>Story:</b> “Ask me anything about buying in Ibiza”</p><div class="need">You: a walk-through on your phone</div></div></div>
+    <div class="pc in" style="--d:2;view-transition-name:c2">
+      <div class="th v winter"><span class="dur">0:20</span><div class="pl"><i>▶</i></div><p class="ov">Ibiza in winter</p></div>
+      <div><span class="d">FRI 1 JAN</span><h3>Ibiza in winter</h3><p><b>Short video.</b> Empty beaches, soft light, the island at its calmest.</p><p><b>Story:</b> your answers to Wednesday’s questions</p><div class="need">You: a few clips</div></div></div>
+    <div class="pc in" style="--d:3;view-transition-name:c3">
+      <div class="th cover note"><div class="ph">Buying in Ibiza in 2027: 5 first steps</div><div class="tx"><img src="media/bmlogo.png" alt=""><div><small>SAVE FOR LATER</small><b>A buyer’s guide</b></div></div></div>
+      <div><span class="d">MON 4 JAN</span><h3>Buying in Ibiza: 5 first steps</h3><p><b>Photo post made to save and share.</b> Every fact checked before it goes up.</p><p><b>Story:</b> “Buying for yourself or as an investment?”</p><div class="need">You: nothing, just approve it</div></div></div>
+  </div>
+  <div class="mark"><img src="media/mark.png" alt="">Teki Solves</div>
+</section>
+
+<section class="slide dark s5">
+  <p class="label in">Your edge</p>
+  <h2 class="vt-title">What the big agencies <em>don’t</em> do.</h2>
+  <div class="edge">
+    <div class="eg6 in" style="--d:1"><i>01</i><b>Show your face</b><span>Two of the six posts are you. A real person builds trust faster than any logo.</span></div>
+    <div class="eg6 in" style="--d:2"><i>02</i><b>Own the winter</b><span>Most agencies go quiet now. Serious buyers don’t, and many visit the island off-season before they buy.</span></div>
+    <div class="eg6 in" style="--d:3"><i>03</i><b>Posts people send</b><span>Instagram grows accounts whose posts get shared. A useful guide gets saved and sent to a partner.</span></div>
+    <div class="eg6 in" style="--d:4"><i>04</i><b>Your own series</b><span>From January, Fridays become “Estefany’s Ibiza”: one place you love, every week.</span></div>
+    <div class="eg6 in" style="--d:5"><i>05</i><b>Test before you post</b><span>Instagram’s trial reels show a video to new people first. We keep the best opening for your ad.</span></div>
+    <div class="eg6 in" style="--d:6"><i>06</i><b>A profile that sells</b><span>Your best posts pinned and tidy highlights, so a buyer gets you in five seconds.</span></div>
+  </div>
+  <div class="mark"><img src="media/mark.png" alt="">Teki Solves</div>
+</section>
+
+<section class="slide light s6">
+  <div><p class="label in">Your profile</p>
+    <h2 class="vt-title">The first <em>five seconds</em> on your page.</h2>
+    <ol>
+      <li class="in" style="--d:2"><i>1</i><div><b>Pin your three best posts</b>Your strongest homes stay at the top, whatever you post next.</div></li>
+      <li class="in" style="--d:3"><i>2</i><div><b>Four clear highlights</b>For sale, Rentals, Ibiza life and About me, with matching covers.</div></li>
+      <li class="in" style="--d:4"><i>3</i><div><b>One message button</b>Straight to your WhatsApp, the same as your ads.</div></li>
+    </ol></div>
+  <div class="prof in" style="--d:3">
+    <div class="top"><span class="bigav"></span><div><b style="font-size:15px">bluemarhomes</b><div style="color:#666">Luxury and lifestyle real estate in Ibiza</div></div></div>
+    <p class="bio">Dream · Find · Live. Homes for sale and rent across Ibiza, chosen by Estefany.</p>
+    <div class="btn"><span>Follow</span><span>WhatsApp</span></div>
+    <div class="hl"><div><i>Sale</i>For sale</div><div><i>Rent</i>Rentals</div><div><i>Life</i>Ibiza life</div><div><i>Hi</i>About me</div></div>
+    <div class="grid9"><div class="pin"><img src="media/post1.jpg" alt=""></div><div class="pin"><img src="media/pool.jpg" alt=""></div><div class="pin"><img src="media/living.jpg" alt=""></div><div><img src="media/palm.jpg" alt=""></div><div><img src="media/pool2.jpg" alt=""></div><div style="background:#F6EFE5"></div></div>
+    <p class="eg" style="margin-top:8px;color:#7a7f7b">An illustration of your page</p>
+  </div>
+  <div class="mark"><img src="media/mark.png" alt="">Teki Solves</div>
+</section>
+
+<section class="slide dark s7">
+  <div><p class="label in">Who does what</p>
+    <h2 class="vt-title">You share the moments. <em>We do the rest.</em></h2>
+    <div class="split">
+      <div class="in" style="--d:2"><h3>You</h3><p>Film short clips on your phone, upright and in daylight. Send photos. Answer WhatsApp. Approve each post.</p></div>
+      <div class="in" style="--d:3"><h3>Us</h3><p>Design, captions, hashtags and posting at the right time. Your ads. A short update every week.</p></div>
+    </div>
+    <p class="next mute in" style="--d:4">This week: your Can Rota photos, a short Christmas video, and the price and bedrooms for Ses Torres.</p></div>
+  <div class="art vt-villa"><img src="media/guardian.jpg" alt="The Teki Solves guardian, original artwork"></div>
+  <div class="mark"><img src="media/mark.png" alt="">Teki Solves</div>
+</section>
+
+</div></div>
+
+<style>
+.ui{position:fixed;right:20px;bottom:14px;display:flex;align-items:center;gap:12px;font:500 13px Manrope;color:#8E958D;opacity:0;transition:opacity .4s;z-index:5}
+body:hover .ui,.ui:focus-within{opacity:1}
+.ui button{all:unset;cursor:pointer;padding:8px 10px;border-radius:8px}.ui button:hover{background:rgba(127,127,127,.18)}
+.ui button:focus-visible{outline:2px solid var(--lime)}
+.prog{position:fixed;left:0;bottom:0;height:2px;background:var(--lime);transition:width 1s var(--ease);z-index:5}
+.hint{position:fixed;left:50%;top:16px;transform:translateX(-50%);font:500 13px Manrope;color:#8E958D;transition:opacity .6s;z-index:5}
+/* Phones and narrow windows: one scrolling page, every slide stacked and readable */
+@media (max-width:860px),(max-aspect-ratio:4/5){
+  html,body{background:var(--paper)}
+  .viewport{position:static;display:block;overflow:visible}
+  .stage{width:100%;height:auto;transform:none!important;overflow:visible}
+  .slide,.slide.on{position:relative;display:block;padding:60px 22px 64px;inset:auto}
+  .slide h1{font-size:46px}.slide h1 em{font-size:52px}
+  .slide h2{font-size:34px!important}
+  .mark{position:static;margin-top:36px}
+  .s1 .villa,.s7 .art{width:100%;height:auto;aspect-ratio:4/5;margin-top:34px}
+  .s2 .villa{position:static;width:84px;height:84px;margin-bottom:18px}
+  .rules,.posts,.edge,.split{grid-template-columns:minmax(0,1fr)!important;margin-top:26px;gap:16px}
+  .pc{grid-template-columns:110px minmax(0,1fr);gap:14px;padding:14px}
+  .pc h3{font-size:18px}
+  .wk .hint2{position:static;text-align:left;margin-top:14px}
+  .prof{margin-top:28px}
+  .on .in{animation:none}.ui,.hint,.prog{display:none!important}
+}
+</style>
+<div class="prog" id="prog"></div>
+<p class="hint" id="hint">← → to move · F full screen</p>
+<div class="ui"><button id="prev" aria-label="Previous slide">←</button><span id="count"></span><button id="next" aria-label="Next slide">→</button><button id="fs">Full screen</button></div>
+<script>
+{
+  const stage = document.getElementById('stage'), slides = [...stage.querySelectorAll('.slide')];
+  const mobile = matchMedia('(max-width:860px),(max-aspect-ratio:4/5)');
+  let i = 0; try { i = Math.max(0, Math.min(slides.length - 1, (+location.hash.slice(2) || 1) - 1)); } catch (e) {}
+  const fit = () => stage.style.setProperty('--k', Math.min(innerWidth / 1600, innerHeight / 900));
+  addEventListener('resize', fit); fit();
+  const prog = document.getElementById('prog'), count = document.getElementById('count');
+  function show(n) {
+    slides.forEach((s, k) => s.classList.toggle('on', k === n));
+    count.textContent = (n + 1) + ' / ' + slides.length; prog.style.width = ((n + 1) / slides.length * 100) + '%';
+    try { history.replaceState(null, '', '#s' + (n + 1)); } catch (e) {}
+  }
+  function go(n) {
+    if (mobile.matches) return;
+    n = Math.max(0, Math.min(slides.length - 1, n)); if (n === i) return; i = n;
+    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(() => show(n)); else show(n);
+  }
+  addEventListener('keydown', e => {
+    if (mobile.matches) return;
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key) && !e.target.closest('button')) { e.preventDefault(); go(i + 1); }
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(i - 1); }
+    if (e.key === 'Home') go(0); if (e.key === 'End') go(slides.length - 1);
+    if (e.key.toLowerCase() === 'f') full();
+  });
+  function full() { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (e) {} }
+  document.getElementById('prev').onclick = () => go(i - 1); document.getElementById('next').onclick = () => go(i + 1);
+  document.getElementById('fs').onclick = full;
+  stage.addEventListener('click', e => {
+    if (mobile.matches || e.target.closest('button')) return;
+    const r = stage.getBoundingClientRect(); go(e.clientX > r.left + r.width / 3 ? i + 1 : i - 1);
+  });
+  function mode() { if (mobile.matches) slides.forEach(s => s.classList.add('on')); else show(i); }
+  mobile.addEventListener('change', mode); mode();
+  setTimeout(() => { const h = document.getElementById('hint'); if (h) h.style.opacity = 0; }, 4000);
+}
+</script>
+</body>
+</html>
