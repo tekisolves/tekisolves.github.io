@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Blue Mar · Your advertising plan from Teki Solves</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE    warm, plain and confident: a studio walking a founder through her advertising, one simple step at a time.
+   IDEA     same lookbook as the 7 Dec plan: objects glide from page to page (View Transitions, like PowerPoint Morph).
+            The four steps start as big cards and shrink into a step rail that follows her through the plan.
+   COLOUR   paper #F6F1E3 with forest ink #1F3D2F, night #101311; lime and sun-gold as accents.
+   TYPE     Space Grotesk headlines, Instrument Serif italic accents, Manrope body, DM Mono only inside UI mock-ups. */
+:root{--night:#101311;--surface:#1A201C;--fg:#F4F3ED;--muted:#A9B1AA;--line:#2A312C;--lime:#B2DD31;--sun:#F2B63D;--gold:#C9A45A;
+  --paper:#F6F1E3;--paper2:#EDE6D0;--ink:#1F3D2F;--inkm:#4A5E50;--inkl:rgba(31,61,47,.18);--coral:#D2603F;--wa:#25D366;--ease:cubic-bezier(.7,0,.2,1)}
+*{box-sizing:border-box;margin:0;min-width:0}
+html,body{background:#0B0D0C}
+body{font:400 16px/1.55 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+h1,h2,h3{font-family:"Space Grotesk",Manrope,sans-serif;font-weight:600;letter-spacing:-.045em;line-height:1.02;text-wrap:balance}
+em{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.label{font-size:17px;font-weight:600;display:flex;align-items:center;gap:12px}
+.label::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);flex:none}
+.light .label::before{background:var(--ink)}
+.mute{color:var(--inkm)}.dark .mute{color:var(--muted)}
+.mono{font-family:"DM Mono",monospace}
+
+.viewport{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}
+.stage{position:relative;width:1600px;height:900px;transform:scale(var(--k,1));flex:none;overflow:hidden}
+.slide{position:absolute;inset:0;display:none;padding:80px 104px 72px}
+.slide.on{display:grid}
+.slide.light{background:var(--paper);color:var(--ink)}
+.slide.dark{background:var(--night);color:var(--fg)}
+.slide.dark::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.mark{position:absolute;left:104px;bottom:40px;display:flex;align-items:center;gap:10px;font:600 14px "Space Grotesk";letter-spacing:-.01em;view-transition-name:mark}
+.mark img{width:22px;height:22px}
+.on .in{animation:rise .9s var(--ease) both;animation-delay:calc(.3s + var(--d,0) * 70ms)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+::view-transition-group(*){animation-duration:1.05s;animation-timing-function:var(--ease)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.6s}
+.vt-title{view-transition-name:title}.vt-villa{view-transition-name:villa}.vt-rule{view-transition-name:rule}.vt-phone{view-transition-name:phone}
+.rule{width:56px;height:2px;background:var(--lime)}
+.line-art{position:absolute;pointer-events:none}
+.line-art path,.line-art circle{fill:none;stroke:var(--gold);stroke-width:1.3;stroke-linecap:round}
+.on .line-art path{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.6s .4s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+h2{font-size:58px;margin-top:22px;max-width:1080px}
+.eg{font-size:13px}
+
+/* The step rail: the four big cards from page 2 shrink into it and follow her through the plan */
+.rail{position:absolute;right:104px;top:30px;display:flex;gap:8px}
+.chip{font:600 13px "Space Grotesk";letter-spacing:-.01em;padding:8px 14px;border-radius:30px;border:1px solid var(--inkl);color:var(--inkm);display:flex;gap:8px;align-items:center}
+.dark .chip{border-color:var(--line);color:var(--muted)}
+.chip i{font:500 11px "DM Mono";font-style:normal;opacity:.7}
+.chip.now{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.dark .chip.now{background:var(--lime);color:var(--night);border-color:var(--lime)}
+.chip.done{border-color:var(--sun)}
+
+/* Mock-ups */
+.phone{width:300px;height:610px;border-radius:42px;background:#0f1110;padding:11px;box-shadow:0 40px 80px -40px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06)}
+.phone .scr{height:100%;border-radius:32px;overflow:hidden;background:#fff;display:flex;flex-direction:column;color:#1b1f1c;font-size:13px}
+.phone .bar{display:flex;align-items:center;gap:9px;padding:15px 13px 9px}
+.av{width:32px;height:32px;border-radius:50%;background:#0c1122 url(media/bmlogo.png) center/68% no-repeat;flex:none}
+.phone .post{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.phone .cap{padding:9px 13px;line-height:1.4}
+.phone .wbtn{display:flex;justify-content:space-between;align-items:center;padding:11px 13px;background:#f2f2f0;font-weight:700;border-bottom:1px solid #e6e6e3}
+.phone .wbtn span{display:flex;gap:7px;align-items:center}
+.tag{font:500 11px "DM Mono",monospace;letter-spacing:.02em;color:#7a7f7b}
+.waico{width:16px;height:16px;border-radius:50%;background:var(--wa);display:inline-grid;place-items:center;color:#fff;font-size:10px;flex:none}
+.card{background:#fff;color:#1b1f1c;border-radius:18px;box-shadow:0 30px 60px -30px rgba(31,61,47,.45),0 0 0 1px rgba(31,61,47,.08);font-size:14px}
+.chat{padding:16px}
+.chat .hd{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:10px}
+.msg{padding:9px 12px;border-radius:12px;margin:7px 0;max-width:86%;line-height:1.4}
+.msg.them{background:#DCF6C6;margin-left:auto}.msg.us{background:#F1F1EE}
+.msg small{display:block;font-size:10.5px;color:#7a7f7b;margin-top:3px;text-align:right}
+.lbl{display:inline-block;font:500 11px "DM Mono";padding:3px 8px;border-radius:12px;margin-right:4px}
+
+/* 1 · Title */
+.s1{grid-template-columns:minmax(0,1fr) 560px;column-gap:80px;align-items:center}
+.s1 h1{font-size:96px;margin:26px 0 30px}
+.s1 h1 em{font-size:108px}
+.s1 .villa{width:560px;height:700px;border-radius:280px 280px 24px 24px;object-fit:cover;object-position:35% 50%}
+.s1 .line-art{left:104px;bottom:64px;width:740px;height:120px}
+.s1 .sun{position:absolute;left:720px;top:96px;width:120px;height:120px}
+
+/* 2 · The plan */
+.s2{grid-template-rows:auto auto 1fr auto}
+.s2 .villa{position:absolute;right:104px;top:80px;width:128px;height:128px;border-radius:50%;object-fit:cover}
+.s2>div:not(.mark){align-self:end;margin-bottom:46px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.step{border-radius:22px;padding:28px 26px;background:#FBF8EF;border:1px solid var(--inkl);min-height:250px}
+.step i{display:block;font:400 64px/1 "Instrument Serif",serif;color:var(--ink);margin-bottom:22px}
+.step b{display:block;font:600 22px "Space Grotesk";letter-spacing:-.02em;margin-bottom:8px}
+.step span{font-size:16px;color:var(--inkm)}
+.brandband{margin-top:24px;border-radius:22px;background:var(--ink);color:var(--paper);padding:22px 28px;font-size:19px;display:flex;gap:18px;align-items:center}
+.brandband b{color:var(--lime);font-weight:600}
+.brandband em{font-size:26px}
+
+/* 3 · Where you are */
+.s3{grid-template-rows:auto auto 1fr auto}
+.s3 .row{align-self:center;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 440px;gap:40px;align-items:end}
+.big{border-top:1px solid var(--line);padding-top:18px}
+.big b{display:block;font:400 120px/1 "Instrument Serif",serif;font-style:italic;color:var(--lime)}
+.big span{font-size:18px;color:var(--muted)}
+.them{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px}
+.them h3{font-size:20px;letter-spacing:-.02em;margin-bottom:14px;color:var(--muted)}
+.them p{font-size:19px;padding:8px 0;border-top:1px solid var(--line)}
+.them p b{font-family:"Space Grotesk";font-weight:600;color:var(--fg)}
+.wins{font-size:22px;border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;align-items:baseline;gap:30px}
+.wins b{color:var(--lime);font-weight:600}
+
+/* 4 · New look */
+.s4{grid-template-columns:minmax(0,1fr) 320px 420px;column-gap:56px;align-items:center}
+.s4 ol{list-style:none;padding:0;margin-top:36px;display:grid;gap:24px}
+.s4 li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;font-size:18px;line-height:1.5;color:var(--inkm)}
+.s4 li i{width:44px;height:44px;border-radius:50%;border:1px solid var(--inkl);display:grid;place-items:center;font:500 15px "DM Mono";font-style:normal;color:var(--ink)}
+.s4 li b{display:block;font:600 20px "Space Grotesk";letter-spacing:-.02em;color:var(--ink)}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.strip img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;box-shadow:0 14px 30px -18px rgba(31,61,47,.5)}
+.strip p{grid-column:1/-1;margin-top:6px}
+
+/* 5 · Step 1, where */
+.s5{grid-template-columns:minmax(0,1fr) 300px 380px;column-gap:48px;grid-template-rows:auto 1fr}
+.s5 .side{grid-row:1/3}
+.s5 .why{margin-top:34px;display:grid;gap:20px}
+.s5 .why p{font-size:18px;line-height:1.5;color:var(--muted)}
+.s5 .why b{display:block;font:600 19px "Space Grotesk";color:var(--fg);letter-spacing:-.02em}
+.s5 .phone{grid-row:1/3;align-self:center}
+.s5 .chatcol{grid-row:1/3;align-self:center;display:grid;gap:16px}
+.s5 .arrow{font:400 40px "Instrument Serif";color:var(--lime);text-align:center}
+.s5 .flow{display:flex;gap:10px;font-size:14px;color:var(--muted);align-items:center;justify-content:center}
+.s5 .flow b{color:var(--fg)}
+
+/* 6 · Step 1, who */
+.s6{grid-template-columns:minmax(0,1fr) 470px;column-gap:64px;grid-template-rows:auto 1fr}
+.s6 .head{grid-column:1/-1}
+.s6>div:not(.head):not(.mark){align-self:center}
+.c6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ctry{border-radius:20px;background:#FBF8EF;border:1px solid var(--inkl);padding:22px 22px 20px}
+.ctry em{display:block;font-size:40px;line-height:1;margin-bottom:12px;color:var(--ink)}
+.ctry b{font:600 18px "Space Grotesk";letter-spacing:-.02em}
+.ctry span{display:block;font-size:14px;color:var(--inkm)}
+.rulebox{align-self:center;border-radius:22px;background:var(--ink);color:var(--paper);padding:32px}
+.rulebox h3{font-size:24px;letter-spacing:-.02em;color:var(--lime);margin-bottom:14px}
+.rulebox p{font-size:17px;line-height:1.55;margin-top:12px;opacity:.92}
+.s6 .budget{grid-column:1;font-size:16px;margin-top:18px}
+
+/* 7 · Step 2, the test */
+.s7{grid-template-rows:auto auto 1fr auto}
+.s7 .top{display:flex;gap:72px;margin-top:30px}
+.s7 .top div b{display:block;font:400 64px/1 "Instrument Serif",serif;font-style:italic;color:var(--lime)}
+.s7 .top div span{font-size:16px;color:var(--muted)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:34px;align-self:start}
+.opt{border-radius:20px;padding:22px 24px;border:1px solid var(--line);background:var(--surface)}
+.opt.best{border-color:var(--lime);box-shadow:inset 0 0 0 1px var(--lime)}
+.opt .p{font:600 34px/1 "Space Grotesk";letter-spacing:-.03em}
+.opt .p small{font-size:16px;letter-spacing:0;color:var(--muted);font-weight:500}
+.opt .n{display:flex;justify-content:space-between;font-size:15px;color:var(--muted);margin-top:8px}
+.opt.best .n b{font:500 11px "DM Mono";color:var(--lime);align-self:center}
+.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;position:relative;margin-top:6px}
+.tl::before{content:"";position:absolute;left:6px;right:20%;top:6px;height:2px;background:var(--line)}
+.tl div{position:relative;padding-top:24px;font-size:15px;color:var(--muted)}
+.tl div::before{content:"";position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--fg)}
+.tl div.end::before{background:var(--lime)}
+.tl b{display:block;font:600 18px "Space Grotesk";color:var(--fg)}
+.s7 .why{display:flex;gap:40px;margin-top:22px;font-size:16px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+.s7 .why b{color:var(--fg)}
+
+/* 8 · Step 3, the ad */
+.s8{grid-template-columns:minmax(0,1fr) 500px;column-gap:64px;grid-template-rows:auto 1fr}
+.reels{grid-row:1/3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-self:center}
+.reel{position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 30px 60px -34px rgba(31,61,47,.6)}
+.reel img{width:100%;height:100%;object-fit:cover;display:block}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 25%,transparent 55%,rgba(0,0,0,.55))}
+.reel .t{position:absolute;left:12px;top:12px;z-index:1;font:500 11px "DM Mono";color:#fff;background:rgba(0,0,0,.35);padding:3px 8px;border-radius:10px}
+.reel .sub{position:absolute;left:12px;right:12px;bottom:18px;z-index:1;text-align:center;font:600 15px/1.35 Manrope;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6);transition:opacity .25s}
+.reel .who{position:absolute;left:12px;bottom:72px;z-index:1;display:flex;align-items:center;gap:7px;font:600 12px Manrope;color:#fff}
+.reel .who .av{width:24px;height:24px}
+.reel .cta{position:absolute;left:12px;right:12px;bottom:14px;z-index:1;background:var(--wa);color:#fff;border-radius:10px;padding:8px;font:700 13px Manrope;text-align:center;display:none}
+.reel.last .sub{bottom:58px}.reel.last .cta{display:block}
+.langs{grid-column:1;display:flex;gap:8px;align-items:center;margin-top:-8px}
+.langs button{all:unset;cursor:pointer;font:600 13px "Space Grotesk";padding:7px 14px;border-radius:20px;border:1px solid var(--inkl)}
+.langs button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.langs button:focus-visible{outline:2px solid var(--sun)}
+.s8 .side{grid-column:2;grid-row:1/3;align-self:center}
+.s8 ol{list-style:none;padding:0;margin-top:30px;display:grid;gap:20px}
+.s8 li{font-size:17px;line-height:1.5;color:var(--inkm)}
+.s8 li b{display:block;font:600 20px "Space Grotesk";letter-spacing:-.02em;color:var(--ink)}
+
+/* 9 · The edge */
+.s9{grid-template-rows:auto auto 1fr}
+.edge{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-self:end;margin-bottom:34px}
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.ex .vis{height:250px;border-radius:14px;overflow:hidden;position:relative;background:#141815}
+.ex b{font:600 19px "Space Grotesk";letter-spacing:-.02em}
+.ex span{font-size:15px;color:var(--muted);line-height:1.45}
+.day3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;height:100%}
+.day3 div{position:relative;border-radius:10px;overflow:hidden}
+.day3 img{width:100%;height:100%;object-fit:cover;display:block}
+.day3 small{position:absolute;left:6px;right:6px;bottom:6px;font:500 10.5px/1.3 "DM Mono";color:#fff;background:rgba(0,0,0,.45);border-radius:6px;padding:4px 5px}
+.walk img{width:100%;height:100%;object-fit:cover}
+.walk .play{position:absolute;inset:0;display:grid;place-items:center}
+.walk .play i{width:64px;height:64px;border-radius:50%;background:rgba(16,19,17,.6);backdrop-filter:blur(4px);display:grid;place-items:center;font-style:normal;color:#fff;font-size:22px;padding-left:5px}
+.walk .dur{position:absolute;right:10px;bottom:10px;font:500 12px "DM Mono";color:#fff;background:rgba(0,0,0,.5);padding:3px 8px;border-radius:8px}
+.walk .you{position:absolute;left:10px;top:10px;font:600 12px Manrope;color:#fff;display:flex;gap:6px;align-items:center}
+.walk .you .av{width:22px;height:22px}
+.vis.pl{background:#ECE5DD;padding:12px;color:#1b1f1c;font-size:13px}
+.vis.pl .hd{display:flex;gap:8px;align-items:center;font-weight:700;margin-bottom:8px}
+.vis.pl .msg{max-width:100%;background:#fff}
+.vis.pl .msg img{width:100%;height:84px;object-fit:cover;border-radius:8px;margin-bottom:6px;display:block}
+.vis.note{background:#FBF8EF;color:var(--ink);padding:16px}
+.vis.note .from{font:500 11px "DM Mono";color:var(--inkm)}
+.vis.note h4{font:600 18px/1.2 "Space Grotesk";letter-spacing:-.02em;margin:8px 0 10px}
+.vis.note p{font-size:12.5px;line-height:1.45;color:var(--inkm);border-top:1px solid var(--inkl);padding:6px 0}
+
+/* 10 · Step 4, replying */
+.s10{grid-template-columns:420px 330px minmax(0,1fr);column-gap:56px;grid-template-rows:auto 1fr}
+.s10 .head{grid-column:1/-1}
+.stat{align-self:center}
+.stat b{display:block;font:400 168px/.9 "Instrument Serif",serif;font-style:italic;color:var(--ink)}
+.stat p{font-size:19px;line-height:1.5;margin-top:14px}
+.stat small{display:block;margin-top:14px;font-size:13px}
+.s10 .phone{align-self:center;height:560px}
+.s10 .scr{background:#ECE5DD}
+.wahd{background:#1F3D2F;color:#fff;display:flex;gap:9px;align-items:center;padding:15px 12px 11px}
+.wahd small{display:block;font-size:10.5px;opacity:.7;font-weight:400}
+.s10 .thread{padding:6px 10px;font-size:12.5px}
+.s10 .msg.us{background:#fff}
+.tools{align-self:center;display:grid;gap:14px}
+.tool{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.tool i{width:44px;height:44px;border-radius:50%;background:#FBF8EF;border:1px solid var(--inkl);display:grid;place-items:center;font:500 14px "DM Mono";font-style:normal}
+.tool b{display:block;font:600 18px "Space Grotesk";letter-spacing:-.02em}
+.tool span{font-size:15px;color:var(--inkm)}
+.qs{margin-top:8px;border-radius:18px;background:var(--ink);color:var(--paper);padding:18px 22px}
+.qs b{color:var(--lime);font:600 15px "Space Grotesk"}
+.qs ol{margin:8px 0 0 20px;padding:0;font-size:15.5px;display:grid;gap:4px}
+
+/* 11 · The week */
+.s11{grid-template-columns:minmax(0,1fr) 780px;column-gap:64px;grid-template-rows:auto 1fr}
+.s11 .side{grid-row:1/3;align-self:center}
+.s11 .who{margin-top:34px;display:grid;gap:16px;font-size:18px}
+.s11 .who p{border-top:1px solid var(--line);padding-top:14px;color:var(--muted)}
+.s11 .who b{color:var(--fg);font-family:"Space Grotesk";font-weight:600;margin-right:8px}
+.cal{grid-row:1/3;align-self:center;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;color:var(--fg)}
+.cal .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.cal .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.cal .day{background:#141815;border-radius:12px;padding:9px;min-height:200px}
+.cal .d{font:500 11px "DM Mono";color:var(--muted);margin-bottom:8px}
+.slot{border-radius:9px;padding:7px;margin-bottom:7px;font-size:12px;line-height:1.35;background:#222a24}
+.slot .tag{color:var(--muted);font-size:10px}
+.slot.post{box-shadow:inset 3px 0 0 var(--lime)}.slot.you{box-shadow:inset 3px 0 0 var(--sun)}.slot.st{opacity:.75}
+.cal .wk{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.cal .wk .tag{color:var(--lime)}
+.cal .wk .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:8px}
+.cal .wk .row div{background:#141815;border-radius:12px;padding:10px 12px;font-size:14px}
+.cal .wk .row b{display:block;font:500 11px "DM Mono";color:var(--muted)}
+.cal .foot{display:flex;gap:18px;margin-top:12px;font-size:12px;color:var(--muted)}
+.cal .foot span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:0;background:var(--lime)}
+.cal .foot span.v::before{background:var(--sun)}
+
+/* 12 · Let's start */
+.s12{grid-template-columns:minmax(0,1fr) 440px;column-gap:72px;align-items:center}
+.need{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;margin-top:30px}
+.need div{display:flex;gap:12px;font-size:16px;line-height:1.45;color:var(--inkm)}
+.need div::before{content:"✓";color:var(--ink);font-weight:700}
+.need b{display:block;color:var(--ink);font-family:"Space Grotesk";font-weight:600;font-size:17px}
+.dates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:30px;border-top:1px solid var(--inkl);padding-top:18px}
+.dates b{display:block;font:400 34px/1 "Instrument Serif",serif;font-style:italic}
+.dates span{font-size:14px;color:var(--inkm)}
+.s12 .art{width:440px;height:600px;border-radius:220px 220px 24px 24px;overflow:hidden}
+.s12 .art img{width:100%;height:100%;object-fit:cover;object-position:57% 28%}
+</style>
+</head>
+<body>
+<div class="viewport" id="viewport"><div class="stage" id="stage">
+
+<!-- 1 -->
+<section class="slide dark s1">
+  <div>
+    <p class="label in">Your advertising plan · 22 December 2026</p>
+    <h1 class="vt-title">Blue Mar, <em>found</em> by the right buyers.</h1>
+    <div class="rule vt-rule"></div>
+    <p class="in mute" style="--d:3;font-size:22px;margin-top:28px;max-width:560px">Prepared for Estefany. How Instagram and Facebook turn into real WhatsApp chats with buyers, in four simple steps.</p>
+  </div>
+  <img class="villa vt-villa" src="media/pool.jpg" alt="The pool terrace at a Blue Mar villa in Ses Torres, Ibiza">
+  <svg class="line-art sun" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="22"/><path d="M60 14v14M60 92v14M14 60h14M92 60h14M27 27l10 10M83 83l10 10M93 27L83 37M37 83L27 93"/></svg>
+  <svg class="line-art" viewBox="0 0 740 120" aria-hidden="true">
+    <path d="M0 96 H300 C340 96 350 40 380 30 C402 22 420 64 432 70 C444 60 456 18 480 14 C500 10 508 60 524 96 H740"/>
+    <path d="M20 112 C100 106 180 118 260 112 S420 106 500 112 S640 118 720 112"/>
+  </svg>
+  <div class="mark"><img src="media/mark.png" alt="">Teki Solves</div>
+</section>
+
+<!-- 2 -->
+<section class="slide light s2">
+  <img class="villa vt-villa" src="media/pool.jpg" alt="">
+  <p class="label in">The whole plan</p>
+  <h2 class="vt-title">Four steps, with <em>you</em> at the centre of every one.</h2>
+  <div>
+    <div class="steps">
+      <div class="step" style="view-transition-name:p1"><i>1</i><b>Where we advertise</b><span>Instagram and Facebook, with a button that opens a WhatsApp chat with you.</span></div>
+      <div class="step" style="view-transition-name:p2"><i>2</i><b>A small first test</b><span>Can Rota, for two weeks, on a daily budget you choose.</span></div>
+      <div class="step" style="view-transition-name:p3"><i>3</i><b>The ad itself</b><span>Your face, the home and the Ibiza life, in four languages.</span></div>
+      <div class="step" style="view-transition-name:p4"><i>4</i><b>Replying fast</b><span>Every message answered within the hour, with ready-made replies.</span></div>
+    </div>
+    <div class="brandband in" style="--d:5"><em>You are the brand.</em><span>Your face, your voice and your Ibiza life. <b>That’s the one thing the big agencies can’t copy.</b></span></div>
+  </div>
+  <div class="mark"><img src="media/mark.png" alt="">Teki Solves</div>
+</section>
+
+<!-- 3 -->
+<section class="slide dark s3">
+  <p class="label in">Where you are today</p>
+  <h2 class="vt-title">The big agencies aren’t winning online. <em>That’s your opening.</em></h2>
+  <div class="row">
+    <div class="big in" style="--d:1"><b>184</b><span>followers on @bluemarhomes</span></div>
+    <div class="big in" style="--d:2"><b>~3</b><span>posts a month</span></div>
+    <div class="big in" style="--d:3"><b>2</b><span>languages mixed in one feed</span></div>
+    <div class="them in" style="--d:4"><h3>A much bigger Ibiza agency</h3>
+      <p><b>~4,800</b> followers</p><p><b>2 to 4</b> posts a month</p><p><b>14 likes</b> on their latest post</p></div>
+  </div>
+  <p class="wins in" style="--d:5"><span>What wins: <b>posting every week</b>, <b>showing a real person</b> and <b>replying fast.</b></span><span class="mute" style="font-size:13px;white-space:nowrap">Instagram, checked 21 Dec 2026</span></p>
+  <div class="mark"><img src="media/mark.png" alt="">Teki Solves</div>
+</section>
+
+<!-- 4 -->
+<section class="slide light s4">
+  <div>
+    <p class="label in">Already done · Your new look</p>
+    <h2 class="vt-title">Known at a glance, <em>before</em> anyone reads a word.</h2>
+    <ol>
+      <li class="in" style="--d:2"><i>1</i><div><b>The same cover, every time</b>Cream panel, your gold logo, one elegant font.</div></li>
+      <li class="in" style="--d:3"><i>2</i><div><b>Sell the feeling first</b>Short, warm lines: “Morning swim. Long lunch. Nowhere to be.”</div></li>
+      <li class="in" style="--d:4"><i>3</i><div><b>Facts at the end</b>Price, bedrooms, size and how to reach you, on the last slide.</div></li>
+    </ol>
+  </div>
+  <div class="phone vt-phone"><div class="scr">
+    <div class="bar"><span class="av"></span><div><b>bluemarhomes</b><div class="tag">Ibiza</div></div></div>
+    <img class="post" src="media/post1.jpg" alt="Example post cover: Ses Torres, for sale in Ibiza, in the new Blue Mar style">
+    <div class="cap"><b>bluemarhomes</b> Slow days by the pool. This is the Ibiza we love.</div>
+  </div></div>
+  <div class="strip in" style="--d:4">
+    <img src="media/post2.jpg" alt="Post slide: Morning swim. Long lunch. Nowhere to be.">
+    <img src="media/post3.jpg" alt="Post slide with a villa photo">
+    <img src="media/post4.jpg" alt="Post slide with a villa photo">
+    <img src="media/post5.jpg" alt="Post slide with a villa photo">
+    <img src="media/post6.jpg" alt="Closing post slide with the facts and how to get in touch">
+    <p class="eg mute">The Ses Torres post, swipe by swipe. Can Rota follows the same layout.</p>
+  </div>
+  <div class="mark"><img src="media/mark.png" alt="">Teki Solves</div>
+</section>
+
+<template id="rail"><div class="rail">
+  <div class="chip" style="view-transition-name:p1"><i>1</i>Where</div>
+  <div class="chip" style="view-transition-name:p2"><i>2</i>Test</div>
+  <div class="chip" style="view-transition-name:p3"><i>3</i>The ad</div>
+  <div class="chip" style="view-transition-name:p4"><i>4</i>Replies</div>
+</div></template>
+
+<!-- 5 -->
+<section class="slide dark s5" data-rail="1">
+  <div class="side">
+    <p class="label in">Step 1 · Where we advertise</p>
+    <h2 class="vt-title" style="font-size:54px">One ad. <em>One tap</em> to your WhatsApp.</h2>
+    <div class="why">
+      <p class="in" style="--d:2"><b>Why Instagram and Facebook</b>Your buyers scroll both every day, on their phones. One ad shows on both.</p>
+      <p class="in" style="--d:3"><b>Why WhatsApp</b>It’s where you already sell. No forms, no waiting, just a real chat with you.</p>
+      <p class="in" style="--d:4"><b>How we’ll know it works</b>Two numbers: how many chats each week, and what each one costs.</p>
+    </div>
+  </div>
+  <div class="phone vt-phone"><div class="scr">
+    <div class="bar"><span class="av"></span><div><b>bluemarhomes</b><div class="tag">Sponsored</div></div></div>
+    <img class="post" src="media/post2.jpg" alt="Example ad: a villa pool with the line Morning swim. Long lunch. Nowhere to be.">
+    <div class="wbtn"><span><span class="waico">✓</span>Send WhatsApp message</span><span>›</span></div>
+    <div class="cap"><b>bluemarhomes</b> A place to slow down in Ibiza. Message me for a private viewing.</div>
+  </div></div>
+  <div class="chatcol">
+    <p class="flow in" style="--d:3"><b>Sees the ad</b>→<b>Taps</b>→<b>Chats with you</b></p>
+    <div class="card chat in" style="--d:4"><div class="hd"><span class="waico" style="width:28px;height:28px;font-size:14px">✓</span>Blue Mar Homes Ibiza</div>
+      <div class="msg them">Hi! I saw your villa ad. Is it still available?<small>18:02</small></div>
+      <div class="msg us">Thank you for your message! I’ll reply personally very soon. Estefany<small>18:02 · instant welcome</small></div>
+      <div class="msg us">Yes, it is! Is it a home for you, or an investment?<small>18:19</small></div>
+    </div>
+    <p class="eg mute in" style="--d:5">An example, not a real chat</p>
+  </div>
+  <div class="mark"><img src="media/mark.png" alt="">Teki Solves</div>
+</section>
+
+<!-- 6 -->
+<section class="slide light s6" data-rail="1">
+  <div class="head"><p class="label in">Step 1 · Who we reach</p>
+    <h2 class="vt-title">Six countries, four languages, <em>one kind of buyer.</em></h2></div>
+  <div>
+    <div class="c6">
+      <div class="ctry in" style="--d:1"><em>Hello</em><b>United Kingdom</b><span>English</span></div>
+      <div class="ctry in" style="--d:2"><em>Hallo</em><b>Germany</b><span>German</span></div>
+      <div class="ctry in" style="--d:3"><em>Hallo</em><b>Netherlands</b><span>Dutch</span></div>
+      <div class="ctry in" style="--d:4"><em>Bonjour</em><b>France</b><span>French</span></div>
+      <div class="ctry in" style="--d:5"><em>Grüezi</em><b>Switzerland</b><span>German and French</span></div>
+      <div class="ctry in" style="--d:6"><em>Goeiedag</em><b>Belgium</b><span>Dutch and French</span></div>
+    </div>
+    <p class="budget mute in" style="--d:7">Buyers looking at Ibiza homes from about €1 million to €5 million and up.</p>
+  </div>
+  <div class="rulebox in" style="--d:4">
+    <h3>One rule to know</h3>
+    <p>In many European countries, Meta treats property ads as a special category, so we can’t choose people by age or gender.</p>
+    <p>That’s fine. The country, the language and pictures of a life only a serious buyer can afford do the choosing.</p>
+    <p>And anyone who already liked or watched your Instagram sees the ad again. They already know you.</p>
+  </div>
+  <div class="mark"><img src="media/mark.png" alt="">Teki Solves</div>
+</section>
+
+<!-- 7 -->
+<section class="slide dark s7" data-rail="2">
+  <p class="label in">Step 2 · A small first test</p>
+  <h2 class="vt-title">Start small: <em>one home, two weeks.</em></h2>
+  <div>
+    <div class="top in" style="--d:1">
+      <div><b>Can Rota</b><span>San José · €1,580,000</span></div>
+      <div><b>14 days</b><span>24 December to 6 January</span></div>
+      <div><b>1 ad</b><span>kept simple, so we learn fast</span></div>
+    </div>
+    <div class="opts">
+      <div class="opt in" style="--d:2"><div class="p">€15 <small>a day</small></div><div class="n"><span>about €210 in total</span><span>a gentle start</span></div></div>
+      <div class="opt best in" style="--d:3"><div class="p">€25 <small>a day</small></div><div class="n"><span>about €350 in total</span><b>WHAT WE RECOMMEND</b></div></div>
+      <div class="opt in" style="--d:4"><div class="p">€40 <small>a day</small></div><div class="n"><span>about €560 in total</span><span>learns faster</span></div></div>
+    </div>
+  </div>
+  <div style="align-self:end;margin-bottom:46px">
+    <div class="tl in" style="--d:5">
+      <div><b>24 Dec</b>Ads go live</div>
+      <div><b>24 to 30 Dec</b>Hands off: Meta learns who to show it to</div>
+      <div><b>31 Dec</b>First look, small fixes only</div>
+      <div class="end"><b>6 Jan</b>We review the results together</div>
+    </div>
+    <p class="why in" style="--d:6"><span><b>Why hands off?</b> Like a new assistant, the ad needs a week to learn who your buyers are. Big changes make it start again.</span><span><b>Your money:</b> you pay Meta directly, only after you agree in writing, and you can pause any time.</span></p>
+  </div>
+  <div class="mark"><img src="media/mark.png" alt="">Teki Solves</div>
+</section>
+
+<!-- 8 -->
+<section class="slide light s8" data-rail="3">
+  <div class="reels">
+    <div class="reel in" style="--d:1"><img src="media/palm.jpg" alt="Example video frame: arriving at the villa"><span class="t">0 to 3 sec</span>
+      <div class="who"><span class="av"></span>bluemarhomes</div><p class="sub" data-i="0"></p></div>
+    <div class="reel in" style="--d:2"><img src="media/pool2.jpg" alt="Example video frame: the pool"><span class="t">3 to 15 sec</span><p class="sub" data-i="1"></p></div>
+    <div class="reel last in" style="--d:3"><img src="media/living.jpg" alt="Example video frame: the living room"><span class="t">15 to 20 sec</span><p class="sub" data-i="2"></p><div class="cta">Send WhatsApp message</div></div>
+  </div>
+  <div class="side">
+    <p class="label in">Step 3 · The ad itself</p>
+    <h2 class="vt-title" style="font-size:52px">A 20-second video of <em>you</em>, the home and the life.</h2>
+    <ol>
+      <li class="in" style="--d:2"><b>Why your face</b>People buy from people. A real person on camera builds trust faster than any logo.</li>
+      <li class="in" style="--d:3"><b>Easy to film</b>Your phone, held upright, in daylight. We add the subtitles, music and your logo.</li>
+      <li class="in" style="--d:4"><b>Four languages</b>The same ad in English, German, Dutch and French, checked by a native speaker.</li>
+    </ol>
+  </div>
+  <div class="langs in" style="--d:4" role="group" aria-label="Subtitle language">
+    <button aria-pressed="true" data-l="en">English</button><button aria-pressed="false" data-l="de">Deutsch</button><button aria-pressed="false" data-l="nl">Nederlands</button><button aria-pressed="false" data-l="fr">Français</button>
+    <span class="eg mute" style="margin-left:6px">Tap a language. Example frames, we’ll film yours at Can Rota.</span>
+  </div>
+  <div class="mark"><img src="media/mark.png" alt="">Teki Solves</div>
+</section>
+
+<!-- 9 -->
+<section class="slide dark s9">
+  <p class="label in">Your edge</p>
+  <h2 class="vt-title">Sell the life, <em>then the house.</em></h2>
+  <div class="edge">
+    <div class="ex in" style="--d:1"><div class="vis"><div class="day3">
+      <div><img src="media/kitchen.jpg" alt="Kitchen in the morning"><small>08:00 coffee</small></div>
+      <div><img src="media/pool2.jpg" alt="The pool at midday"><small>12:00 swim</small></div>
+      <div><img src="media/pool.jpg" alt="The terrace in the evening"><small>20:30 terrace</small></div></div></div>
+      <b>A day at the house</b><span>One home told as a day you could live, not a list of rooms.</span></div>
+    <div class="ex in" style="--d:2"><div class="vis walk"><img src="media/living.jpg" alt="Living room walk-through"><div class="you"><span class="av"></span>Estefany</div><div class="play"><i>▶</i></div><span class="dur">1:00</span></div>
+      <b>60-second walk-throughs</b><span>You and your phone, one room at a time. Honest, quick and personal.</span></div>
+    <div class="ex in" style="--d:3"><div class="vis pl"><div class="hd"><span class="waico" style="width:22px;height:22px">✓</span>Private list</div>
+      <div class="msg"><img src="media/pool2.jpg" alt="">Before it goes online: a new villa in San José. Reply “info” for the photos and price.<small>Broadcast · 09:30</small></div></div>
+      <b>Your private list</b><span>A WhatsApp list for early news and homes that aren’t online yet.</span></div>
+    <div class="ex in" style="--d:4"><div class="vis note"><div class="from">From Estefany · Blue Mar Homes</div><h4>Ibiza this month: what’s selling, what’s coming</h4>
+      <p>Three homes worth a look</p><p>One area to watch</p><p>A quiet spot I love</p></div>
+      <b>A monthly Ibiza note</b><span>One short message that keeps buyers close until they’re ready.</span></div>
+  </div>
+  <p class="eg mute" style="position:absolute;right:104px;bottom:40px">Examples. What the top agencies do, in your voice.</p>
+  <div class="mark"><img src="media/mark.png" alt="">Teki Solves</div>
+</section>
+
+<!-- 10 -->
+<section class="slide light s10" data-rail="4">
+  <div class="head"><p class="label in">Step 4 · Replying fast</p>
+    <h2 class="vt-title">Reply within the hour, <em>and buyers stay with you.</em></h2></div>
+  <div class="stat in" style="--d:1"><b>7×</b><p>more likely to turn an enquiry into a real conversation when you reply within an hour.</p>
+    <small class="mute">Harvard Business Review, “The Short Life of Online Sales Leads”</small></div>
+  <div class="phone vt-phone"><div class="scr">
+    <div class="wahd"><span class="av"></span><div><b>Blue Mar Homes Ibiza</b><small>Business account</small></div></div>
+    <div class="thread">
+      <div><span class="lbl" style="background:#DCF6C6">New</span><span class="lbl" style="background:#F9E7B8">Serious buyer</span></div>
+      <div class="msg them">Hello, is the San José villa still for sale?<small>21:40</small></div>
+      <div class="msg us">Thank you for writing! I’m away right now and will reply first thing tomorrow. Estefany<small>21:40 · away message</small></div>
+      <div class="msg us">Good morning! Yes, it is. Is it a home for you, or an investment?<small>09:05 · quick reply</small></div>
+    </div>
+  </div></div>
+  <div class="tools">
+    <div class="tool in" style="--d:2"><i>01</i><div><b>Welcome message</b><span>Says hello the second they write.</span></div></div>
+    <div class="tool in" style="--d:3"><i>02</i><div><b>Away message</b><span>Covers evenings and weekends.</span></div></div>
+    <div class="tool in" style="--d:4"><i>03</i><div><b>Quick replies and labels</b><span>Saved answers, and every chat sorted: New, Viewing booked, Serious buyer.</span></div></div>
+    <div class="qs in" style="--d:5"><b>Three questions for every buyer</b><ol><li>A home for you, or an investment?</li><li>When are you hoping to buy?</li><li>Video call, or a viewing in person?</li></ol></div>
+  </div>
+  <div class="mark"><img src="media/mark.png" alt="">Teki Solves</div>
+</section>
+
+<!-- 11 -->
+<section class="slide dark s11">
+  <div class="side">
+    <p class="label in">Your weekly plan</p>
+    <h2 class="vt-title" style="font-size:54px">Three posts a week, <em>every week.</em></h2>
+    <div class="who">
+      <p class="in" style="--d:2"><b>You</b>film short clips, send photos and answer WhatsApp.</p>
+      <p class="in" style="--d:3"><b>Us</b>design, captions, posting, the ads and a short update every week.</p>
+      <p class="in" style="--d:4"><b>Together</b>you approve every post before it goes live.</p>
+    </div>
+  </div>
+  <div class="cal in" style="--d:2">
+    <div class="hd"><b style="font:600 18px 'Space Grotesk'">A normal week</b><span class="mono" style="color:var(--muted);font-size:12px">Instagram and Facebook</span></div>
+    <div class="days">
+      <div class="day"><div class="d">MON</div><div class="slot post">Home of the week<div class="tag">photo post</div></div><div class="slot st">Stories</div></div>
+      <div class="day"><div class="d">TUE</div><div class="slot st">Stories</div></div>
+      <div class="day"><div class="d">WED</div><div class="slot you">You on camera<div class="tag">short video</div></div><div class="slot st">Stories</div></div>
+      <div class="day"><div class="d">THU</div><div class="slot st">Stories</div></div>
+      <div class="day"><div class="d">FRI</div><div class="slot post">Ibiza life<div class="tag">a beach, a view</div></div><div class="slot st">Stories</div></div>
+      <div class="day"><div class="d">SAT</div><div class="slot st">Stories</div></div>
+      <div class="day"><div class="d">SUN</div><div class="slot">Your update<div class="tag">from us</div></div></div>
+    </div>
+    <div class="foot"><span>Posts we make</span><span class="v">Filmed by you</span><span style="margin-left:auto" class="x">Stories: 2 or 3 quick clips a day</span></div>
+    <div class="wk"><span class="tag">THIS WEEK · HOLIDAY WEEK</span>
+      <div class="row"><div><b>TUE 22 DEC</b>Can Rota photo post</div><div><b>THU 24 DEC</b>A short holiday video from you</div><div><b>MON 28 DEC</b>The next home, in the new look</div></div></div>
+  </div>
+  <div class="mark"><img src="media/mark.png" alt="">Teki Solves</div>
+</section>
+
+<!-- 12 -->
+<section class="slide light s12">
+  <div>
+    <p class="label in">To get started</p>
+    <h2 class="vt-title">Let’s start <em>today.</em></h2>
+    <div class="need">
+      <div class="in" style="--d:1"><span><b>A Facebook business Page</b>Ads need a Page, not a personal profile. We’ll make it together on the call.</span></div>
+      <div class="in" style="--d:2"><span><b>Add Teki Solves as a partner</b>You stay the owner and never share a password.</span></div>
+      <div class="in" style="--d:3"><span><b>Link WhatsApp and Instagram</b>So the ad’s button opens a chat with you.</span></div>
+      <div class="in" style="--d:4"><span><b>Your OK on the budget</b>A WhatsApp message is fine.</span></div>
+      <div class="in" style="--d:5"><span><b>Your favourite Can Rota photos</b>For Tuesday’s post and the ad.</span></div>
+      <div class="in" style="--d:6"><span><b>A 20-second video of you</b>At Can Rota. Phone upright, daylight.</span></div>
+    </div>
+    <div class="dates in" style="--d:7">
+      <div><b>Today</b><span>Page, partner access, budget</span></div>
+      <div><b>23 Dec</b><span>Set-up finished</span></div>
+      <div><b>24 Dec</b><span>Ads go live on Can Rota</span></div>
+      <div><b>6 Jan</b><span>Results, together</span></div>
+    </div>
+  </div>
+  <div class="art vt-villa"><img src="media/guardian.jpg" alt="The Teki Solves guardian, original artwork"></div>
+  <div class="mark"><img src="media/mark.png" alt="">Teki Solves</div>
+</section>
+
+</div></div>
+
+<style>
+.ui{position:fixed;right:20px;bottom:14px;display:flex;align-items:center;gap:12px;font:500 13px Manrope;color:#8E958D;opacity:0;transition:opacity .4s;z-index:5}
+body:hover .ui,.ui:focus-within{opacity:1}
+.ui button{all:unset;cursor:pointer;padding:8px 10px;border-radius:8px}.ui button:hover{background:rgba(127,127,127,.18)}
+.ui button:focus-visible{outline:2px solid var(--lime)}
+.prog{position:fixed;left:0;bottom:0;height:2px;background:var(--lime);transition:width 1s var(--ease);z-index:5}
+.hint{position:fixed;left:50%;top:16px;transform:translateX(-50%);font:500 13px Manrope;color:#8E958D;transition:opacity .6s;z-index:5}
+/* Phones and narrow windows: one scrolling page, every slide stacked and readable */
+@media (max-width:860px),(max-aspect-ratio:4/5){
+  html,body{background:var(--paper)}
+  .viewport{position:static;display:block;overflow:visible}
+  .stage{width:100%;height:auto;transform:none!important;overflow:visible}
+  .slide,.slide.on{position:relative;display:block;padding:60px 22px 64px;inset:auto}
+  .slide h1{font-size:46px}.slide h1 em{font-size:52px}
+  .slide h2{font-size:34px!important}
+  .mark{position:static;margin-top:36px}
+  .rail{position:static;flex-wrap:wrap;margin-bottom:22px}
+  .s1 .villa,.s12 .art{width:100%;height:auto;aspect-ratio:4/5;margin-top:34px}
+  .s1 .line-art{display:none}
+  .s2 .villa{position:static;width:84px;height:84px;margin-bottom:18px}
+  .steps,.s3 .row,.c6,.opts,.tl,.edge,.need,.dates,.reels{grid-template-columns:minmax(0,1fr)!important}
+  .steps,.s3 .row,.c6,.opts,.edge,.need{margin-top:26px;gap:16px}
+  .step{min-height:0}.step i{font-size:44px;margin-bottom:10px}
+  .brandband{display:block}.brandband em{display:block;margin-bottom:6px}
+  .big b{font-size:84px}
+  .wins{display:block;font-size:19px;margin-top:26px}.wins span{display:block;margin-top:6px}
+  .phone{margin:30px auto 0}
+  .strip{margin-top:24px}
+  .s5 .chatcol{margin-top:24px}
+  .c6{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .rulebox{margin-top:24px}
+  .s7 .top{flex-direction:column;gap:18px}.tl{margin-top:30px;gap:18px}.tl::before{display:none}.s7 .why{display:block}.s7 .why span{display:block;margin-bottom:10px}
+  .reels{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px;margin-bottom:16px}.reel .sub{font-size:11px}.reel .who,.reel .t{display:none}.reel .cta{font-size:10px;padding:5px}.reel.last .sub{bottom:44px}
+  .langs{flex-wrap:wrap;margin:0 0 26px}
+  .s8 .side{margin-top:10px}
+  .ex .vis{height:220px}
+  .s9 .eg{position:static!important;margin-top:16px}
+  .stat{margin-top:20px}.stat b{font-size:110px}
+  .tools{margin-top:26px}
+  .cal{margin-top:30px;overflow-x:auto}.cal .days{grid-template-columns:repeat(7,120px)}.cal .wk .row{grid-template-columns:minmax(0,1fr)}
+  .on .in{animation:none}.ui,.hint,.prog{display:none!important}
+  .on .line-art path{animation:none;stroke-dashoffset:0}
+}
+</style>
+<div class="prog" id="prog"></div>
+<p class="hint" id="hint">← → to move · F full screen</p>
+<div class="ui"><button id="prev" aria-label="Previous slide">←</button><span id="count"></span><button id="next" aria-label="Next slide">→</button><button id="fs">Full screen</button></div>
+
+<script>
+{
+  const stage = document.getElementById('stage'), slides = [...stage.querySelectorAll('.slide')], rail = document.getElementById('rail');
+  const mobile = matchMedia('(max-width:860px),(max-aspect-ratio:4/5)');
+  // The step rail on each step page, with the current step marked
+  slides.forEach(s => {
+    const n = +s.dataset.rail; if (!n) return;
+    s.prepend(rail.content.cloneNode(true));
+    s.querySelectorAll('.chip').forEach((c, k) => c.classList.add(k + 1 === n ? 'now' : k + 1 < n ? 'done' : 'todo'));
+  });
+  // Ad subtitles in four languages (example lines; a native speaker checks the real ones)
+  const SUBS = {
+    en: ['Hi, I’m Estefany. Welcome to Can Rota.', 'My favourite spot: the pool, all day.', 'Message me for a private viewing.'],
+    de: ['Hallo, ich bin Estefany. Willkommen in Can Rota.', 'Mein Lieblingsplatz: der Pool, den ganzen Tag.', 'Schreiben Sie mir für eine private Besichtigung.'],
+    nl: ['Hoi, ik ben Estefany. Welkom in Can Rota.', 'Mijn favoriete plek: het zwembad, de hele dag.', 'Stuur me een bericht voor een privébezichtiging.'],
+    fr: ['Bonjour, je suis Estefany. Bienvenue à Can Rota.', 'Mon endroit préféré : la piscine, toute la journée.', 'Écrivez-moi pour une visite privée.'],
+  };
+  const subs = [...stage.querySelectorAll('.sub')], langBtns = [...stage.querySelectorAll('.langs button')];
+  function setLang(l) {
+    langBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
+    subs.forEach(p => { p.style.opacity = 0; setTimeout(() => { p.textContent = SUBS[l][+p.dataset.i]; p.style.opacity = 1; }, 180); });
+  }
+  langBtns.forEach(b => b.addEventListener('click', e => { e.stopPropagation(); setLang(b.dataset.l); }));
+  subs.forEach(p => p.textContent = SUBS.en[+p.dataset.i]);
+
+  let i = 0; try { i = Math.max(0, Math.min(slides.length - 1, (+location.hash.slice(2) || 1) - 1)); } catch (e) {}
+  const fit = () => stage.style.setProperty('--k', Math.min(innerWidth / 1600, innerHeight / 900));
+  addEventListener('resize', fit); fit();
+  const prog = document.getElementById('prog'), count = document.getElementById('count');
+  function show(n) {
+    slides.forEach((s, k) => s.classList.toggle('on', k === n));
+    count.textContent = (n + 1) + ' / ' + slides.length; prog.style.width = ((n + 1) / slides.length * 100) + '%';
+    try { history.replaceState(null, '', '#s' + (n + 1)); } catch (e) {}
+  }
+  function go(n) {
+    if (mobile.matches) return;
+    n = Math.max(0, Math.min(slides.length - 1, n)); if (n === i) return; i = n;
+    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(() => show(n)); else show(n);
+  }
+  addEventListener('keydown', e => {
+    if (mobile.matches) return;
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key) && !e.target.closest('button')) { e.preventDefault(); go(i + 1); }
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(i - 1); }
+    if (e.key === 'Home') go(0); if (e.key === 'End') go(slides.length - 1);
+    if (e.key.toLowerCase() === 'f') full();
+  });
+  function full() { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (e) {} }
+  document.getElementById('prev').onclick = () => go(i - 1); document.getElementById('next').onclick = () => go(i + 1);
+  document.getElementById('fs').onclick = full;
+  stage.addEventListener('click', e => {
+    if (mobile.matches || e.target.closest('button')) return;
+    const r = stage.getBoundingClientRect(); go(e.clientX > r.left + r.width / 3 ? i + 1 : i - 1);
+  });
+  function mode() { if (mobile.matches) slides.forEach(s => s.classList.add('on')); else show(i); }
+  mobile.addEventListener('change', mode); mode();
+  setTimeout(() => { const h = document.getElementById('hint'); if (h) h.style.opacity = 0; }, 4000);
+}
+</script>
+</body>
+</html>
