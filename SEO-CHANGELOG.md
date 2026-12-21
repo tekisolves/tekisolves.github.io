@@ -2,6 +2,11 @@
 
 Newest first. Updated automatically after every deploy.
 
+## 2026-12-21 22:24 UTC: Fix deploy: nav test expected 10 React challenges (PR #64)
+
+- (no details in the commit message)
+- SEO check after deploy: 48 pages checked, 0 critical problems, 0 minor warnings
+
 ## 2026-12-11 11:48 UTC: More breathing room and a presentation-style morph between pages (PR #61)
 
 - (no details in the commit message)
