@@ -86,7 +86,9 @@ with sync_playwright() as p:
         check(pg.locator(".lab-card").count() == 2, f"{dev}: both labs have a card")
         check(pg.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"{dev}: no sideways scrolling")
         pg.evaluate("localStorage.setItem('tk-react-lab-v1', JSON.stringify({done: {a: {}, b: {}, c: {}}}))"); pg.reload()
-        check(pg.locator(".lab-card >> nth=0").locator("[data-lab-progress]").text_content() == "3 / 10 cleared", f"{dev}: saved progress shows on the card")
+        prog = pg.locator(".lab-card >> nth=0").locator("[data-lab-progress]")
+        total = prog.get_attribute("data-total")  # grows as the Christmas bugs unlock, so read it from the page
+        check(prog.text_content() == f"3 / {total} cleared", f"{dev}: saved progress shows on the card ({prog.text_content()})")
         check(pg.locator(".lab-card >> nth=0").locator("[data-lab-cta]").inner_text() == "Continue", f"{dev}: the button says Continue once you've started")
         if dev == "phone":
             pg.click("#menuButton"); pg.wait_for_timeout(150)
