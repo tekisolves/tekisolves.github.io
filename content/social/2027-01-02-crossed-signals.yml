@@ -1,0 +1,42 @@
+# Bug reels v2 (React Lab). Format and reasons: .github/social/CAMPAIGNS.md
+id: 2027-01-02-crossed-signals
+date: 2027-01-02T12:00
+link: https://tekisolves.github.io/react-interview-lab/?c=weather-relay
+video: source/assets/social/2027-01-02-crossed-signals/clip.mp4
+honest: The clip is an animated walkthrough of challenge 09 in the free React Lab. The code, city reports and reply times (Oslo 1.8s, Cairo 0.4s) are the lab's. Claude ran the fix shown in the real lab and all checks passed. The music uses real recorded instruments from a CC0 library.
+
+posts:
+  youtube:
+    title: "I tapped Cairo. Why is it snowing? A React race condition #react"
+    text: |
+      Tap Oslo, then Cairo. Cairo's weather shows up, then Oslo's slow reply lands and replaces it. No error, no warning.
+
+      It's a race condition: two requests are in flight and the last one to land wins. The fix is an ignore flag, set in the effect's cleanup, so an out-of-date reply is skipped.
+
+      Fix it yourself, challenge 09 in the free React Lab:
+      {link}
+
+      #react #javascript #webdev
+  instagram:
+    text: |
+      I tapped Cairo. Why is it snowing?
+
+      Oslo was tapped first, but its reply is slower. It lands last and overwrites Cairo. Nothing crashes, so this one slips into production quietly.
+
+      Fix: let ignore = false in the effect, check it before setReport, and set it to true in the cleanup.
+
+      The senior follow-up: AbortController, which cancels the old request instead of only ignoring it.
+
+      Save it for your next interview. Challenge 09 is free in the React Lab, link in bio.
+
+      #reactjs #javascript #webdev #codinginterview #frontend
+  facebook:
+    date: 2027-01-02T13:00
+    text: |
+      I tapped Cairo and got snow. No error in the console, so where would you look first?
+
+      Two weather requests are running at once. Oslo's is slower, so it arrives last and replaces the city you actually picked. You'll meet the same bug in search boxes, tabs and filters.
+
+      React's cleanup function solves it: mark the old request as out of date, and skip its reply. AbortController goes one step further and cancels it.
+
+      It's challenge 09 in our free React Lab, linked in the Page intro.

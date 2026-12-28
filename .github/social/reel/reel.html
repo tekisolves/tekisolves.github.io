@@ -1,0 +1,121 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/* Bug reel, 1080x1920. One idea per beat, big type, broken result on screen from frame one.
+   Safe zone: apps cover the top 220px, the bottom 400px and the right 120px (lower half), so nothing vital goes there. */
+@font-face{font-family:'DM Mono';src:url('/dm.ttf')}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0C0F0D;--panel:#141A16;--line:rgba(244,243,237,.12);--cream:#F4F3ED;--muted:#97A198;--lime:#B2DD31;--gold:#F2B63D;--red:#FF7A66}
+body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);color:var(--cream);font-family:'Inter Display','Inter',sans-serif;position:relative}
+#sky{position:absolute;inset:0}
+.top{position:absolute;left:64px;right:64px;top:232px;display:flex;justify-content:space-between;align-items:center;font:500 27px 'DM Mono';letter-spacing:5px;color:var(--muted)}
+.top b{color:var(--lime);font-weight:500}.top .br{color:var(--cream)}
+#head{position:absolute;left:64px;right:64px;top:292px;height:216px;display:flex;align-items:center;font-weight:800;font-size:96px;letter-spacing:-3px;line-height:1.04}
+#head g{color:var(--lime)}#head r{color:var(--red)}
+.card{position:absolute;left:64px;width:952px;background:var(--panel);border:1.5px solid var(--line);border-radius:30px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+#app{top:540px;height:500px;transform-origin:50% 0;padding:30px 34px}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;height:78px;padding:0 34px;border-radius:18px;font-weight:700;font-size:34px;border:2px solid var(--line);color:var(--cream);background:#1D251F}
+.btn.on{background:var(--lime);border-color:var(--lime);color:#101311}
+.row{position:absolute;left:34px;right:34px;height:78px;border-radius:18px;background:#1B231D;border:2px solid transparent;display:flex;align-items:center;padding:0 16px 0 28px;font-weight:700;font-size:38px}
+.role{margin-left:auto;width:360px;height:54px;border-radius:12px;background:#0F1411;border:2px solid #2C362F;display:flex;align-items:center;padding:0 20px;font:400 30px 'DM Mono';color:#66716A}
+.role.has{color:var(--gold);border-color:var(--gold)}.role.bad{color:var(--red);border-color:var(--red);background:rgba(255,122,102,.12)}.role.ok{color:var(--lime);border-color:var(--lime);background:rgba(178,221,49,.1)}
+#code{top:1070px;padding:22px 0;overflow:hidden}
+.ln{display:flex;align-items:center;height:58px;font:400 36px 'DM Mono';white-space:pre;font-variant-ligatures:none;font-feature-settings:'ss05'}
+.ln .g{width:84px;text-align:right;padding-right:24px;color:#56615A;font-size:26px;flex-shrink:0}
+.ln.hit{background:rgba(255,122,102,.17);box-shadow:inset 7px 0 0 var(--red)}.ln.add{background:rgba(178,221,49,.14);box-shadow:inset 7px 0 0 var(--lime)}
+.k{color:var(--gold)}.f{color:var(--lime)}.s{color:#F0A77F}.p{color:#9AA39B}.v{color:var(--cream)}
+#count{position:absolute;right:84px;top:1026px;width:104px;height:104px;border-radius:50%;background:var(--gold);color:#14120A;display:grid;place-items:center;font-weight:800;font-size:60px;box-shadow:0 0 0 10px var(--bg)}
+#note{position:absolute;left:64px;right:140px;font-size:42px;line-height:1.28;font-weight:600;color:#DCE1DA}#note em{font-style:normal;color:var(--gold);font-weight:700}#note g{color:var(--lime);font-weight:700}
+#say{top:1070px;padding:40px 44px 44px;background:var(--lime);color:#11150B;border:0}
+#say small{font:500 27px 'DM Mono';letter-spacing:3px}#say div{margin-top:18px;font-weight:800;font-size:66px;letter-spacing:-2px;line-height:1.08}
+#cur{position:absolute;width:64px;height:64px;z-index:9}#rip{position:absolute;border-radius:50%;border:5px solid var(--cream);z-index:8}
+#cta{position:absolute;left:64px;right:64px;top:292px}
+#cta .h{font-weight:800;font-size:128px;letter-spacing:-5px;line-height:1}#cta .h g{color:var(--lime)}
+#cta .q{margin-top:30px;font-size:44px;line-height:1.3;font-weight:600;color:#DCE1DA}
+#cta .bug{margin-top:18px;height:92px;border-radius:20px;background:var(--panel);border:1.5px solid var(--line);display:flex;align-items:center;padding:0 30px;font-weight:700;font-size:38px}
+#cta .bug span{font:500 28px 'DM Mono';color:var(--lime);width:86px}
+#cta .bug i{margin-left:auto;font:500 25px 'DM Mono';color:var(--muted);letter-spacing:1px}#cta .bug.done{border-color:var(--lime)}#cta .bug.done i{color:var(--lime)}
+#cta .u{margin-top:34px;height:100px;border-radius:22px;background:var(--lime);color:#11150B;display:flex;align-items:center;justify-content:center;font:500 35px 'DM Mono'}
+.pkt{position:absolute;left:34px;right:34px;height:54px;display:flex;align-items:center;font:500 28px 'DM Mono';color:var(--muted)}
+.pkt u{display:block;width:120px;text-decoration:none}.trk{flex:1;height:16px;border-radius:9px;background:#0E1310;overflow:hidden}.trk i{display:block;height:100%;border-radius:9px}.pkt s{text-decoration:none;width:230px;text-align:right}
+</style></head><body><canvas id="sky" width="1080" height="1920"></canvas>
+<div class="top"><span class="br">TEKI <b>/</b> SOLVES</span><span id="tag"></span></div>
+<div id="head"></div><div class="card" id="app"></div><div class="card" id="code"></div><div id="note"></div><div class="card" id="say"></div><div id="count"></div>
+<div id="cta"></div><div id="rip"></div>
+<svg id="cur" viewBox="0 0 24 24"><path d="M4 2l15 11.5-6.6 1L16 22l-3.2 1.4-3.5-7.6L4 20z" fill="#F4F3ED" stroke="#0C0F0D" stroke-width="1.4" stroke-linejoin="round"/></svg>
+<script>
+const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,k)=>a+(b-a)*k;
+const io=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},out=x=>1-Math.pow(1-cl(x),3),sg=(t,a,d)=>io((t-a)/d);
+const back=x=>{x=cl(x);const c=1.4;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const KW=new Set(['const','let','return','if','false','true']);
+function hl(s){let o='',i=0;const e=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');while(i<s.length){const r=s.slice(i);let m;
+ if(m=r.match(/^(['"]).*?\1/))o+=`<span class=s>${e(m[0])}</span>`;
+ else if(m=r.match(/^<\/?[a-z]+/))o+=`<span class=p>${e(m[0].replace(/[a-z]+/,''))}</span><span class=k>${m[0].replace(/[^a-z]/g,'')}</span>`;
+ else if(m=r.match(/^[A-Za-z_$][\w$]*/))o+=`<span class=${KW.has(m[0])?'k':/^\(/.test(s.slice(i+m[0].length))?'f':'v'}>${m[0]}</span>`;
+ else{m=[r[0]];o+=/\s/.test(r[0])?r[0]:`<span class=p>${e(r[0])}</span>`}i+=m[0].length}return o}
+// ---- shared timeline (seconds); the music in make.py lands on the same beats ----
+const T={code:3,q:[3.5,4.5,5.5],hit:6.5,fix:9,run:10.5,pass:11,say:12.5,cta:15,end:18};
+/* ---------- scene 1: The Shuffled Squad (React Lab 04) ---------- */
+const SQ={tag:'REACT BUG 04',code:[['12','{players.map((p, i) => ('],['13','  <li key={i}>'],['14','    <span>{p.name}</span>'],['15','    <input placeholder="Role" />'],['16','  </li>'],['17','))}']],
+ hit:[1],fixed:[['12','{players.map((p, i) => ('],['13','  <li key={p.id}>','add'],['14','    <span>{p.name}</span>'],['15','    <input placeholder="Role" />'],['16','  </li>'],['17','))}']],
+ heads:[[0,'Ava is captain.<br><g>Watch her lose it.</g>'],[.95,'Rookie joins.<br><r>Ava loses her badge.</r>'],[3,'One line did this.<br><g>Which one?</g>'],[6.5,'<span><r>key={i}</r> is a spot,<br>not a player.</span>'],[9,'Give each player<br><g>their own key.</g>'],[11,'Ava keeps<br><g>her badge.</g>']],
+ why:'The rookie takes spot <em>0</em>, so React hands them Ava’s old row, badge and all.',fix:'One change. An <g>id</g> never moves.',
+ say:'“Keys are identity,<br>not position.”',cta:['04','The Shuffled Squad'],next:[['05','The Overheating Engine'],['09','The Crossed Signals']],
+ taps:[[.6,250,611],[10.5,250,611]],
+ app(t){const fx=t>=T.fix+.9,t0=fx?T.run:.6,k=out((t-t0-.05)/.35),added=t>=t0;const names=added?['Rookie','Ava','Kai','Zed']:['Ava','Kai','Zed'];
+  const capt=!added?0:fx?1:0,bad=added&&!fx,ok=added&&fx;let h=`<div class="btn ${Math.abs(t-t0)<.13?'on':''}">Add rookie to top</div>`;
+  names.forEach((n,i)=>{const slot=added&&i>0?lerp(i-1,i,k):i;const isNew=added&&i===0;const has=i===capt;
+   h+=`<div class="row" style="top:${132+slot*88}px;opacity:${isNew?k:1};transform:translateX(${isNew?(1-k)*-60:0}px)">${n}<div class="role ${has?(bad?'bad':ok?'ok':'has'):''}">${has?'Captain'+(bad?' ✕':ok?' ✓':''):'Role'}</div></div>`});return h}};
+/* ---------- scene 2: The Crossed Signals (React Lab 09). Delays are the lab's own: Oslo 1.8s, Cairo 0.4s ---------- */
+const RL={tag:'REACT BUG 09',lh:52,fs:33,code:[['5','useEffect(() => {'],['6',"  setReport('Loading...');"],['7','  fetchForecast(city).then(text => {'],['8','    setReport(text);'],['9','  });'],['10','}, [city]);']],
+ hit:[3],fixed:[['5','useEffect(() => {'],['+','  let ignore = false;','add'],['6',"  setReport('Loading...');"],['7','  fetchForecast(city).then(text => {'],['8','    if (!ignore) setReport(text);','add'],['9','  });'],['+','  return () => { ignore = true; };','add'],['10','}, [city]);']],
+ heads:[[0,'I tapped Cairo.<br><g>Watch what I get.</g>'],[1.0,'I tapped Cairo.<br><r>Why is it snowing?</r>'],[3,'No error. No warning.<br><g>Which line?</g>'],[6.5,'The slow reply<br><r>landed last.</r>'],[9,'Skip the reply<br><g>that’s out of date.</g>'],[12.35,'Late reply?<br><g>Ignored.</g>']],
+ why:'Two requests in flight. Oslo is slower, so it lands last and <em>overwrites Cairo</em>.',fix:'',
+ say:'“Responses can land out of order, so I ignore stale ones in the cleanup.”',saySize:54,cta:['09','The Crossed Signals'],next:[['03','The Ghost Listener'],['08','The Greedy Scanner']],
+ taps:[[10.5,372,609],[10.95,162,609]],
+ app(t){const fx=t>=T.fix+.9,a=fx?10.5:-.9,b=a+.45,oslo=a+1.8,cairo=b+.4;const sel=t<a?'Cairo':t<b?'Oslo':'Cairo';
+  let rep=t<a?'C':t<cairo?'L':t<oslo?'C':fx?'C':'O';const bad=rep==='O',R={C:['31°C','clear skies','Cairo'],O:['2°C','light snow','Oslo'],L:['Loading...','','']}[rep];
+  let h=['Cairo','Oslo','Lima'].map((c,i)=>`<div class="btn ${c===sel?'on':''}" style="position:absolute;left:${34+i*210}px;top:30px;width:190px">${c}</div>`).join('');
+  h+=`<div style="position:absolute;left:36px;top:134px;font:500 29px 'DM Mono';color:var(--muted)">Showing: <span style="color:var(--cream)">${sel}</span></div>`;
+  h+=`<div style="position:absolute;left:34px;top:178px;right:34px;height:178px;border-radius:22px;padding:22px 30px;background:${bad?'rgba(255,122,102,.13)':'#1B231D'};border:2.5px solid ${bad?'var(--red)':fx&&t>oslo?'var(--lime)':'transparent'}">`+
+   (rep==='L'?`<div style="font-size:56px;font-weight:800;color:var(--muted);line-height:128px">Loading...</div>`:`<div style="font-size:88px;font-weight:800;letter-spacing:-3px;line-height:.95;color:${bad?'var(--red)':'var(--cream)'}">${R[2]}: ${R[0]}</div><div style="margin-top:10px;font-size:36px;font-weight:600;color:var(--muted)">${R[1]}</div>`)+
+   `<svg style="position:absolute;right:30px;top:24px" width="130" height="130" viewBox="-65 -65 130 130">${rep==='C'?sun(t):rep==='O'?snow(t):''}</svg></div>`;
+  const bar=(y,n,s,d,col,done)=>{const p=cl((t-s)/d);return t<s?'':`<div class="pkt" style="top:${y}px"><u style="color:var(--cream)">${n}</u><div class="trk"><i style="width:${p*100}%;background:${col}"></i></div><s style="color:${p<1?'':col}">${p<1?'on its way':done}</s></div>`};
+  h+=bar(372,'Oslo',a,1.8,fx?'#66716A':'var(--red)',fx?'ignored ✓':'lands last');h+=bar(426,'Cairo',b,.4,'var(--lime)','landed');return h}};
+function sun(t){let s='<circle r="27" fill="#F2B63D"/>';for(let i=0;i<8;i++)s+=`<rect x="-4" y="-56" width="8" height="17" rx="4" fill="#F2B63D" transform="rotate(${i*45+t*18})"/>`;return s}
+function snow(t){let s='';[[-34,0],[0,.35],[34,.7],[-17,.55],[18,.15]].forEach(([x,o])=>{const y=((t*.5+o)%1)*110-55;s+=`<g transform="translate(${x},${y}) rotate(${t*50})" opacity="${1-Math.abs(y)/62}">`+[0,60,120].map(a=>`<rect x="-3" y="-13" width="6" height="26" rx="3" fill="#CFE8F2" transform="rotate(${a})"/>`).join('')+'</g>'});return s}
+const S={squad:SQ,relay:RL}[location.hash.slice(1)];
+$('tag').textContent=S.tag;$('say').innerHTML=`<small>SAY THIS IN THE INTERVIEW</small><div style="font-size:${S.saySize||74}px">${S.say}</div>`;
+$('cta').innerHTML=`<div class="h">Your turn.<br><g>Fix it live.</g></div><div class="q">Free in your browser. No sign-up.</div><div style="height:22px"></div><div class="bug done"><span>${S.cta[0]}</span>${S.cta[1]}<i>START HERE</i></div>`+S.next.map(n=>`<div class="bug"><span>${n[0]}</span>${n[1]}</div>`).join('')+`<div class="u">tekisolves.github.io/react-interview-lab</div>`;
+const cx=$('sky').getContext('2d');
+function sky(t){ // dark base, warm low light and slow motes: the solarpunk side of the brand
+ cx.fillStyle='#0C0F0D';cx.fillRect(0,0,1080,1920);let g=cx.createRadialGradient(540,2060,60,540,2060,1050);g.addColorStop(0,'rgba(242,182,61,.30)');g.addColorStop(.35,'rgba(178,221,49,.15)');g.addColorStop(1,'rgba(178,221,49,0)');cx.fillStyle=g;cx.fillRect(0,900,1080,1020);
+ g=cx.createRadialGradient(900,120,10,900,120,800);g.addColorStop(0,'rgba(178,221,49,.13)');g.addColorStop(1,'rgba(178,221,49,0)');cx.fillStyle=g;cx.fillRect(0,0,1080,1000);
+ [[1690,60,.0042,.6,'#111A13'],[1770,46,.0061,1.9,'#0D140F'],[1846,30,.008,3.1,'#090D0A']].forEach(([y,a,f,p,c],k)=>{cx.fillStyle=c;cx.beginPath();cx.moveTo(0,1920);for(let x=0;x<=1080;x+=12)cx.lineTo(x,y+Math.sin(x*f+p+t*.05*(k+1))*a+Math.sin(x*f*2.3+p)*a*.35);cx.lineTo(1080,1920);cx.fill()});
+ for(let i=0;i<26;i++){const r=(i*73.13)%1,x=(i*197.3+Math.sin(t*.5+i)*26)%1080,y=1880-((i*131.7+t*(16+i%5*7))%760);cx.globalAlpha=.16+.4*Math.abs(Math.sin(t*.8+i*1.7));cx.fillStyle=i%3?'#B2DD31':'#F2B63D';cx.beginPath();cx.arc(x,y,2+i%3,0,7);cx.fill()}cx.globalAlpha=1}
+function render(t){sky(t);
+ const ct=sg(t,T.cta,.45),vis=1-sg(t,T.cta-.05,.3);
+ let h=S.heads[0];S.heads.forEach(x=>{if(t>=x[0])h=x});const ha=h[0]===0?1:out((t-h[0])/.28);$('head').innerHTML=`<div>${h[1]}</div>`;$('head').style.opacity=(.45+.55*ha)*vis;$('head').style.transform=`translateY(${(1-ha)*26}px)`;
+ // app: big for the hook, settles when the code arrives. A short knock when the wrong result lands.
+ const c=sg(t,T.code,.5),bt=S===SQ?.85:.9,kn=t>bt&&t<bt+.4?Math.sin((t-bt)*46)*9*(1-(t-bt)/.4):0;
+ $('app').innerHTML=S.app(t);$('app').style.transform=`translate(${kn}px,${lerp(130,0,c)}px)`;$('app').style.opacity=vis;
+ // code
+ const sy=sg(t,T.say,.4),lh=S.lh||58,fixT=t>=T.fix,L=fixT?S.fixed:S.code;let shown=Infinity;
+ if(fixT){shown=Math.floor(cl((t-T.fix-.15)/1)*L.filter(l=>l[2]).reduce((a,l)=>a+l[1].length,0))}
+ const grow=S===RL?sg(t,T.fix,.35):0,n=lerp(S.code.length,S.fixed.length,grow);
+ $('code').style.height=n*lh+46+'px';
+ $('code').innerHTML=L.map((l,i)=>{let x=l[1],caret='';if(l[2]){const m=Math.max(0,shown);const cut=x.slice(0,m);caret=m<x.length&&m>0?'<span style="color:var(--lime)">▍</span>':'';shown-=x.length;x=cut}
+  const hit=!fixT&&t>=T.hit&&S.hit.includes(i);const dim=!fixT&&t>=T.hit&&!hit?.42:1;return `<div class="ln ${hit?'hit':''} ${l[2]||''}" style="height:${lh}px;font-size:${S.fs||36}px;opacity:${dim}"><span class=g>${l[0]}</span><span>${hl(x)}${caret}</span></div>`}).join('');
+ $('code').style.opacity=c*(1-sy)*vis;$('code').style.transform=`translateY(${(1-c)*120}px)`;
+ // countdown: 3 beats to find it yourself
+ let q=-1;T.q.forEach((x,i)=>{if(t>=x)q=i});const qv=q>=0&&t<T.hit;$('count').style.opacity=qv?1:0;if(qv){$('count').textContent=3-q;$('count').style.transform=`scale(${1+.28*(1-out((t-T.q[q])/.35))})`}
+ // note under the code
+ const nt=t>=T.fix?S.fix:t>=T.hit?S.why:'',na=t>=T.fix?sg(t,T.fix+.2,.3):sg(t,T.hit+.15,.3);$('note').innerHTML=nt;$('note').style.top=1070+S.code.length*lh+46+28+'px';$('note').style.opacity=nt?na*(1-sy)*vis:0;
+ $('say').style.opacity=sy*vis;$('say').style.transform=`translateY(${(1-back((t-T.say)/.5))*90}px)`;
+ $('cta').style.opacity=ct;$('cta').style.transform=`translateY(${(1-ct)*70}px)`;
+ // pointer
+ let P=S.taps.filter(p=>p[0]>t-.35)[0],prev=S.taps.filter(p=>p[0]<=t-.35).pop();const off=c<.5?130:0;let x,y,o=0;
+ if(P){const from=prev&&P[0]-prev[0]<1?prev:P[0]<2?[0,560,760]:[0,820,1010];const k=io((t-(P[0]-.42))/.36);x=lerp(from[1],P[1],k);y=lerp(from[2],P[2],k)+off;const early=P[0]<2;o=early||t>P[0]-.6?1:0}
+ if(prev&&!P){x=prev[1];y=prev[2]+off;o=1-cl((t-prev[0]-.35)/.25)}
+ const dn=S.taps.find(p=>Math.abs(t-p[0])<.08);$('cur').style.opacity=o;if(o){$('cur').style.left=x-10+'px';$('cur').style.top=y+'px';$('cur').style.transform=`scale(${dn?.84:1})`}
+ const r=S.taps.filter(p=>t>=p[0]&&t<p[0]+.4).pop();$('rip').style.opacity=r?1-(t-r[0])/.4:0;if(r){const z=40+260*out((t-r[0])/.4);Object.assign($('rip').style,{width:z+'px',height:z+'px',left:r[1]-z/2+'px',top:r[2]+off-z/2+'px'})}
+}
+</script></body></html>

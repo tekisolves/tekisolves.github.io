@@ -1,0 +1,42 @@
+# Bug reels v2 (React Lab). Format and reasons: .github/social/CAMPAIGNS.md
+id: 2026-12-30-shuffled-squad
+date: 2026-12-30T18:30
+link: https://tekisolves.github.io/react-interview-lab/?c=squad-keys
+video: source/assets/social/2026-12-30-shuffled-squad/clip.mp4
+honest: The clip is an animated walkthrough of challenge 04 in the free React Lab. The names, the bug and the fix are the lab's (the input's aria-label is left out to fit the screen). Claude ran the one-line fix in the real lab and all checks passed. The music uses real recorded instruments from a CC0 library.
+
+posts:
+  youtube:
+    title: "Why did the rookie get Ava's badge? A React key bug #react"
+    text: |
+      Ava is captain. A rookie joins at the top of the list, and the captain badge jumps to the wrong player.
+
+      The list uses the index as its key. After the insert, index 0 is the rookie, so React keeps Ava's old row and gives it to them. Use the player's id as the key and each row stays with its player.
+
+      Fix it yourself, challenge 04 in the free React Lab:
+      {link}
+
+      #react #javascript #webdev
+  instagram:
+    text: |
+      Did you spot the line before the countdown ended?
+
+      key={i} describes a spot in the list, not a player. Add someone at the top and spot 0 belongs to the rookie, so React hands them Ava's row and whatever was typed in it.
+
+      Fix: key={p.id}.
+
+      In the interview, say: "Keys are identity, not position." Then mention when an index is fine: a list that never reorders, filters or gets items added.
+
+      Save it for your next interview. Challenge 04 is free in the React Lab, link in bio.
+
+      #reactjs #javascript #webdev #codinginterview #frontend
+  facebook:
+    date: 2026-12-30T19:30
+    text: |
+      One line of React just gave the captain's badge to the wrong player. Can you find it before the countdown ends?
+
+      The list uses key={i}. When a rookie is added at the top, React matches rows by position, so the text typed for Ava now sits beside the rookie. With key={p.id}, every row stays with its player.
+
+      If you mentor junior developers, this is a good one to show live: type in a box, add a row, and watch the text stay behind.
+
+      It's challenge 04 in our free React Lab, linked in the Page intro.
