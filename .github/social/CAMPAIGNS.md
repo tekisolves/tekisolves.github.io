@@ -42,5 +42,15 @@ First run: "fix the bug", 7-20 Dec 2026, React Lab then TypeScript Lab. Repeat i
 - Best post so far: the Triple Tap reel (179 views); 58% swiped away in the first 3 seconds, so show the broken result first.
 - Mentoring angle (from a career coach, 6 Dec): pitch the labs to mentors, bootcamps, societies and careers teams as something people practise with.
 
+## Bug reel v2 (28 Dec 2026, use this for new reels)
+Generator: `.github/social/reel/`. Why it changed: the December clips had no sound, small code (27 to 33px) and an almost empty panel in the first second.
+- The bug happens inside the first second. Story first ("I tapped Cairo. Why is it snowing?"), code second.
+- 3 seconds to find the line yourself, then why, fix, and the same tap again with the right result.
+- One line to say in the interview, so there's a reason to save it. Then one call to action.
+- Safe zone: nothing vital in the top 220px or bottom 400px.
+- Real recorded instruments only (CC0 samples). Kalimba is the lead sound.
+- Compare with the December reels (Instagram average about 130 views). Look at 3-second hold, saves and lab visits.
+
 ## Results log
-- Fix the bug, week 1 (7-13 Dec 2026, React Lab): results due Fri 11 Dec.
+- Fix the bug, 7-19 Dec 2026 (checked 28 Dec): Instagram's 5 reels averaged about 130 views, image posts since 30 Nov averaged about 3. YouTube's 6 December Shorts got 521 views, best was missing-case (203). Facebook had no reactions. Gumroad (29 Nov to 28 Dec): 67 product views, 0 sales. Lab visits not checked (Cloudflare was signed out).
+- 7 Bugs of Christmas: the teaser went out on 13 Dec but no daily briefs were written for 19 to 25 Dec, so the bugs opened in the labs without posts.

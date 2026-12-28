@@ -86,4 +86,4 @@ Owner: Teki Solves. No personal name anywhere on the site or in posts (owner's r
 - On phones the cookie banner is a thin bar (text and buttons only) so it never hides the page's main button.
 
 ## Campaigns
-- Read `.github/social/CAMPAIGNS.md` before planning one. The HUD art generator is in `.github/social/hud/`.
+- Read `.github/social/CAMPAIGNS.md` before planning one. The HUD art generator is in `.github/social/hud/`. New bug reels use `.github/social/reel/` (v2, with sound).
